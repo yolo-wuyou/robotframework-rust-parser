@@ -2,7 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod tokenizer;
-pub use tokenizer::{Kind, Statement, Token, plain_call, tokenize};
+pub use tokenizer::{Kind, Statement, Token, plain_call, statements, tokenize};
 mod batch;
 pub use batch::ordered_map;
 #[cfg(feature = "python")]

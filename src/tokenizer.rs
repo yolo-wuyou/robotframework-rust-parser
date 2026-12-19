@@ -183,36 +183,46 @@ impl<'a> Row<'a> {
 
 /// Tokenize raw Unicode text. Even empty input produces one logical statement.
 pub fn tokenize(source: &str, data_only: bool) -> Vec<Statement<'_>> {
-    let mut out = Vec::new();
+    statements(source, data_only).collect()
+}
+
+/// Iterate without retaining earlier rows of large files.
+pub fn statements(source: &str, data_only: bool) -> impl Iterator<Item = Statement<'_>> {
+    let mut physical = lines(source).enumerate().fuse();
     let mut current = Vec::new();
-    for (index, line) in lines(source).enumerate() {
-        let mut row = Row {
-            tokens: Vec::with_capacity(if data_only { 4 } else { 8 }),
-            line: index + 1,
-            column: 0,
-            data_only,
-        };
-        let text = line.trim_end_matches(whitespace);
-        if text.starts_with('|') && text[1..].chars().next().is_none_or(whitespace) {
-            row.pipes(text);
-        } else {
-            row.spaces(text);
+    let mut finished = false;
+    std::iter::from_fn(move || {
+        if finished {
+            return None;
         }
-        if !data_only {
-            row.push(Kind::Eol, &line[text.len()..]);
-        }
-        let (tokens, starts_new) = row.finish();
-        if starts_new || current.is_empty() {
-            if !current.is_empty() {
-                out.push(current);
+        for (index, line) in physical.by_ref() {
+            let mut row = Row {
+                tokens: Vec::with_capacity(if data_only { 4 } else { 8 }),
+                line: index + 1,
+                column: 0,
+                data_only,
+            };
+            let text = line.trim_end_matches(whitespace);
+            if text.starts_with('|') && text[1..].chars().next().is_none_or(whitespace) {
+                row.pipes(text);
+            } else {
+                row.spaces(text);
             }
-            current = tokens;
-        } else {
-            current.extend(tokens);
+            if !data_only {
+                row.push(Kind::Eol, &line[text.len()..]);
+            }
+            let (tokens, starts_new) = row.finish();
+            if current.is_empty() {
+                current = tokens;
+            } else if starts_new {
+                return Some(std::mem::replace(&mut current, tokens));
+            } else {
+                current.extend(tokens);
+            }
         }
-    }
-    out.push(current);
-    out
+        finished = true;
+        Some(std::mem::take(&mut current))
+    })
 }
 
 /// Index of a possible plain call after indentation. The adapter must still

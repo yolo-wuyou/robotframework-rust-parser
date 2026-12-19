@@ -13,8 +13,8 @@ from robot.parsing.lexer.lexer import (
     InitFileContext, Lexer, ResourceFileContext, SuiteFileContext,
 )
 from robot.parsing.lexer.tokens import Token
-from robot.parsing.model import File
-from robot.parsing.parser.parser import _get_model
+from robot.parsing.model import File, Statement
+from robot.parsing.parser.parser import ConfigParser, _statements_to_model, _tokens_to_statements
 from robot.utils import Source
 
 from . import _native
@@ -47,12 +47,18 @@ class Tokenizer:
 
 
 class _Lexer(Lexer):
-    def consume(self, rows, hints):
+    def _split_trailing_commented_and_empty_lines(self, row):
+        if not row or row[0].lineno == row[-1].lineno:
+            return (row,)
+        return super()._split_trailing_commented_and_empty_lines(row)
+
+    def consume(self, rows, hints, *, model=False):
         self.statements = rows
         sections = self.lexer.lexers
         templates = {}
-        for row, index in zip(rows, hints, strict=True):
+        for i, (row, index) in enumerate(zip(rows, hints, strict=True)):
             if index:
+                hints[i] = 0
                 children = sections[-1].lexers if sections else ()
                 body = children[-1] if children else None
                 if isinstance(body, TestOrKeywordLexer) and (
@@ -60,6 +66,12 @@ class _Lexer(Lexer):
                 ):
                     if isinstance(body, TestCaseLexer):
                         templates.setdefault(body.ctx, []).append(row[index])
+                    if model and (self.data_only or row[0].lineno == row[-1].lineno):
+                        # plain_call guarantees exactly one leading empty cell.
+                        # Pipe format has a separator before it. No EOS is needed
+                        # between a Rust statement boundary and an RF Statement.
+                        row.pop(0 if row[0].type is None else 1)
+                        hints[i] = index
                     continue
                 # The syntax is call-like, but context may be a setting, a
                 # comment section or a nested block owned by the RF lexer.
@@ -70,12 +82,36 @@ class _Lexer(Lexer):
             if data:
                 self.lexer.input(data)
         # RF lexes settings first, even if written later. Its public stream is lazy.
-        stream = super().get_tokens()
+        if model:
+            self.lexer.lex()
+            stream = self._statements(hints)
+        else:
+            stream = super().get_tokens()
         for context, keywords in templates.items():
             if context.template_set:
                 for keyword in keywords:
                     keyword.type = Token.ARGUMENT
         return stream
+
+    def _statements(self, hints):
+        for row, direct in zip(self.statements, hints, strict=True):
+            if direct:
+                yield Statement.from_tokens(row)
+            else:
+                groups = (row,) if self.data_only else self._split_trailing_commented_and_empty_lines(row)
+                yield from _tokens_to_statements(self._get_tokens(groups), None)
+
+    def build(self, source, curdir, batch=None):
+        if batch is None:
+            batch = _scan(self._read(source), self.data_only, True)
+        if curdir:
+            statements = _tokens_to_statements(self.consume(*batch), curdir)
+        else:
+            statements = self.consume(*batch, model=True)
+        model = _statements_to_model(statements, source)
+        ConfigParser.parse(model)
+        model.validate_model()
+        return model
 
 
 def _tokens(context, source, data_only, tokenize_variables):
@@ -104,19 +140,19 @@ def get_init_tokens(source: Source, data_only: bool = False, tokenize_variables:
 def get_model(source: Source, data_only: bool = False, curdir: str | None = None,
               lang: LanguagesLike = None) -> File:
     """Build and validate an RF suite model."""
-    return _get_model(get_tokens, source, data_only, curdir, lang)
+    return _Lexer(SuiteFileContext(lang=lang), data_only).build(source, curdir)
 
 
 def get_resource_model(source: Source, data_only: bool = False, curdir: str | None = None,
                        lang: LanguagesLike = None) -> File:
     """Build and validate an RF resource model."""
-    return _get_model(get_resource_tokens, source, data_only, curdir, lang)
+    return _Lexer(ResourceFileContext(lang=lang), data_only).build(source, curdir)
 
 
 def get_init_model(source: Source, data_only: bool = False, curdir: str | None = None,
                    lang: LanguagesLike = None) -> File:
     """Build and validate an RF initialization model."""
-    return _get_model(get_init_tokens, source, data_only, curdir, lang)
+    return _Lexer(InitFileContext(lang=lang), data_only).build(source, curdir)
 
 
 def tokenize_many(texts: Iterable[str], *, data_only: bool = False,
@@ -142,7 +178,5 @@ def get_models(sources: Iterable[Source], *, data_only: bool = False, curdir: st
     models = []
     for source, batch in zip(items, batches, strict=True):
         lexer = _Lexer(SuiteFileContext(lang=lang), data_only)
-        def tokens(source, data_only, lang, *, current=lexer, prepared=batch):
-            return current.consume(*prepared)
-        models.append(_get_model(tokens, source, data_only, curdir, lang))
+        models.append(lexer.build(source, curdir, batch))
     return models
