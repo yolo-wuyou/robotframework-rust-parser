@@ -1,0 +1,20 @@
+[build-system]
+requires = ["maturin==1.16.0"]
+build-backend = "maturin"
+
+[project]
+name = "robotframework-rust-parser"
+version = "0.1.0"
+description = "Experimental Rust tokenizer and compatible Robot Framework parser entry points"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["robotframework>=7.5,<7.6"]
+
+[tool.maturin]
+python-source = "python"
+module-name = "robotframework_rust_parser._native"
+features = ["python"]
+bindings = "pyo3"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

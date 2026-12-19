@@ -52,3 +52,22 @@ flowchart TD
 | model.blocks / visitor | 位置计算、访问、校验、写回和变换 | 高，Python 可变对象契约 |
 
 表中为代码路径分析，定量归因见性能基准。py 文件名相对 src/robot/parsing；各子包 __init__.py 重导出相关入口。
+
+## 原型接入点
+
+```mermaid
+flowchart LR
+  Read["RF Lexer._read"] --> Scan["Rust lines / spaces / pipes"]
+  Scan --> Clean["Row.finish / tokenize"]
+  Clean --> Raw["原始逻辑语句"]
+  Raw --> Hint["plain_call · 上下文待确认"]
+  Hint --> Bind["PyO3 · 创建 RF Token"]
+  Bind --> Guard{"测试或关键字体内且没有未闭合块"}
+  Guard -->|普通调用| Late["记录首词，设置分类完成后应用模板"]
+  Guard -->|其他语句| RF["恢复数据类型 → RF FileLexer.input"]
+  RF --> Emit["RF Lexer.get_tokens"]
+  Late --> Emit
+  Emit --> Ast["RF _get_model → 校验后 File"]
+```
+
+扫描切片只在输入有效期间借用，UTF-8 字节索引只用于切片，列号按码点计数。缓存键和跨文件可变状态不进入核心。普通调用要求首个数据单元为空，次单元非空，排除设置、赋值前缀和控制字。遇到模板时在惰性输出前修正关键词。文件间调用通过 ordered_map 并行，Python 转换和后续语义仍串行。
