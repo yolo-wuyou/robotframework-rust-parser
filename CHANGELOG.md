@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 local candidate
+
+- Added iter_models for ordered consumption with single-file reads by default and optional parallel scanning in bounded batches.
+- Added a caller-owned Rust BatchPool. The Python iterator releases staging references while yielding validated RF models and reuses one pool across batches.
+- Verified 409,300 differential comparisons and 297 upstream parsing acceptance tests. Added regression coverage for early close, generator-owned streams, read failures and language isolation.
+
 ## Batch diagnostics
 
 - Measured full list retention, time to first model, manual 32-file batches and repeated pool creation before adding a streaming batch API.

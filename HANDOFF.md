@@ -1,12 +1,18 @@
 # 后续交接
 
+最新候选为 **0.4.0**，实测报告见 [批量验收](docs/BATCHES.zh-CN.md)。dist/bounded 是本地未签名 wheel，.local/install-bounded 是本机隔离安装，已由 scripts/dev.ps1 优先选择。新接口见 [API](docs/API.md)。上游集成复跑请改用 `--label bounded`。完整单测的原版计时失败仍会让对照命令非零退出，必须核查失败列表。切勿以归档重建通过替代运行实际测试。
+
+0.4.0 的 409,300 项差分可由常规轮次、两套跨节、预加载与两套迭代对照复现。新批量测量命令为 `python -B benchmarks/model_batches.py .local/after-new bounded`，复算归档用 `python -B benchmarks/batch_report.py .local/batch-summary-new`。不会覆盖既有目录。建议优先评估调用方增量筛选的正确性与真实收益，特别注意变动的依赖资源和可变模型的归属。
+
+## 0.3.0 历史记录
+
 批量对照 0.3.0 完成。复跑用 `python -B benchmarks/model_batches.py .local/batch-new sections --modes probe manual eager` 和 `python -B benchmarks/pool_cost.py .local/pool-new.json sections`。两项均读取原来的 sections 安装，写入全新位置。
 
-最新结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。下一步关注真实工作区的有界批量处理和增量选择。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
+历史结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
 
 [上游集成](tests/integration/README.md)已覆盖完整 Python 单元测试和解析验收。使用 `--label sections` 或全新安装的 `--installation .local/suites-install`。结果使用新文件名。原版两次复测出现 `test_timeouts.TestTimer.test_time_left` 失败，保留非零状态。复现用 `python -B benchmarks/clock_resolution.py .local/new-clock.json`。本机集成驱动与锁定依赖位于 tests/integration，解压的工作副本及包含机器路径的日志仅在 .local 下。
 
-当前候选为 **0.3.0**，本地 wheel 位于 dist/sections，开发脚本优先选择 .local/install-sections。上一版保留在 .local/install-stream。请使用全新输出目录复测。新增跨节测试为 tests/section_matrix.py，分段数据和补充检查位于 results/small。
+0.3.0 本地 wheel 位于 dist/sections，安装在 .local/install-sections。上一版保留在 .local/install-stream。请使用全新输出目录复测。新增跨节测试为 tests/section_matrix.py，分段数据和补充检查位于 results/small。
 
 万文件第一轮为 .local/install-handle，Release 与差分位于 results/next/handle，单独插桩在 results/small/handle。基线 stream 与 handle 的读盘和路径判断须相加后比较，句柄检查已包含在 handle 的读取时间中。
 
@@ -30,7 +36,7 @@
 
 ## 当前状态
 
-已完成六阶段原型和截至 0.3.0 的后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+已完成六阶段原型和截至 0.4.0 的后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
 
 原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
 
@@ -45,6 +51,7 @@ python -B -m pytest -q
 python -B tests/upstream.py rust .local/recheck-upstream.json
 python -B tests/differential.py .local/recheck-files
 python -B tests/batch_parity.py .local/recheck-batches
+python -B tests/iter_parity.py .local/recheck-iterator
 python -B tests/section_matrix.py .local/recheck-sections
 python -B tests/preloaded.py .local/recheck-texts
 python -B benchmarks/report.py results .local/recheck-report

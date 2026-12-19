@@ -1,16 +1,16 @@
 # robotframework-rust-parser
 
-[English](README.md) · [0.3.0 验收报告](docs/SMALL_FILES.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
+[English](README.md) · [0.4.0 验收报告](docs/BATCHES.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
 
 这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
 
 ## 在 Windows 使用
 
-本机验证环境为 CPython 3.12 x64。0.3.0 的交付 wheel 位于 dist/sections。Rust 负责分词、标准节标题、赋值目标识别、VAR 选项与 RETURN 候选，RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
+本机验证环境为 CPython 3.12 x64。0.4.0 的交付 wheel 位于 dist/bounded。Rust 负责分词、标准节标题、赋值目标识别、VAR 选项与 RETURN 候选，RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
 
 ```powershell
 python -m venv .local\demo
-.\.local\demo\Scripts\python.exe -m pip install .\dist\sections\robotframework_rust_parser-0.3.0-cp312-cp312-win_amd64.whl
+.\.local\demo\Scripts\python.exe -m pip install .\dist\bounded\robotframework_rust_parser-0.4.0-cp312-cp312-win_amd64.whl
 .\.local\demo\Scripts\python.exe -c "from robotframework_rust_parser import get_model; print(get_model('*** Test Cases ***\nDemo\n    No Operation\n').sections[0].body[0].name)"
 ```
 
@@ -23,6 +23,16 @@ source = "*** Test Cases ***\n示例\n    Log    你好 🦀\n"
 print([(t.type, t.value, t.lineno, t.col_offset) for t in get_tokens(source)])
 assert get_model(source).sections[0].body[0].name == "示例"
 assert len(get_models([source, source], threads=2)) == 2
+```
+
+可按顺序消费大量测试套件。默认单线程每次读取一个输入。多线程模式按批读取并复用 Rayon 线程池，读入错误会中止当前批次。内存收益取决于调用方是否及时释放已返回的模型。详见[接口说明](docs/API.md)。
+
+```python
+from pathlib import Path
+from robotframework_rust_parser import iter_models
+
+for suite in iter_models(Path("suites").glob("*.robot"), threads=4, batch_size=32):
+    print(suite.source, len(suite.sections))
 ```
 
 ## 从源码重建并验证
@@ -46,13 +56,14 @@ python -B tests/upstream.py python .local/original.json
 python -B tests/upstream.py rust .local/rust.json
 python -B tests/differential.py .local/compare
 python -B tests/batch_parity.py .local/batches
+python -B tests/iter_parity.py .local/iter-check
 ```
 
 测试读取 refs.json 固定的源码。目录和结果文件须使用新名字，避免覆盖历史结果。详见[基准复现](benchmarks/README.md)。Linux 和 macOS 可参照英文 README，CI 配置尚未通过远端执行。
 
 ## 选择使用方式
 
-0.3.0 覆盖的 320,372 项差分全部一致，上游 297 项解析验收全部通过。完整上游 Python 单测候选三轮均通过 2,463 项，1 项受 Python 版本限制跳过。原版复跑两次遇到时钟断言失败。见[实测报告](docs/SMALL_FILES.zh-CN.md)及[集成测试方法](tests/integration/README.md)。
+0.4.0 覆盖的 409,300 项差分全部一致，上游 297 项解析验收全部通过。完整上游 Python 单测候选通过 2,463 项，1 项受 Python 版本限制跳过。原版对照的时钟断言失败，驱动返回了非零退出码。见[实测报告](docs/BATCHES.zh-CN.md)及[集成测试方法](tests/integration/README.md)。
 
 - 已有 Python 工具需要读写 RF 模型时，显式替换导入。资源与初始化文件请选各自入口。
 - 扫描海量文本时，先评估是否需要生成完整 AST。原生批量计数只返回数字，不能用于要求语义模型的工作。

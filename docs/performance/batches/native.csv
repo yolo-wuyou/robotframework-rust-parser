@@ -1,0 +1,9 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+sections,space,194.671,204.284,186.976,1.0926
+sections,pipes,255.405,265.441,210.012,1.2639
+sections,continued,295.243,308.884,213.586,1.4462
+sections,long_chain,509.881,539.125,320.358,1.6829
+bounded,space,134.83,145.379,129.515,1.1225
+bounded,pipes,185.381,196.535,146.167,1.3446
+bounded,continued,232.481,235.488,149.812,1.5719
+bounded,long_chain,505.048,521.631,350.965,1.4863

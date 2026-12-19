@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" role="img">
+<title>Peak process memory while consuming validated RF suites in input order</title>
+<rect width="1080" height="680" fill="#f2f6f9"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172f44">
+<text x="36" y="50" font-size="27" font-weight="bold">Peak memory while consuming complete models</text>
+<text x="36" y="82" font-size="16">Windows x64   ·   CPython 3.12   ·   0.4.0 Release   ·   Maximum working set across 10 trials per process</text>
+<rect x="32" y="110" width="498" height="450" rx="12" fill="white"/>
+<text x="52" y="150" font-size="21" font-weight="bold">Spryker   /   1,064 files</text>
+<text x="52" y="195" font-size="16">RF get_model loop</text>
+<text x="507" y="195" font-size="16" text-anchor="end">48.93 MiB</text>
+<rect x="52" y="206" width="79.62" height="22" rx="3" fill="#64778f"/>
+<text x="52" y="269" font-size="16">get_models, all, 8 threads</text>
+<text x="507" y="269" font-size="16" text-anchor="end">239.66 MiB</text>
+<rect x="52" y="280" width="390.00" height="22" rx="3" fill="#905079"/>
+<text x="52" y="343" font-size="16">get_models, 32, 8 threads</text>
+<text x="507" y="343" font-size="16" text-anchor="end">65.09 MiB</text>
+<rect x="52" y="354" width="105.92" height="22" rx="3" fill="#886137"/>
+<text x="52" y="417" font-size="16">iter_models, 1 thread</text>
+<text x="507" y="417" font-size="16" text-anchor="end">48.44 MiB</text>
+<rect x="52" y="428" width="78.82" height="22" rx="3" fill="#017568"/>
+<text x="52" y="491" font-size="16">iter_models, 32, 8 threads</text>
+<text x="507" y="491" font-size="16" text-anchor="end">62.36 MiB</text>
+<rect x="52" y="502" width="101.48" height="22" rx="3" fill="#2772a5"/>
+<rect x="546" y="110" width="498" height="450" rx="12" fill="white"/>
+<text x="566" y="150" font-size="21" font-weight="bold">Synthetic   /   10,000 files</text>
+<text x="566" y="195" font-size="16">RF get_model loop</text>
+<text x="1021" y="195" font-size="16" text-anchor="end">49.62 MiB</text>
+<rect x="566" y="206" width="80.74" height="22" rx="3" fill="#64778f"/>
+<text x="566" y="269" font-size="16">get_models, all, 8 threads</text>
+<text x="1021" y="269" font-size="16" text-anchor="end">137.96 MiB</text>
+<rect x="566" y="280" width="224.51" height="22" rx="3" fill="#905079"/>
+<text x="566" y="343" font-size="16">get_models, 32, 8 threads</text>
+<text x="1021" y="343" font-size="16" text-anchor="end">52.70 MiB</text>
+<rect x="566" y="354" width="85.77" height="22" rx="3" fill="#886137"/>
+<text x="566" y="417" font-size="16">iter_models, 1 thread</text>
+<text x="1021" y="417" font-size="16" text-anchor="end">50.52 MiB</text>
+<rect x="566" y="428" width="82.21" height="22" rx="3" fill="#017568"/>
+<text x="566" y="491" font-size="16">iter_models, 32, 8 threads</text>
+<text x="1021" y="491" font-size="16" text-anchor="end">51.68 MiB</text>
+<rect x="566" y="502" width="84.10" height="22" rx="3" fill="#2772a5"/>
+<text x="36" y="602" font-size="17">Both panels use the same scale. Consumers check file order and section counts, then release each model.</text>
+<text x="36" y="635" font-size="17">The full-list API retains every model. The 32-file variants bound read-ahead by file count.</text>
+</g></svg>

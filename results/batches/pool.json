@@ -1,0 +1,303 @@
+{
+  "dataset": {
+    "files": 1000,
+    "bytes": 120318,
+    "lines": 6400,
+    "sha256": "58c465b825aeb3933d788d5da3c87957913f849c88ee0ab88e24127a9e2ec5d9"
+  },
+  "extension": {
+    "sha256": "225ca531dbefe50ce7c990b38410eb07bc547f7768be759e443b9f752684b54d",
+    "adapter_sha256": "25b8bef4437b38ebcca8d9694765cd017c61d7724105ae0265c0195b838bdb02"
+  },
+  "window": 32,
+  "rows": [
+    {
+      "trial": 1,
+      "position": 0,
+      "mode": "fresh",
+      "elapsed_ns": 22589000,
+      "cpu_ns": 62500000,
+      "checksum": 25400
+    },
+    {
+      "trial": 1,
+      "position": 1,
+      "mode": "reuse",
+      "elapsed_ns": 9843300,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 1,
+      "position": 2,
+      "mode": "serial",
+      "elapsed_ns": 5925700,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "position": 0,
+      "mode": "serial",
+      "elapsed_ns": 5890800,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "position": 1,
+      "mode": "reuse",
+      "elapsed_ns": 10919900,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "position": 2,
+      "mode": "fresh",
+      "elapsed_ns": 21235100,
+      "cpu_ns": 187500000,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "position": 0,
+      "mode": "reuse",
+      "elapsed_ns": 8088200,
+      "cpu_ns": 140625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "position": 1,
+      "mode": "serial",
+      "elapsed_ns": 5822200,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "position": 2,
+      "mode": "fresh",
+      "elapsed_ns": 22018700,
+      "cpu_ns": 93750000,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "position": 0,
+      "mode": "fresh",
+      "elapsed_ns": 19022100,
+      "cpu_ns": 46875000,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "position": 1,
+      "mode": "serial",
+      "elapsed_ns": 5973400,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "position": 2,
+      "mode": "reuse",
+      "elapsed_ns": 11147600,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "position": 0,
+      "mode": "serial",
+      "elapsed_ns": 5980700,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "position": 1,
+      "mode": "fresh",
+      "elapsed_ns": 21756800,
+      "cpu_ns": 93750000,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "position": 2,
+      "mode": "reuse",
+      "elapsed_ns": 9212500,
+      "cpu_ns": 125000000,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "position": 0,
+      "mode": "reuse",
+      "elapsed_ns": 12099800,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "position": 1,
+      "mode": "fresh",
+      "elapsed_ns": 20498000,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "position": 2,
+      "mode": "serial",
+      "elapsed_ns": 6175500,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "position": 0,
+      "mode": "fresh",
+      "elapsed_ns": 20351200,
+      "cpu_ns": 46875000,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "position": 1,
+      "mode": "reuse",
+      "elapsed_ns": 11708200,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "position": 2,
+      "mode": "serial",
+      "elapsed_ns": 5778200,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "position": 0,
+      "mode": "serial",
+      "elapsed_ns": 5740900,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "position": 1,
+      "mode": "reuse",
+      "elapsed_ns": 13922200,
+      "cpu_ns": 46875000,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "position": 2,
+      "mode": "fresh",
+      "elapsed_ns": 22521400,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "position": 0,
+      "mode": "reuse",
+      "elapsed_ns": 9333400,
+      "cpu_ns": 140625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "position": 1,
+      "mode": "serial",
+      "elapsed_ns": 5777900,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "position": 2,
+      "mode": "fresh",
+      "elapsed_ns": 18305100,
+      "cpu_ns": 93750000,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "position": 0,
+      "mode": "fresh",
+      "elapsed_ns": 19230800,
+      "cpu_ns": 46875000,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "position": 1,
+      "mode": "serial",
+      "elapsed_ns": 6263700,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "position": 2,
+      "mode": "reuse",
+      "elapsed_ns": 8948700,
+      "cpu_ns": 140625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "position": 0,
+      "mode": "serial",
+      "elapsed_ns": 6057200,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "position": 1,
+      "mode": "fresh",
+      "elapsed_ns": 21642500,
+      "cpu_ns": 78125000,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "position": 2,
+      "mode": "reuse",
+      "elapsed_ns": 9573800,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "position": 0,
+      "mode": "reuse",
+      "elapsed_ns": 10811400,
+      "cpu_ns": 0,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "position": 1,
+      "mode": "fresh",
+      "elapsed_ns": 21066400,
+      "cpu_ns": 31250000,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "position": 2,
+      "mode": "serial",
+      "elapsed_ns": 6033800,
+      "cpu_ns": 15625000,
+      "checksum": 25400
+    }
+  ]
+}

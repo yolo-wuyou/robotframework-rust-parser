@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
 from io import BufferedReader
+from operator import index
 import os
 from pathlib import Path
 from stat import S_ISREG
@@ -50,7 +51,7 @@ _PREDICTED_TYPES = frozenset((
 __all__ = [
     "get_tokens", "get_resource_tokens", "get_init_tokens",
     "get_model", "get_resource_model", "get_init_model", "get_models",
-    "Token", "Tokenizer", "tokenize_many", "count_many",
+    "Token", "Tokenizer", "tokenize_many", "count_many", "iter_models",
 ]
 
 
@@ -323,3 +324,56 @@ def get_models(sources: Iterable[Source], *, data_only: bool = False, curdir: st
         lexer = _Lexer(SuiteFileContext(lang=_language_config(lang)), data_only)
         models.append(lexer.build(source, curdir, batch, path))
     return models
+
+
+def iter_models(sources: Iterable[Source], *, data_only: bool = False,
+                curdir: str | None = None, lang: LanguagesLike = None,
+                threads: int = 1, batch_size: int = 32) -> Iterator[File]:
+    """Yield validated suites in order. One thread reads exactly one input at a time.
+
+    Parallel scanning reads up to batch_size sources before yielding. A read
+    failure aborts that window. Closing the generator discards pending tokens
+    and releases its private pool. No caller-owned streams are closed.
+    """
+    threads, batch_size = index(threads), index(batch_size)
+    if threads < 1 or batch_size < 1:
+        raise ValueError("threads and batch_size must be positive")
+    if threads == 1 or batch_size == 1:
+        for source in sources:
+            yield get_model(source, data_only, curdir, lang)
+        return
+    reader = Lexer(SuiteFileContext())
+    inputs = iter(sources)
+    pool = None
+    while True:
+        items, texts = [], []
+        for _ in range(batch_size):
+            try:
+                source = next(inputs)
+            except StopIteration:
+                break
+            # A generator can close a stream when asked for the next item.
+            text, path = _read_model_source(reader, source)
+            items.append((source, path))
+            texts.append(text)
+            del source, text
+        if not items:
+            return
+        if pool is None and len(items) > 1:
+            pool = _native.WindowPool(min(threads, len(items)))
+        try:
+            batches = _factory.scan_many(texts, data_only, True, min(threads, len(items)), pool)
+        except UnicodeEncodeError:
+            batches = [_scan(text, data_only, True) for text in texts]
+        del texts
+        # Release each window's staging lists as the consumer advances.
+        final = len(items) < batch_size
+        items.reverse()
+        batches.reverse()
+        while items:
+            source, path = items.pop()
+            lexer = _Lexer(SuiteFileContext(lang=_language_config(lang)), data_only)
+            yield lexer.build(source, curdir, batches.pop(), path)
+            del lexer, source
+        if final:
+            return

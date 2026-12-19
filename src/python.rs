@@ -1,5 +1,6 @@
 use crate::{
-    Kind, Role, Section, Statement, ordered_map, predict, section_header, statements, tokenize,
+    BatchPool, Kind, Role, Section, Statement, ordered_map, predict, section_header, statements,
+    tokenize,
 };
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -125,6 +126,19 @@ fn borrow_inputs<'a>(py: Python<'a>, inputs: &'a [Py<PyString>]) -> PyResult<Vec
     inputs.iter().map(|s| s.bind(py).to_str()).collect()
 }
 
+#[pyclass(frozen)]
+struct WindowPool(BatchPool);
+
+#[pymethods]
+impl WindowPool {
+    #[new]
+    fn new(py: Python<'_>, threads: usize) -> PyResult<Self> {
+        py.detach(|| BatchPool::new(threads))
+            .map(Self)
+            .map_err(PyValueError::new_err)
+    }
+}
+
 #[pymethods]
 impl Factory {
     #[new]
@@ -208,6 +222,7 @@ impl Factory {
         }
     }
 
+    #[pyo3(signature = (texts, data_only, predict, threads, pool=None))]
     fn scan_many<'py>(
         &self,
         py: Python<'py>,
@@ -215,10 +230,14 @@ impl Factory {
         data_only: bool,
         predict: bool,
         threads: usize,
+        pool: Option<&WindowPool>,
     ) -> PyResult<Vec<Rows<'py>>> {
         let sources = borrow_inputs(py, &texts)?;
         let batch = py
-            .detach(|| ordered_map(&sources, threads, |s| tokenize(s, data_only)))
+            .detach(|| match pool {
+                Some(pool) => Ok(pool.0.map(&sources, |s| tokenize(s, data_only))),
+                None => ordered_map(&sources, threads, |s| tokenize(s, data_only)),
+            })
             .map_err(PyValueError::new_err)?;
         batch
             .into_iter()
@@ -246,6 +265,7 @@ fn count_many(
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<Factory>()?;
+    module.add_class::<WindowPool>()?;
     module.add_function(wrap_pyfunction!(count_many, module)?)?;
     module.add("release", !cfg!(debug_assertions))?;
     Ok(())

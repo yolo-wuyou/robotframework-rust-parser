@@ -13,7 +13,7 @@ python -B tests/upstream_suites.py .local/parsing-new.json parsing --installatio
 python -B benchmarks/clock_resolution.py .local/clock-new.json
 ```
 
-With the original local experiment available, replace `--installation .local/suites-install` with `--label sections` to enforce the recorded native and Python hashes. A fresh build may differ at the binary level. Each run records both actual hashes, the runner hash, RF revision, dependency versions, sorted test ID digest, exceptions to successful execution, child process counts and parser call counts. The driver fails on any failed test, nonzero status, missing parser activity or difference between both records.
+With the original local experiment available, replace `--installation .local/suites-install` with `--label bounded` for 0.4.0 or `--label sections` for 0.3.0 to enforce the recorded native and Python hashes. A fresh build may differ at the binary level. Each run records both actual hashes, the runner hash, RF revision, dependency versions, sorted test ID digest, exceptions to successful execution, child process counts and parser call counts. The driver fails on any failed test, nonzero status, missing parser activity or difference between both records.
 
 - The parent archives the pinned Git revision to separate new directories for Python and the wheel. It redirects temporary files, copies the runner once, and checks the reference tree before and after the experiment. Raw logs and XML stay in the ignored .local directory because they contain machine paths.
 - The unit driver uses RF's own utest/run.py discovery. Both sides count the six public entry points in the RF namespaces used by the tests and suite builder. Only the candidate process changes the backend and raw Tokenizer class.

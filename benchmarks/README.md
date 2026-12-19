@@ -108,3 +108,21 @@ tests/preloaded.py performs a separate full model and round-trip comparison for 
 An additional current-session Python worker control is archived under results/small/python. Compare its maximum per-process working set with results/next/sections/release while retaining the original results/baseline figures. The independent first_file.py experiment runs Python and the 0.3.0 wheel in new interpreter processes in alternating order, using the same PYTHONPATH. Startup includes imports, the first validated model, checksum output and process exit. The filesystem cache is uncontrolled. worker_report.py reads the archived controls and regenerates both tables.
 
 To audit the archived data and regenerate the figures use `python -B benchmarks/report.py results .local/regenerated` with a fresh destination. It validates all four sets of group trials, the paired checksums, the input fingerprints and both full differential summaries. The CSV uses nanoseconds for totals and milliseconds for latency and stage columns. The Python baseline report contains run-specific commentary for this one Windows host.
+
+## Comparing model consumption with and without a list
+
+Use separate output names and the matching local Release installations. The archived `sections` and `bounded` labels identify 0.3.0 and 0.4.0 respectively. The build gate requires the Git history of both original Rust tokenizers. The report only needs committed records.
+
+```powershell
+. .\scripts\dev.ps1
+python -B benchmarks/model_batches.py .local/previous-batch sections --modes probe manual eager
+python -B benchmarks/pool_cost.py .local/previous-pool.json sections
+python -B tests/iter_parity.py .local/new-iterator
+python -B benchmarks/window_pool.py .local/scan-pool.json bounded
+python -B benchmarks/model_batches.py .local/current-batch bounded
+python -B benchmarks/batch_report.py .local/batch-tables
+```
+
+Each dataset and mode runs in a fresh process for 10 consecutive trials. Time from the start of consumption through the first validated File and the complete loop. Start after imports and path enumeration, using ordinary file reads, no AST cache and uncontrolled OS file caching. All consumers check the source of every model and sum the section counts. The consumer releases its own reference after each check. The full-list producer necessarily retains all models. The manual control passes 32 paths to get_models per call. The parallel iterator uses the same window size and 8 scanning threads. The serial iterator and original RF loop request one result at a time. Windows peak working set includes interpreter and allocator state and is cumulative across trials in that worker. Report the maximum per worker. Comparisons between separate workers may include changes in disk and CPU conditions.
+
+The one-off probe takes working-set snapshots during an instrumented equivalent of get_models. The snapshots include prior allocations. The pool_cost.py diagnostic times native counts. The window_pool.py diagnostic runs the same 0.4.0 scan and Python token conversion with a fresh pool per window, one reused pool per trial, and no pool. Both use the same 1,000 preloaded texts in 12 interleaved rounds. Neither diagnostic is used as a model speedup. The batch report rebuilds the archived CSV and SVG files, verifies labels and binary hashes, checks ordered stream parity, and includes the standard seven-dataset Release measurements.

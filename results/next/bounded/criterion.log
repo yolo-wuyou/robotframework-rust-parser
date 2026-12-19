@@ -1,0 +1,34 @@
+   Compiling robotframework-rust-parser v0.4.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.05s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/385173b3367fe063\out\tokenizer-385173b3367fe063.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0287 s (14k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [111.74 µs 112.52 µs 113.60 µs]
+                        thrpt:  [243.45 MiB/s 245.80 MiB/s 247.52 MiB/s]
+                 change:
+                        time:   [−28.567% −24.913% −21.154%] (p = 0.00 < 0.05)
+                        thrpt:  [+26.830% +33.180% +39.991%]
+                        Performance has improved.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0119 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [155.23 µs 155.94 µs 156.66 µs]
+                        thrpt:  [188.72 MiB/s 189.59 MiB/s 190.45 MiB/s]
+                 change:
+                        time:   [−20.554% −14.428% −7.4499%] (p = 0.00 < 0.05)
+                        thrpt:  [+8.0496% +16.861% +25.871%]
+                        Performance has improved.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0045 s (14k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [140.03 µs 142.07 µs 145.27 µs]
+                        thrpt:  [223.20 MiB/s 228.24 MiB/s 231.55 MiB/s]
+                 change:
+                        time:   [−4.0701% −1.0575% +1.4509%] (p = 0.52 > 0.05)
+                        thrpt:  [−1.4301% +1.0688% +4.2428%]
+                        No change in performance detected.
+

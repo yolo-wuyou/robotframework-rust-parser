@@ -1,0 +1,102 @@
+{
+  "dataset": "n10000",
+  "mode": "single",
+  "window": 32,
+  "label": "bounded",
+  "extension": {
+    "sha256": "225ca531dbefe50ce7c990b38410eb07bc547f7768be759e443b9f752684b54d",
+    "adapter_sha256": "25b8bef4437b38ebcca8d9694765cd017c61d7724105ae0265c0195b838bdb02"
+  },
+  "rows": [
+    {
+      "trial": 1,
+      "elapsed_ns": 2100150900,
+      "cpu_ns": 2093750000,
+      "first_ns": 513500,
+      "checksum": 20000,
+      "rss_start_bytes": 49745920,
+      "peak_rss_bytes": 52961280
+    },
+    {
+      "trial": 2,
+      "elapsed_ns": 2138988900,
+      "cpu_ns": 2125000000,
+      "first_ns": 304300,
+      "checksum": 20000,
+      "rss_start_bytes": 52961280,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 3,
+      "elapsed_ns": 2132498400,
+      "cpu_ns": 2140625000,
+      "first_ns": 390700,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 4,
+      "elapsed_ns": 2171761900,
+      "cpu_ns": 2140625000,
+      "first_ns": 386000,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 5,
+      "elapsed_ns": 2082767200,
+      "cpu_ns": 2078125000,
+      "first_ns": 320000,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 6,
+      "elapsed_ns": 2089858200,
+      "cpu_ns": 2093750000,
+      "first_ns": 269000,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 7,
+      "elapsed_ns": 2094513300,
+      "cpu_ns": 2093750000,
+      "first_ns": 312300,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 8,
+      "elapsed_ns": 2145371900,
+      "cpu_ns": 2125000000,
+      "first_ns": 382300,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 9,
+      "elapsed_ns": 2219091400,
+      "cpu_ns": 2218750000,
+      "first_ns": 352600,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    },
+    {
+      "trial": 10,
+      "elapsed_ns": 2105096900,
+      "cpu_ns": 2078125000,
+      "first_ns": 374600,
+      "checksum": 20000,
+      "rss_start_bytes": 52973568,
+      "peak_rss_bytes": 52973568
+    }
+  ]
+}
