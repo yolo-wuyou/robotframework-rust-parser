@@ -27,3 +27,9 @@
 ## 优化后复测
 
 v2 以相同清单重新进行全量差分，逐组结果与上表相同，见 [v2 结果](../results/validation/rust-v2/summary.json)。另设单行语句、延迟模板、无 curdir 的 data_only 以及大文件分块边界测试。表中结果限于实际语料和版本，不代表对任意输入的形式化证明。多文件模型批次另做顺序、重复项、异常和等价性测试。
+
+## 最终交付包
+
+最终将异常前已经产出的 Token 序列加入断言。交付 wheel 在[固定源码](../results/validation/final-pinned/summary.json)和 [PyPI 7.5.1](../results/validation/final-released/summary.json) 各通过 52 项 pytest 和 99926 次差分。两次使用同一批文件，不重复计入样本数。20 个一致异常对应 8 个上游样本，详见[逐项清单](../results/validation/expected-exceptions.json)。每次输出目录各有一份空的 differences.jsonl。
+
+tests/batch_parity.py 将两个外部项目与万文件语料按 32 个文件分批，在 data_only 两种模式下对照原版的原始语句、计数及 1 和 8 线程完整模型。对照包含原始路径、顺序和节点位置，共 11115 个文件、[88920 个比较项](../results/validation/batches/summary.json)，差异为零。只比较 suite 语义，不能推断资源或初始化批量接口。

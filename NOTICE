@@ -1,0 +1,12 @@
+robotframework-rust-parser
+
+This independent prototype adapts lexical rules and parser integration from
+Robot Framework (https://github.com/robotframework/robotframework).
+Copyright 2008-2015 Nokia Networks
+Copyright 2016- Robot Framework Foundation
+Licensed under Apache License 2.0.
+
+Modifications include a Rust scanner, a Python compatibility adapter,
+a benchmark-specific Python lexer and a differential runner.
+Robot Framework is a trademark of the Robot Framework Foundation.
+No affiliation or endorsement is implied.

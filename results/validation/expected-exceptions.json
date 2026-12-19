@@ -1,0 +1,182 @@
+[
+ [
+  ".local/refs/upstream/atest/testdata/cli/dryrun/dryrun.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/cli/dryrun/dryrun.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/keywords/type_conversion/secret.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/keywords/type_conversion/secret.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": false
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_model",
+  {
+   "data_only": false,
+   "curdir": null
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": false
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/invalid_encoding/invalid_encoding.robot",
+  "get_model",
+  {
+   "data_only": true,
+   "curdir": "/tmp/source"
+  },
+  "DataError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/suite_settings.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/suite_settings.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/test_settings.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/test_settings.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/user_keyword_settings.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/parsing/user_keyword_settings.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/variables/dict_variable_items.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/variables/dict_variable_items.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/variables/python_evaluation.robot",
+  "get_tokens",
+  {
+   "data_only": false,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ],
+ [
+  ".local/refs/upstream/atest/testdata/variables/python_evaluation.robot",
+  "get_tokens",
+  {
+   "data_only": true,
+   "tokenize_variables": true
+  },
+  "VariableError"
+ ]
+]

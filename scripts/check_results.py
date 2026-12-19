@@ -1,0 +1,85 @@
+"""Audit delivered measurements and test evidence without changing them."""
+import csv
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / "results"
+VALIDATION = RESULTS / "validation"
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf8"))
+
+
+def validation():
+    for name in ("python", "rust-v1", "rust-v2", "portable-upstream"):
+        data = read(VALIDATION / (name + ".json"))
+        assert data["total"] == 327
+        assert not any(data[k] for k in ("errors", "failures", "skipped", "unexpected_successes"))
+    for name, n, files in (
+        ("final-pinned", 99926, 12491), ("final-released", 99926, 12491),
+        ("batches", 88920, 11115), ("optimized", 24982, 12491),
+    ):
+        folder = VALIDATION / name
+        data = read(folder / "summary.json")
+        assert sum(x["files"] for x in data.values()) == files
+        assert sum(x["comparisons"] for x in data.values()) == n
+        assert all(x["mismatches"] == 0 for x in data.values())
+        assert not (folder / "differences.jsonl").read_bytes()
+        if name.startswith("final-"):
+            assert sum(x["exceptions"] for x in data.values()) == 20
+            assert "52 passed" in (VALIDATION / f"{name}.log").read_text()
+    assert len(read(VALIDATION / "expected-exceptions.json")) == 20
+    evidence = read(VALIDATION / "wheel-integrity.json")
+    assert evidence["record_verified"] and evidence["release"]
+    wheel = ROOT / "dist/portable" / evidence["filename"]
+    if wheel.exists():
+        assert hashlib.sha256(wheel.read_bytes()).hexdigest() == evidence["sha256"]
+
+
+def tables():
+    for folder in ("criterion", "criterion-v2", "criterion-repeat"):
+        for case in ("space", "pipes", "continued"):
+            raw = read(RESULTS / folder / case / "sample.json")
+            assert len(raw["times"]) == len(raw["iters"]) == 20
+    with tempfile.TemporaryDirectory(dir=ROOT / ".local") as work:
+        output = Path(work) / "charts"
+        subprocess.run([sys.executable, "-B", ROOT / "benchmarks/report.py",
+                        RESULTS, output], check=True)
+        for p in output.iterdir():
+            archived = ROOT / "docs/performance" / p.name
+            assert p.read_text(encoding="utf8") == archived.read_text(encoding="utf8"), p.name
+            if p.suffix == ".svg":
+                ET.parse(p)
+    with (ROOT / "docs/performance/summary.csv").open(encoding="utf8") as f:
+        assert len(list(csv.DictReader(f))) == 112
+    for p in RESULTS.rglob("*.ns.json.gz"):
+        raw = json.loads(gzip.decompress(p.read_bytes()))
+        assert len(raw) >= 10
+        assert all(v >= 0 for row in raw for v in row)
+
+
+def links():
+    for path in (*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
+                 ROOT / "benchmarks/README.md"):
+        text = path.read_text(encoding="utf8")
+        for url in re.findall(r"\]\(([^)]+)\)", text):
+            if not url.startswith(("https://", "http://", "#")):
+                target = (path.parent / url.split("#", 1)[0]).resolve()
+                assert target.is_relative_to(ROOT) and target.exists(), (path.name, url)
+
+
+if __name__ == "__main__":
+    (ROOT / ".local").mkdir(exist_ok=True)
+    validation()
+    tables()
+    links()
+    print("Archived results, regenerated plots and local documentation links verified.")

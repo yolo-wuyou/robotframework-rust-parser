@@ -1,0 +1,60 @@
+# robotframework-rust-parser
+
+[English](README.md) · [验收报告](docs/ACCEPTANCE.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md)
+
+这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
+
+## 在 Windows 使用
+
+本机验证环境为 CPython 3.12 x64。交付的 wheel 位于 dist/portable 目录。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
+
+```powershell
+python -m venv .local\demo
+.\.local\demo\Scripts\python.exe -m pip install .\dist\portable\robotframework_rust_parser-0.1.0-cp312-cp312-win_amd64.whl
+.\.local\demo\Scripts\python.exe -c "from robotframework_rust_parser import get_model; print(get_model('*** Test Cases ***\nDemo\n    No Operation\n').sections[0].body[0].name)"
+```
+
+在当前开发工作区已有 .venv 和 .local 时，可直接执行 `. .\scripts\dev.ps1` 在当前 PowerShell 中选择虚拟环境、私有 Rust 工具链和固定的 RF 源码。该脚本不改系统设置。全新源码检出不含二进制产物，可按下节重建。
+
+```python
+from robotframework_rust_parser import get_tokens, get_model, get_models
+
+source = "*** Test Cases ***\n示例\n    Log    你好 🦀\n"
+print([(t.type, t.value, t.lineno, t.col_offset) for t in get_tokens(source)])
+assert get_model(source).sections[0].body[0].name == "示例"
+assert len(get_models([source, source], threads=2)) == 2
+```
+
+## 从源码重建并验证
+
+需要 Git、CPython 和 Rust Stable。本机 Rust 1.100.1 的 GNU 目标配合完整 MinGW binutils，确保 as 和 dlltool 在同一工具目录。其他平台和 MSVC 构建未在本机验证。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -B benchmarks/corpus.py
+python -B scripts/check_results.py
+maturin build --release --locked -i python
+python -m pip install --no-index --no-deps --find-links target/wheels robotframework-rust-parser
+. .\scripts\dev.ps1
+cargo test --locked --release
+cargo fmt --check
+cargo clippy --locked --release --all-targets --all-features -- -D warnings
+python -B -m pytest -q
+python -B tests/upstream.py python .local/original.json
+python -B tests/upstream.py rust .local/rust.json
+python -B tests/differential.py .local/compare
+python -B tests/batch_parity.py .local/batches
+```
+
+测试读取 refs.json 固定的源码。目录和结果文件须使用新名字，避免覆盖历史结果。详见[基准复现](benchmarks/README.md)。Linux 和 macOS 可参照英文 README，CI 配置尚未通过远端执行。
+
+## 选择使用方式
+
+- 已有 Python 工具需要读写 RF 模型时，显式替换导入。资源与初始化文件请选各自入口。
+- 扫描海量文本时，先评估是否需要生成完整 AST。原生批量计数只返回数字，不能用于要求语义模型的工作。
+- 需要修改返回对象时，不应共享同一缓存对象。项目没有默认开启缓存或持久化。
+- [兼容性](docs/COMPATIBILITY.md)、[已知限制](KNOWN_ISSUES.md)、[技术决策](DECISIONS.md) 和 [PR 草稿](docs/UPSTREAM_PR.md) 均随仓库维护。
+
+适用 [Apache-2.0](LICENSE)。[第三方声明](THIRD_PARTY.md) 和 [NOTICE](NOTICE) 保留权利人信息。项目未经官方背书。

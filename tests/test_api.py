@@ -134,3 +134,11 @@ def test_large_chunk_boundary_with_continuation():
     for simple in (False, True):
         assert raw(ReferenceTokenizer, text, simple) == raw(candidate.Tokenizer, text, simple)
     assert evaluate(reference, "get_model", text, {}) == evaluate(candidate, "get_model", text, {})
+
+
+def test_exception_comparison_preserves_token_prefix():
+    text = "*** Test Cases ***\nCase\n    Log    ${broken\n"
+    result = evaluate(reference, "get_tokens", text, dict(tokenize_variables=True))
+    assert result[:3] == ("exception", "robot.errors", "VariableError")
+    assert result[4] and result[4][0][2] == reference.Token.TESTCASE_HEADER
+    assert result == evaluate(candidate, "get_tokens", text, dict(tokenize_variables=True))

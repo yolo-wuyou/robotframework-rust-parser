@@ -1,3 +1,25 @@
 # 后续交接
 
-以此目录为独立 Git 根目录。固定版本见 refs.json，检出在 .local/refs，虚拟环境在 .venv，项目工具在 .local/cargo 和 .local/rustup。不得直接改动上游。原型及兼容验证已完成，接下来采集 Release 结果。Windows GNU 工具需优先将 .local/toolchain/mingw64/bin 放入当前进程 PATH。
+以此目录为独立 Git 根目录。固定版本见 refs.json，检出在 .local/refs，虚拟环境在 .venv，项目工具在 .local/cargo 和 .local/rustup。不得直接改动上游。Windows GNU 使用 .local/toolchain/mingw64/bin 中配套的 as 和 dlltool。已有工作区执行 `. .\scripts\dev.ps1` 即可选择本地环境。
+
+## 当前状态
+
+已完成六阶段原型。[中文验收](docs/ACCEPTANCE.zh-CN.md) 说明通过项和限制。交付 wheel 在 dist/portable，早期构建保留在 dist 根目录和 target 中，仅供开发。不要上传任何早期构建。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+
+原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
+
+## 复核入口
+
+```powershell
+. .\scripts\dev.ps1
+git status --short
+python -B scripts/check_results.py
+cargo test --release --offline --locked
+python -B -m pytest -q
+python -B tests/upstream.py rust .local/recheck-upstream.json
+python -B tests/differential.py .local/recheck-files
+python -B tests/batch_parity.py .local/recheck-batches
+python -B benchmarks/report.py results .local/recheck-report
+```
+
+下一步优先检查纯 Rust 的管道和续行收集回退，并优化 Python 对象分配。不要将原生计数指标和完整建模混用。完整上游测试和跨平台验证待补。提交 Issue、PR、推送和发布均未授权。

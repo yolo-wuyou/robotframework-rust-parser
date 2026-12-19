@@ -4,6 +4,7 @@ import ast
 from collections import Counter
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -11,7 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmarks"))
 from corpus import RF, kind, paths, check_ref
 
-sys.path.insert(0, str(RF / "src"))
+installed = os.environ.get("RF_TEST_INSTALLED_VERSION")
+if not installed:
+    sys.path.insert(0, str(RF / "src"))
+import robot
+if installed:
+    if installed != robot.__version__ or Path(robot.__file__).is_relative_to(RF):
+        raise RuntimeError(f"Expected installed RF {installed}, got {robot.__version__}")
+elif not Path(robot.__file__).is_relative_to(RF):
+    raise RuntimeError("Expected the pinned upstream checkout")
 from robot.api import parsing as reference
 from robot.parsing.lexer.tokenizer import Tokenizer as ReferenceTokenizer
 from robot.utils import FileReader
@@ -46,7 +55,13 @@ def outcome(function):
 def evaluate(module, name, source, kwargs):
     getter = getattr(module, name)
     if name.endswith("tokens"):
-        return outcome(lambda: [token(t) for t in getter(source, **kwargs)])
+        # Invalid variables can raise after some tokens have already been yielded.
+        # Preserve both the exception and the exact prefix seen by the caller.
+        emitted = []
+        result = outcome(lambda: emitted.extend(token(t) for t in getter(source, **kwargs)))
+        if result[0] == "exception":
+            return (*result, emitted)
+        return ("ok", emitted)
     result = outcome(lambda: getter(source, **kwargs))
     if result[0] != "ok":
         return result
@@ -90,6 +105,10 @@ def main():
     check_ref("upstream")
     out = args.destination
     out.mkdir(parents=True, exist_ok=False)
+    context = dict(robot=robot.__version__, installed=bool(installed),
+                   candidate=candidate.__name__, python=sys.version, datasets=args.sets)
+    with (out / "environment.json").open("x", encoding="utf8") as f:
+        json.dump(context, f, indent=2)
     totals = {}
     with (out / "differences.jsonl").open("x", encoding="utf8") as log:
         for ds in args.sets:

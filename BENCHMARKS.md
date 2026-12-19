@@ -14,6 +14,8 @@ Windows 11，Ryzen 9 8940HX，CPython 3.12.10，RF 7.5.2.dev1，Rust 1.100.1 GNU
 | Spryker | 2390.82 | 2021.01 | 1248.72 | 1520.03 | 1543.00 | 1.91× |
 | 10000 个短文件 | 2759.71 | 2549.73 | 2443.71 | 1828.62 | 1952.69 | 1.13× |
 
+![交错复核时延](docs/performance/paired.svg)
+
 独立进程分组实验得到 1.95×、2.30×、1.26×。两次实验的负载时段和进程状态不同。交错实验波动也很明显，Helsinki 逐轮比值范围为 1.13 到 1.67，Spryker 为 1.48 到 2.27。不要将任何一组当成固定保证。
 
 ![分组实验速度](docs/performance/speed.svg)
@@ -28,5 +30,17 @@ Windows 11，Ryzen 9 8940HX，CPython 3.12.10，RF 7.5.2.dev1，Rust 1.100.1 GNU
 - 独立进程实测完整模型峰值，Helsinki 41.30 → 41.39 MiB，Spryker 46.11 → 45.94 MiB，万文件 50.86 → 51.02 MiB，压力样本 91.30 → 80.40 MiB。没有达到统一降低 20% 的目标。未扣除解释器基线。
 
 ![进程峰值](docs/performance/memory.svg)
+
+## 原生微基准的回退
+
+Criterion 计时对象为构建完整 Rust 借用切片向量，输入各 1000 次重复，1 秒预热、2 秒采集、20 个样本。以下为斜率估计的微秒数，完整原始样本和估计分别存放在 [v1](results/criterion/)、[v2](results/criterion-v2/) 和 [v2 复测](results/criterion-repeat/)。
+
+| 输入 | v1 | v2 | v2 复测 |
+|---|---:|---:|---:|
+| 空格 | 172.74 | 202.54 | 155.27 |
+| 管道 | 178.30 | 237.11 | 205.76 |
+| 续行 | 232.73 | 304.66 | 329.76 |
+
+空格结果波动，管道和续行在两次 v2 实验中均慢于 v1。v2 新增流式迭代器和分批物化。微基准只测收集向量的路径，无法单独证明回退来自迭代器。保留 v2 的依据是大文件进程峰值下降和真实语料完整解析改善。下一步应交错比较等价的原生收集方式，检查分配次数和续行拼接成本。
 
 [分组详细表](docs/performance/README.md) · [统计 CSV](docs/performance/summary.csv) · [复现](benchmarks/README.md) · [原始数据](results/) · [对照后热点](results/rust-v2/spryker-rs-profile.json)

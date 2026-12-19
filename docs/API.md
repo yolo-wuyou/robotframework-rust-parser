@@ -1,0 +1,42 @@
+# Python 与 Rust 接口
+
+包名为 robotframework_rust_parser。导入不会修改 robot 包的全局属性。六个兼容函数保留 RF 参数顺序和默认值。
+
+| 文件类型 | Token 接口 | AST 接口 |
+|---|---|---|
+| suite | get_tokens | get_model |
+| resource | get_resource_tokens | get_resource_model |
+| 初始化文件 | get_init_tokens | get_init_model |
+
+```python
+get_tokens(source, data_only=False, tokenize_variables=False, lang=None)
+get_model(source, data_only=False, curdir=None, lang=None)
+```
+
+source 为文本、字符串路径、Path 或已打开的文本或二进制流。字符串路径检测遵守 RF FileReader，指定不存在的路径时建议用 Path 消除纯文本歧义。UTF-8 解码、去 BOM、CRLF 规范化、用户流所有权和 DataError 交给 RF。lang 接受 RF 支持的语言配置。tokenize_variables 拆出允许位置的变量。curdir 由 RF 替换，准备保真写回时应保持默认。
+
+Token 入口返回 RF Token 迭代器。模型入口返回已校验的 robot.parsing.model.File，支持访问和变换。调用 File.save 时请显式给出目标，避免覆盖原文件。data_only 会跳过非数据标记，不支持保真保存。
+
+## 扩展接口
+
+```python
+from robotframework_rust_parser import Tokenizer, tokenize_many, count_many, get_models
+
+texts = ["*** Test Cases ***\nExample\n    Log    hello\n", ""]
+raw = list(Tokenizer().tokenize(texts[0], data_only=False))
+groups = tokenize_many(texts, threads=2)
+counts = count_many(texts, threads=2)
+models = get_models(texts, threads=2)
+assert groups[0] == raw
+assert counts == [sum(map(len, rows)) for rows in groups]
+assert len(models) == len(texts)
+```
+
+- Tokenizer.tokenize 将原始 Unicode 字符串分成逻辑语句，每条是列表。未分类数据的 type 为 None。空输入产生一条空语句。该接口不做 FileReader 的换行规范化，迭代时先物化整个文件。
+- tokenize_many(texts, *, data_only=False, threads=1) 返回三层列表。count_many(texts, threads=1, data_only=False) 接受字符串序列，返回每个文件的原始 token 数，避免 Python 对象物化。count_many 要求输入可编码成 UTF-8。其他接口遇到孤立代理码点时显式使用原版分词。
+- get_models(sources, *, data_only=False, curdir=None, lang=None, threads=1) 按 suite 语义处理所有输入。批量先读完再分词，出错会抛出异常，不返回部分结果。原生扫描可并行，读盘、Token 转换、语义、AST 保持顺序。大任务建议分批传入。resource 和 init 请使用相应单文件入口。
+- 线程数须为正。单线程或单输入时不创建池，其他情况每批创建独立 Rayon 池，线程不超过文件数。在调用者已有并行时优先使用单线程。输入可含重复项，结果对象互相独立。
+
+## Rust 库
+
+默认 cargo build --release 只构建原生库。rf_parser::statements(&str, bool) 迭代借用切片的逻辑语句，tokenize 收集为 Vec。Kind 包括 Data、Separator、Comment、Continuation、Eol。line 从 1 开始，column 从 0 开始，以 Unicode 码点计数。plain_call 是待上下文确认的候选索引，不能独立用作语义分类结果。ordered_map 保证输入顺序。PyO3 通过 python feature 开启。

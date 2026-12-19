@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 610" role="img">
+<title>Full-model latency relative to Python</title>
+<desc>Median of ten interleaved trials for each corpus. Shorter is faster.</desc>
+<rect width="920" height="610" fill="#f6f8fb" rx="12"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#1b2e49">
+<text x="30" y="42" font-size="25" font-weight="700">Full-model latency</text>
+<text x="30" y="70" font-size="15">10 interleaved trials per method  /  each Python baseline = 100%  /  shorter is faster</text>
+<text x="30" y="107" font-size="18" font-weight="600">Helsinki</text>
+<text x="30" y="134" font-size="14">Python</text>
+<rect x="189" y="120" width="535.00" height="17" rx="3" fill="#79899c"/>
+<text x="733.00" y="134" font-size="14">122.0 ms  (100.0%)</text>
+<text x="30" y="158" font-size="14">Python optimized</text>
+<rect x="189" y="144" width="492.05" height="17" rx="3" fill="#527390"/>
+<text x="690.05" y="158" font-size="14">112.2 ms  (92.0%)</text>
+<text x="30" y="182" font-size="14">Rust + PyO3</text>
+<rect x="189" y="168" width="383.14" height="17" rx="3" fill="#087864"/>
+<text x="581.14" y="182" font-size="14">87.4 ms  (71.6%)</text>
+<text x="30" y="206" font-size="14">Batch, 1 thread</text>
+<rect x="189" y="192" width="415.75" height="17" rx="3" fill="#407cbb"/>
+<text x="613.75" y="206" font-size="14">94.8 ms  (77.7%)</text>
+<text x="30" y="230" font-size="14">Batch, 8 threads</text>
+<rect x="189" y="216" width="395.75" height="17" rx="3" fill="#1964a0"/>
+<text x="593.75" y="230" font-size="14">90.3 ms  (74.0%)</text>
+<text x="30" y="274" font-size="18" font-weight="600">Spryker</text>
+<text x="30" y="301" font-size="14">Python</text>
+<rect x="189" y="287" width="535.00" height="17" rx="3" fill="#79899c"/>
+<text x="733.00" y="301" font-size="14">2,390.8 ms  (100.0%)</text>
+<text x="30" y="325" font-size="14">Python optimized</text>
+<rect x="189" y="311" width="452.25" height="17" rx="3" fill="#527390"/>
+<text x="650.25" y="325" font-size="14">2,021.0 ms  (84.5%)</text>
+<text x="30" y="349" font-size="14">Rust + PyO3</text>
+<rect x="189" y="335" width="279.43" height="17" rx="3" fill="#087864"/>
+<text x="477.43" y="349" font-size="14">1,248.7 ms  (52.2%)</text>
+<text x="30" y="373" font-size="14">Batch, 1 thread</text>
+<rect x="189" y="359" width="340.14" height="17" rx="3" fill="#407cbb"/>
+<text x="538.14" y="373" font-size="14">1,520.0 ms  (63.6%)</text>
+<text x="30" y="397" font-size="14">Batch, 8 threads</text>
+<rect x="189" y="383" width="345.28" height="17" rx="3" fill="#1964a0"/>
+<text x="543.28" y="397" font-size="14">1,543.0 ms  (64.5%)</text>
+<text x="30" y="441" font-size="18" font-weight="600">10,000 short files</text>
+<text x="30" y="468" font-size="14">Python</text>
+<rect x="189" y="454" width="535.00" height="17" rx="3" fill="#79899c"/>
+<text x="733.00" y="468" font-size="14">2,759.7 ms  (100.0%)</text>
+<text x="30" y="492" font-size="14">Python optimized</text>
+<rect x="189" y="478" width="494.29" height="17" rx="3" fill="#527390"/>
+<text x="692.29" y="492" font-size="14">2,549.7 ms  (92.4%)</text>
+<text x="30" y="516" font-size="14">Rust + PyO3</text>
+<rect x="189" y="502" width="473.74" height="17" rx="3" fill="#087864"/>
+<text x="671.74" y="516" font-size="14">2,443.7 ms  (88.5%)</text>
+<text x="30" y="540" font-size="14">Batch, 1 thread</text>
+<rect x="189" y="526" width="354.50" height="17" rx="3" fill="#407cbb"/>
+<text x="552.50" y="540" font-size="14">1,828.6 ms  (66.3%)</text>
+<text x="30" y="564" font-size="14">Batch, 8 threads</text>
+<rect x="189" y="550" width="378.55" height="17" rx="3" fill="#1964a0"/>
+<text x="576.55" y="564" font-size="14">1,952.7 ms  (70.8%)</text>
+</g></svg>

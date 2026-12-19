@@ -1,0 +1,32 @@
+# Draft for upstream discussion
+
+**Proposed title**  Add reproducible parser performance coverage for #5616 and evaluate an opt-in tokenizer
+
+**Status**  Local proposal only. No upstream branch, PR or issue comment has been created.
+
+## Motivation
+
+[Issue #5616](https://github.com/robotframework/robotframework/issues/5616) asks how to reduce repeated parsing costs for tooling. The first upstream change I would propose is a small benchmark and a set of differential fixtures. This makes it possible to evaluate several implementations against the same parser contract without making compilation a requirement.
+
+## Proposed scope
+
+- Add a developer benchmark of validated suite, resource and initialization models, including process startup and repeated runs. Fetch public projects at explicit revisions only on request.
+- Add regression coverage around empty pipe cells, continuation-only statements, Unicode offsets, late templates, inline IF, invalid UTF-8 and model round trips.
+- Consider a follow-up Python optimization for dispatch of ordinary calls. Keep the Rust wheel in an independent repository during evaluation. No change to default installation, import behavior or CLI parser selection.
+
+## Evidence from the external prototype
+
+On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, a ten-trial counterbalanced experiment measured these median path-to-model times.
+
+|Corpus|Python|Python dispatch control|Optional native front end|
+|---|---:|---:|---:|
+|Helsinki, 51 files|122 ms|112 ms|87 ms|
+|Spryker, 1064 files|2391 ms|2021 ms|1249 ms|
+
+The native scanner and ordinary call prediction run in Rust. The Python package creates the original RF objects and reuses RF grammar and validation. Pure native token counts are excluded from these numbers. Performance varies by file size and trial order. Memory savings have not reached 20% across the workloads.
+
+## Verification and risks
+
+The external prototype passed 327 parsing tests and 99926 comparisons on 12491 source files, including 20 matching exceptions. The upstream unit tests use a separate process to redirect imports only in the test runner. The differential runner imports both implementations together. Independent experiments and detailed data are available in this working tree. No claim is made about the full upstream acceptance suite.
+
+Before opening a PR, obtain maintainer feedback on the benchmark location and whether a native dependency is desirable. Prepare a small topic branch in a writable fork, run invoke format, the full upstream unit and acceptance suites, and test across supported Python versions, operating systems and alternative interpreters. Avoid distributing third-party fixtures or untrusted serialized caches. Decide whether maintaining a second lexer is warranted given the lower-cost Python improvement.

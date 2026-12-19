@@ -1,0 +1,9 @@
+{
+  "backend": "rust",
+  "total": 327,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "expected_failures": [],
+  "unexpected_successes": []
+}

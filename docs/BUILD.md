@@ -1,0 +1,39 @@
+# 构建和复核
+
+## 固定环境
+
+- CPython 3.12.10 x64、maturin 1.16.0、Rust 1.100.1 stable x86_64-pc-windows-gnu、MinGW binutils 2.47、Git for Windows 2.56.0。
+- requirements-dev.txt 固定 pip 工具版本。Cargo.lock 固定 Rust 直接和传递依赖。refs.json 固定 RF 和语料检出。环境记录含每个语料按路径排序后、逐文件长度加内容的 SHA-256。
+- 先在源代码根目录按 README 创建环境。本机已有的 .local、.venv、target、dist 均在 Git 忽略列表。PowerShell 可在项目根目录点入 scripts/dev.ps1。其他机器使用自己的 Git、Rust 和 Python。
+- Windows GNU 需要完整可用的汇编器和导入库工具，单独的 rustup minimal 在本机无法完成 windows-sys 的链接。让同一套 MinGW 的 bin 目录位于 PATH 前面。MSVC 可以使用匹配的 Visual Studio C++ 构建工具，但此配置未在这里验证。
+
+## 复核与打包
+
+```powershell
+. .\scripts\dev.ps1
+rustc -Vv
+cargo fetch --locked
+cargo fmt --check
+cargo clippy --locked --release --all-targets --all-features -- -D warnings
+cargo test --release --locked
+python scripts/notices.py
+python scripts/build_wheel.py --out dist/portable
+python -m pip install --no-index --no-deps --find-links dist/portable robotframework-rust-parser==0.1.0
+python -B -m pytest -q
+```
+
+scripts/notices.py 读取 Cargo 元数据生成依赖声明，更新依赖后需检查授权文本。验证发行物时应在新环境安装具体 wheel 及兼容的已发布 RF，确保没有 checkout 的 PYTHONPATH，再运行下列命令并使用未占用的结果名。
+
+```powershell
+python scripts/verify_wheel.py .\dist\portable\robotframework_rust_parser-0.1.0-cp312-cp312-win_amd64.whl .local/package-check.json
+```
+
+离线构建须事先取得缓存。此机 Cargo 的官方静态下载地址 TLS 握手失败，已按官方索引锁文件逐包校验镜像下载。未在版本库中设置镜像或关闭 TLS。开发时仅本地 Git 提交，未发布制品。
+
+## 交付版校验
+
+原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。仅分发 dist/portable 下的构建。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
+
+本次交付的 CPython 3.12 Windows x64 wheel 大小为 628100 字节，SHA-256 为 `d3c44457be2e3cf0e3ca3daff9fad90e5c31c537102dbfececec516f0b441a13`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM 和六个接口，记录在 [wheel-integrity.json](../results/validation/wheel-integrity.json)。自行重建的 wheel 请用 scripts/verify_wheel.py 独立验证。scripts/check_results.py 用于核对本次归档，如在相同路径存在不同构建会报告哈希不符。
+
+以已安装的 RF 为对照时，在独立虚拟环境中安装指定版本和 wheel，清除指向源码检出的 PYTHONPATH。设置 `$env:RF_TEST_INSTALLED_VERSION = "7.5.1"` 后运行 `python -B tests/differential.py .local/released-check`。默认模式强制加载固定上游源码。
