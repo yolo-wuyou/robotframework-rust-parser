@@ -1,0 +1,11 @@
+.local/
+.venv/
+target/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+.ruff_cache/

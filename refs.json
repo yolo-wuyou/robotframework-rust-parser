@@ -1,0 +1,5 @@
+{
+  "upstream": ["robotframework/robotframework", "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d"],
+  "helsinki": ["City-of-Helsinki/tilavarauspalvelu-robot", "b00dec83db75521b447eca8e30e3afac8e67f5e5"],
+  "spryker": ["spryker/robotframework-suite-tests", "55de5c73a4d83cd5b7aeb192c8cc4aec2149480b"]
+}
