@@ -3,6 +3,8 @@
 
 mod tokenizer;
 pub use tokenizer::{Kind, Statement, Token, plain_call, statements, tokenize};
+mod semantic;
+pub use semantic::{Prediction, Role, is_assignment, predict};
 mod batch;
 pub use batch::ordered_map;
 #[cfg(feature = "python")]

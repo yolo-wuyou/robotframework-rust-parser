@@ -8,7 +8,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 
 from robot.conf import LanguagesLike
-from robot.parsing.lexer.blocklexers import TestCaseLexer, TestOrKeywordLexer
+from robot.parsing.lexer.blocklexers import KeywordLexer, TestCaseLexer, TestOrKeywordLexer
 from robot.parsing.lexer.lexer import (
     InitFileContext, Lexer, ResourceFileContext, SuiteFileContext,
 )
@@ -22,6 +22,10 @@ from ._native import count_many as count_many
 
 # Interpreter-local immutable references. Token instances are always fresh.
 _factory = _native.Factory(Token)
+_PREDICTED_TYPES = frozenset((
+    Token.ASSIGN, Token.KEYWORD, Token.ARGUMENT, Token.VAR, Token.VARIABLE,
+    Token.OPTION, Token.RETURN_STATEMENT,
+))
 
 __all__ = [
     "get_tokens", "get_resource_tokens", "get_init_tokens",
@@ -67,11 +71,14 @@ class _Lexer(Lexer):
                 pos = 0 if type(row[0]) is int else 1
                 children = sections[-1].lexers if sections else ()
                 body = children[-1] if children else None
-                if isinstance(body, TestOrKeywordLexer) and (
-                    not body.lexers or not body.lexers[-1].accepts_more(row)
+                first_type = row[index].type
+                if (
+                    isinstance(body, TestOrKeywordLexer)
+                    and (first_type != Token.RETURN_STATEMENT or isinstance(body, KeywordLexer))
+                    and (not body.lexers or not body.lexers[-1].accepts_more(row))
                 ):
-                    if isinstance(body, TestCaseLexer):
-                        templates.setdefault(body.ctx, []).append(row[index])
+                    if isinstance(body, TestCaseLexer) and first_type != Token.VAR:
+                        templates.setdefault(body.ctx, []).append(row)
                     row.pop(pos)
                     if model and (self.data_only or row[0].lineno == row[-1].lineno):
                         hints[i] = index
@@ -80,7 +87,7 @@ class _Lexer(Lexer):
                 # comment section or a nested block owned by the RF lexer.
                 row[pos] = Token(None, "", row[index].lineno, row[pos])
                 for t in row[index:]:
-                    if t.type in (Token.KEYWORD, Token.ARGUMENT):
+                    if t.type in _PREDICTED_TYPES:
                         t.type = None
             data = row[:] if self.data_only else [t for t in row if t.type is None]
             if data:
@@ -91,10 +98,12 @@ class _Lexer(Lexer):
             stream = self._statements(hints)
         else:
             stream = super().get_tokens()
-        for context, keywords in templates.items():
+        for context, calls in templates.items():
             if context.template_set:
-                for keyword in keywords:
-                    keyword.type = Token.ARGUMENT
+                for call in calls:
+                    for token in call:
+                        if token.type in (Token.KEYWORD, Token.ASSIGN):
+                            token.type = Token.ARGUMENT
         return stream
 
     def _statements(self, hints):

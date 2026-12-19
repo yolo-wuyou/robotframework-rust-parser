@@ -1,0 +1,39 @@
+   Compiling robotframework-rust-parser v0.2.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.40s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/2c1c4d0d0830da21\out\tokenizer-2c1c4d0d0830da21.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0189 s (14k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [104.21 µs 107.06 µs 111.47 µs]
+                        thrpt:  [248.10 MiB/s 258.33 MiB/s 265.40 MiB/s]
+                 change:
+                        time:   [−37.428% −35.064% −32.023%] (p = 0.00 < 0.05)
+                        thrpt:  [+47.109% +53.997% +59.816%]
+                        Performance has improved.
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0070 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [150.19 µs 163.83 µs 179.80 µs]
+                        thrpt:  [164.43 MiB/s 180.46 MiB/s 196.84 MiB/s]
+                 change:
+                        time:   [−12.936% −7.4970% −0.7184%] (p = 0.02 < 0.05)
+                        thrpt:  [+0.7235% +8.1046% +14.858%]
+                        Change within noise threshold.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0333 s (11k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [147.10 µs 157.10 µs 168.41 µs]
+                        thrpt:  [192.54 MiB/s 206.40 MiB/s 220.42 MiB/s]
+                 change:
+                        time:   [+3.8705% +9.6672% +15.060%] (p = 0.00 < 0.05)
+                        thrpt:  [−13.089% −8.8150% −3.7263%]
+                        Performance has regressed.
+

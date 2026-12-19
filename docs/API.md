@@ -1,5 +1,7 @@
 # Python 与 Rust 接口
 
+0.2 新增 Rust 的 `is_assignment(&str)` 和 `predict(&[Token])`。前者只判断完整赋值目标，后者返回可选的 `Prediction`。其中 `first` 是原始行第一个有效数据单元的下标，`role(i)` 只适用于自此开始的数据单元。角色分为 Assign、Keyword、Argument、Var、Variable、Option、Return。预测仍须根据所属块与模板确认，使用方需要最终结果时请使用下列 Python 入口。原有 `plain_call` 的保守行为不变。
+
 包名为 robotframework_rust_parser。导入不会修改 robot 包的全局属性。六个兼容函数保留 RF 参数顺序和默认值。
 
 | 文件类型 | Token 接口 | AST 接口 |

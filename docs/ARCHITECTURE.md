@@ -60,10 +60,11 @@ flowchart LR
   Read["RF Lexer._read"] --> Scan["Rust lines / spaces / pipes"]
   Scan --> Clean["Row.finish / tokenize"]
   Clean --> Raw["原始逻辑语句"]
-  Raw --> Hint["plain_call · 上下文待确认"]
-  Hint --> Bind["PyO3 · 创建 RF Token"]
+  Raw --> Hint["predict · 赋值、调用、VAR、RETURN 候选"]
+  Hint --> Bind["PyO3 · 创建 RF Token，暂存缩进列号"]
   Bind --> Guard{"测试或关键字体内且没有未闭合块"}
-  Guard -->|普通调用| Late["记录首词，设置分类完成后应用模板"]
+  Guard -->|调用| Late["记录候选调用，设置分类完成后按模板改写"]
+  Guard -->|VAR 或关键字内 RETURN| Late
   Guard -->|其他语句| RF["恢复数据类型 → RF FileLexer.input"]
   RF --> Emit["RF Lexer.get_tokens"]
   Late --> Emit
@@ -73,4 +74,11 @@ flowchart LR
   Convert --> Ast
 ```
 
-扫描切片只在输入有效期间借用，UTF-8 字节索引只用于切片，列号按码点计数。缓存键和跨文件可变状态不进入核心。普通调用要求首个数据单元为空，次单元非空，排除设置、赋值前缀和控制字。遇到模板时在惰性输出前修正关键词。文件间调用通过 ordered_map 并行，Python 转换和后续语义仍串行。
+扫描切片只在输入有效期间借用，UTF-8 字节索引只用于切片和识别 ASCII 分隔符，列号按码点计数。逻辑语句共用暂存区，每次只处理新增行。跨文件可变状态不进入核心。文件间调用通过 ordered_map 并行，Python 转换和后续语义仍串行。
+
+## 0.2 分类边界
+
+1. 原始分词接口完全绕过预测。模型和语义 Token 接口只在行首存在一个可恢复的空缩进单元时预测，空单元记录原列号，行号来自同一物理行。这里的列号只存在于内部缓冲区。
+2. Rust 逐字节平衡花括号和方括号，反斜杠按奇偶数处理。不递归、不解析变量的运行时值。连续赋值可带末尾等号，支持无关键字的赋值行。赋值后遇到 IF 整行保留给 RF。VAR 从右往左识别连续且不重复的合法选项，separator 只对标量开放。RETURN 仍须经过关键字上下文检查。
+3. Python 检查当前测试、关键字和未关闭的嵌套块。拒绝候选时补回原始空 Token，清除预测类型，由 RF 完整处理。模板延后到设置处理完成，再把调用中的 ASSIGN 和 KEYWORD 标为 ARGUMENT。VAR 保留声明语义。
+4. 模型入口可直接复用已确认的边界。普通组过滤上游忽略的标记后构造 Statement。遇到内部 EOS 标记、内联 IF、CURDIR 替换时调用 RF 原流程。公开 Token 流保留 EOS、虚拟 END、变量拆分和全部错误位置。

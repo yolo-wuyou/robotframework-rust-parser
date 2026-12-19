@@ -1,4 +1,4 @@
-use crate::{Kind, Statement, ordered_map, plain_call, statements, tokenize};
+use crate::{Kind, Role, Statement, ordered_map, predict, statements, tokenize};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyList, PyString};
@@ -16,6 +16,11 @@ struct Factory {
     continuation: Py<PyAny>,
     keyword: Py<PyAny>,
     argument: Py<PyAny>,
+    assign: Py<PyAny>,
+    var: Py<PyAny>,
+    variable: Py<PyAny>,
+    option: Py<PyAny>,
+    return_statement: Py<PyAny>,
     indent: Py<PyString>,
 }
 
@@ -24,7 +29,7 @@ impl Factory {
         &self,
         py: Python<'py>,
         rows: Vec<Statement<'_>>,
-        predict: bool,
+        classify: bool,
     ) -> PyResult<Rows<'py>> {
         let class = self.class.bind(py);
         let mut output = Vec::with_capacity(rows.len());
@@ -32,18 +37,8 @@ impl Factory {
         let mut line = 0;
         let mut lineno = line.into_pyobject(py)?;
         for row in rows {
-            let index = if predict {
-                // Keep the exact indentation column instead of building a
-                // discarded RF token. Limit this to one physical header row.
-                plain_call(&row)
-                    .filter(|&i| {
-                        row[0].line == row[i].line
-                            && row.iter().take(2).any(|t| t.kind == Kind::Data)
-                    })
-                    .unwrap_or(0)
-            } else {
-                0
-            };
+            let candidate = classify.then(|| predict(&row)).flatten();
+            let index = candidate.map_or(0, |c| c.first);
             let tokens = PyList::empty(py);
             for (i, t) in row.into_iter().enumerate() {
                 if i < index && t.kind == Kind::Data {
@@ -55,9 +50,16 @@ impl Factory {
                     Kind::Eol => &self.eol,
                     Kind::Comment => &self.comment,
                     Kind::Continuation => &self.continuation,
-                    Kind::Data if index == 0 => &self.none,
-                    Kind::Data if index == i => &self.keyword,
-                    Kind::Data => &self.argument,
+                    Kind::Data => match candidate.map(|c| c.role(i)) {
+                        None => &self.none,
+                        Some(Role::Keyword) => &self.keyword,
+                        Some(Role::Argument) => &self.argument,
+                        Some(Role::Assign) => &self.assign,
+                        Some(Role::Var) => &self.var,
+                        Some(Role::Variable) => &self.variable,
+                        Some(Role::Option) => &self.option,
+                        Some(Role::Return) => &self.return_statement,
+                    },
                 };
                 if line != t.line {
                     line = t.line;
@@ -93,6 +95,11 @@ impl Factory {
             continuation: class.getattr("CONTINUATION")?.unbind(),
             keyword: class.getattr("KEYWORD")?.unbind(),
             argument: class.getattr("ARGUMENT")?.unbind(),
+            assign: class.getattr("ASSIGN")?.unbind(),
+            var: class.getattr("VAR")?.unbind(),
+            variable: class.getattr("VARIABLE")?.unbind(),
+            option: class.getattr("OPTION")?.unbind(),
+            return_statement: class.getattr("RETURN_STATEMENT")?.unbind(),
             indent: PyString::new(py, "    ").unbind(),
             class: class.clone().unbind(),
         })

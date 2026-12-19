@@ -22,7 +22,7 @@ pub struct Token<'a> {
 
 pub type Statement<'a> = Vec<Token<'a>>;
 
-fn whitespace(c: char) -> bool {
+pub(crate) fn whitespace(c: char) -> bool {
     c.is_whitespace() || matches!(c, '\u{1c}'..='\u{1f}')
 }
 
@@ -276,8 +276,11 @@ pub fn plain_call(row: &Statement<'_>) -> Option<usize> {
         return None;
     }
     let (i, cell) = cells.next()?;
-    let word = cell.value;
-    if word.is_empty()
+    plain_word(cell.value).then_some(i)
+}
+
+pub(crate) fn plain_word(word: &str) -> bool {
+    !(word.is_empty()
         || word.starts_with(['[', '$', '@', '&'])
         || matches!(
             word,
@@ -295,12 +298,7 @@ pub fn plain_call(row: &Statement<'_>) -> Option<usize> {
                 | "FINALLY"
                 | "BREAK"
                 | "CONTINUE"
-        )
-    {
-        None
-    } else {
-        Some(i)
-    }
+        ))
 }
 
 #[cfg(test)]

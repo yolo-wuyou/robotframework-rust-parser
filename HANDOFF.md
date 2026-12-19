@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 9 的首个 0.2.0 构建安装在 .local/install-semantics。新分类源码位于 src/semantic.rs，契约见 docs/ARCHITECTURE.md 及 tests/test_semantics.py。阶段 8 不含这些分类测试。
+
 阶段 8 的隔离安装为 .local/install-tokens。benchmarks/steps.py 通过不同包名加载 wheel，核对扩展路径与哈希后在相同解释器内交错记录。scripts/check_next.py 按运行名核对归档、wheel 和完整输出计数。
 
 阶段 7 已完成。scripts/round.py 需要新的运行名，构建、双 RF 全量差分、批量测试、Criterion 与七组 Release 测试顺序执行。scan 安装在 .local/install-scan。只使用新目录，不覆盖旧结果。原生交错实验需要含 8b89139 和 a34732b 的 Git 历史。
