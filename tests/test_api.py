@@ -27,6 +27,9 @@ CASES = [
     "Language: fi\n*** Testit ***\nTapaus\n    Log    \u00a0väli\n",
     "Language: invalid-robot-language\n*** Test Cases ***\nX\n    Log    x\n",
     "*** Test Cases ***\nX\n    Log    \ud800\n",
+    "| *** Test Cases *** |\n| Case |\n| | Log | | 🦀 |\n| | ... | | # more |\n| | ... | a |\n",
+    "*** Keywords ***\nK\n    Log    a\n" + "    ...    b\n" * 1024 + "    Log    c\n",
+    "*** Keywords ***\nK\n    Log\x1f\x1ftwo\x1fspaces\n ...\t# 段尾\n| | ... | | |\n",
 ]
 
 

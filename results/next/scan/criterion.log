@@ -1,0 +1,41 @@
+   Compiling robotframework-rust-parser v0.1.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 1.62s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/a7bb6a7d18773927\out\tokenizer-a7bb6a7d18773927.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0019 s (14k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [115.19 µs 117.80 µs 121.69 µs]
+                        thrpt:  [227.27 MiB/s 234.78 MiB/s 240.09 MiB/s]
+                 change:
+                        time:   [−37.894% −32.761% −26.951%] (p = 0.00 < 0.05)
+                        thrpt:  [+36.895% +48.724% +61.015%]
+                        Performance has improved.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0244 s (14k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [143.81 µs 147.00 µs 151.25 µs]
+                        thrpt:  [195.47 MiB/s 201.12 MiB/s 205.57 MiB/s]
+                 change:
+                        time:   [−41.054% −36.721% −32.063%] (p = 0.00 < 0.05)
+                        thrpt:  [+47.195% +58.031% +69.645%]
+                        Performance has improved.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0256 s (15k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [136.77 µs 138.64 µs 141.48 µs]
+                        thrpt:  [229.18 MiB/s 233.88 MiB/s 237.07 MiB/s]
+                 change:
+                        time:   [−61.037% −59.435% −57.662%] (p = 0.00 < 0.05)
+                        thrpt:  [+136.19% +146.52% +156.66%]
+                        Performance has improved.
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) low mild
+  1 (5.00%) high severe
+

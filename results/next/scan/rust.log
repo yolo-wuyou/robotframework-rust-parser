@@ -1,0 +1,12 @@
+    Finished `release` profile [optimized] target(s) in 0.16s
+     Running unittests src\lib.rs (target\release\build\robotframework-rust-parser/cec2eed5bee26f84\out\rf_parser-cec2eed5bee26f84.exe)
+
+running 5 tests
+test tokenizer::tests::adjacent_pipe_cells_and_comments ... ok
+test batch::tests::keeps_order ... ok
+test tokenizer::tests::column_counts_code_points ... ok
+test tokenizer::tests::offsets_match_slices ... ok
+test tokenizer::tests::lossless ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

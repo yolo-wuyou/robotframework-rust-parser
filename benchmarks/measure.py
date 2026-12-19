@@ -93,6 +93,9 @@ def run(args, ds, mode):
         import robotframework_rust_parser as rust
         if not rust._native.release:
             raise RuntimeError("A Release wheel is required")
+        expected = json.loads((args.out / "environment.json").read_text())["extension"]
+        if extension_hashes(rust) != {k: expected[k] for k in ("sha256", "adapter_sha256")}:
+            raise RuntimeError("Worker loaded a different extension or adapter")
         funcs = getters(rust)
         tokenizer = rust.Tokenizer()
     if mode == "optimized":
@@ -177,6 +180,11 @@ def cold(out, package, repeat):
         json.dump(values, f)
 
 
+def extension_hashes(rust):
+    return dict(sha256=hashlib.sha256(Path(rust._native.__file__).read_bytes()).hexdigest(),
+                adapter_sha256=hashlib.sha256(Path(rust.__file__).read_bytes()).hexdigest())
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("out", type=Path)
@@ -208,8 +216,10 @@ def main():
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
     if any(m.startswith("rs") for m in args.modes):
         import robotframework_rust_parser as rust
+        # Propagate the selected wheel to all workers, including cold starts.
+        os.environ["PYTHONPATH"] += os.pathsep + str(Path(rust.__file__).resolve().parents[1])
         meta["extension"] = dict(release=rust._native.release,
-            sha256=hashlib.sha256(Path(rust._native.__file__).read_bytes()).hexdigest(),
+            **extension_hashes(rust),
             rustc=subprocess.check_output(["rustc", "-Vv"], text=True).strip())
     with (args.out / "environment.json").open("x", encoding="utf8") as f:
         json.dump(meta, f, indent=2)

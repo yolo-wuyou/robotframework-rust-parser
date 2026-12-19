@@ -52,14 +52,16 @@ fn lines(mut input: &str) -> impl Iterator<Item = &str> {
     })
 }
 
-struct Row<'a> {
-    tokens: Statement<'a>,
+struct Row<'a, 'b> {
+    tokens: &'b mut Statement<'a>,
+    base: usize,
     line: usize,
     column: usize,
     data_only: bool,
+    ascii: bool,
 }
 
-impl<'a> Row<'a> {
+impl<'a> Row<'a, '_> {
     fn push(&mut self, kind: Kind, value: &'a str) {
         if !self.data_only || kind == Kind::Data {
             self.tokens.push(Token {
@@ -69,10 +71,17 @@ impl<'a> Row<'a> {
                 column: self.column,
             });
         }
-        self.column += value.chars().count();
+        self.column += if self.ascii {
+            value.len()
+        } else {
+            value.chars().count()
+        };
     }
 
     fn spaces(&mut self, text: &'a str) {
+        if self.ascii {
+            return self.ascii_spaces(text);
+        }
         let mut start = 0;
         let mut chars = text.char_indices().peekable();
         while let Some((i, c)) = chars.next() {
@@ -87,6 +96,28 @@ impl<'a> Row<'a> {
                 self.push(Kind::Data, &text[start..i]);
                 self.push(Kind::Separator, &text[i..end]);
                 start = end;
+            }
+        }
+        self.push(Kind::Data, &text[start..]);
+    }
+
+    fn ascii_spaces(&mut self, text: &'a str) {
+        // Other ASCII whitespace already ended the physical line in splitlines.
+        let white = |b| matches!(b, b' ' | b'\t' | 0x1f);
+        let bytes = text.as_bytes();
+        let (mut start, mut i) = (0, 0);
+        while i < bytes.len() {
+            let begin = i;
+            i += 1;
+            if white(bytes[begin]) {
+                while i < bytes.len() && white(bytes[i]) {
+                    i += 1;
+                }
+                if i > begin + 1 || bytes[begin] == b'\t' {
+                    self.push(Kind::Data, &text[start..begin]);
+                    self.push(Kind::Separator, &text[begin..i]);
+                    start = i;
+                }
             }
         }
         self.push(Kind::Data, &text[start..]);
@@ -118,24 +149,29 @@ impl<'a> Row<'a> {
             }
             space = None;
         }
-        self.push(Kind::Data, &text[start..]);
+        // The empty cell after a final separator is always removed by RF.
+        if start < text.len() {
+            self.push(Kind::Data, &text[start..]);
+        }
     }
 
     /// Resolve comments, continuations and empty cells before stitching logical rows.
-    fn finish(mut self) -> (Statement<'a>, bool) {
+    fn finish(&mut self) -> bool {
         let mut comments = false;
         let mut continues = false;
         let mut has_data = false;
-        let mut keep_until = 0;
-        for (i, token) in self.tokens.iter_mut().enumerate() {
+        let mut trailing_empty = false;
+        let mut keep_until = self.base;
+        for (i, token) in self.tokens.iter_mut().enumerate().skip(self.base) {
             if token.kind != Kind::Data {
                 continue;
             }
-            let v = if i == 0 {
+            let v = if i == self.base {
                 token.value.trim_start_matches(whitespace)
             } else {
                 token.value
             };
+            trailing_empty |= token.value.is_empty();
             if comments || v.starts_with('#') {
                 token.kind = Kind::Comment;
                 comments = true;
@@ -144,40 +180,44 @@ impl<'a> Row<'a> {
                 continues = true;
             } else if !v.is_empty() {
                 has_data = true;
+                trailing_empty = false;
                 keep_until = i + 1;
             }
         }
-        let mut leading = continues;
-        let mut index = 0;
-        self.tokens.retain(|token| {
-            let trailing = index >= keep_until;
-            index += 1;
-            if token.kind == Kind::Continuation {
-                leading = false;
+        if continues || trailing_empty || (self.data_only && comments) {
+            // Compact only the new physical row. Rescanning the accumulated prefix
+            // would make a long continuation chain quadratic.
+            let mut leading = continues;
+            let mut write = self.base;
+            let mut after = None;
+            for read in self.base..self.tokens.len() {
+                let t = self.tokens[read];
+                if t.kind == Kind::Continuation {
+                    leading = false;
+                    after = Some((write + usize::from(!self.data_only), t));
+                }
+                if (t.value.is_empty() && (leading || read >= keep_until))
+                    || (self.data_only && t.kind != Kind::Data)
+                {
+                    continue;
+                }
+                self.tokens[write] = t;
+                write += 1;
             }
-            token.kind == Kind::Eol || !token.value.is_empty() || (!leading && !trailing)
-        });
-        if continues && !has_data {
-            let i = self
-                .tokens
-                .iter()
-                .position(|t| t.kind == Kind::Continuation)
-                .expect("continuation has a non-empty value");
-            let cont = self.tokens[i];
-            self.tokens.insert(
-                i + 1,
-                Token {
-                    kind: Kind::Data,
-                    value: "",
-                    line: self.line,
-                    column: cont.column + cont.value.chars().count(),
-                },
-            );
+            self.tokens.truncate(write);
+            if let Some((i, cont)) = after.filter(|_| !has_data) {
+                self.tokens.insert(
+                    i,
+                    Token {
+                        kind: Kind::Data,
+                        value: "",
+                        line: self.line,
+                        column: cont.column + cont.value.chars().count(),
+                    },
+                );
+            }
         }
-        if self.data_only && (comments || continues) {
-            self.tokens.retain(|t| t.kind == Kind::Data);
-        }
-        (self.tokens, has_data && !continues)
+        has_data && !continues
     }
 }
 
@@ -189,38 +229,41 @@ pub fn tokenize(source: &str, data_only: bool) -> Vec<Statement<'_>> {
 /// Iterate without retaining earlier rows of large files.
 pub fn statements(source: &str, data_only: bool) -> impl Iterator<Item = Statement<'_>> {
     let mut physical = lines(source).enumerate().fuse();
-    let mut current = Vec::new();
+    let mut current = Vec::with_capacity(16);
     let mut finished = false;
     std::iter::from_fn(move || {
         if finished {
             return None;
         }
         for (index, line) in physical.by_ref() {
+            let text = line.trim_end_matches(whitespace);
+            let base = current.len();
             let mut row = Row {
-                tokens: Vec::with_capacity(if data_only { 4 } else { 8 }),
+                tokens: &mut current,
+                base,
                 line: index + 1,
                 column: 0,
                 data_only,
+                ascii: text.is_ascii(),
             };
-            let text = line.trim_end_matches(whitespace);
             if text.starts_with('|') && text[1..].chars().next().is_none_or(whitespace) {
                 row.pipes(text);
             } else {
                 row.spaces(text);
             }
+            let starts_new = row.finish();
             if !data_only {
                 row.push(Kind::Eol, &line[text.len()..]);
             }
-            let (tokens, starts_new) = row.finish();
-            if current.is_empty() {
-                current = tokens;
-            } else if starts_new {
-                return Some(std::mem::replace(&mut current, tokens));
-            } else {
-                current.extend(tokens);
+            if starts_new && base != 0 {
+                let completed = current[..base].to_vec();
+                current.copy_within(base.., 0);
+                current.truncate(current.len() - base);
+                return Some(completed);
             }
         }
         finished = true;
+        current.shrink_to_fit();
         Some(std::mem::take(&mut current))
     })
 }
