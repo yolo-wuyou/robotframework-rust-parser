@@ -34,4 +34,32 @@ Use the v1 wheel built from 991eef5 in a separate checkout and virtual environme
 
 For paired.py set PYTHONPATH to the pinned RF src directory and PYTHONHASHSEED to 0 before startup. It alternates the five paths over the three suite-only corpora in one process. Each algorithm takes each position twice. Compare times only within that experiment. Use a quiet machine without competing builds. The operating system cache is uncontrolled.
 
+## 0.2 optimization rounds
+
+The archive under results/next contains four independent runs. The order is scan, tokens, semantics, reuse. Each directory records the hashes of the tested sources in inputs.json. The revision field of the benchmark environment is the Git HEAD **before** committing the working tree and its results. The wheel record and extension and adapter hashes identify what actually ran. The original baseline and the 0.1.0 wheel remain unchanged.
+
+For an offline rerun use the pinned corpora, Cargo cache, full Git history with 8b89139 and a34732b, and an installed RF 7.5.1 under .local/released. From Windows with the development environment prepared, use a new run name for every build.
+
+```powershell
+. .\scripts\dev.ps1
+python -m pip install --no-deps --target .local/released robotframework==7.5.1
+python -B scripts/round.py repeat01
+python -B scripts/check_next.py repeat01
+```
+
+Skip installation if that local reference exists. The runner creates dist/repeat01, .local/install-repeat01 and results/next/repeat01. It runs Rust checks and builds a locked Release wheel, verifies archive members, then checks both RF references and the batch API. Benchmarks start after the correctness checks finish. The driver fails if the comparison count changes, a mismatch occurs or the source changes mid-run. The earliest three runs used pytest on the pinned checkout, the final run also records pytest with the release installation. Both exhaustive differential suites run on every build.
+
+native_compare.py compiles three tokenizer versions with rustc -C opt-level=3. It checks the full debug representation before 24 rounds in a balanced order. The pre run included a second copy of the old implementation, and scan-check is the preflight after changing the scanner. Each full run also preserves 20 samples per Criterion workload. The constructor and string repetition probes are in results/next/probe. text_reuse.py estimates object sizes without predicting process RSS.
+
+For the following six-way comparison install the previous portable wheel into .local/portable-check and keep every round under .local/install-NAME. The steps script verifies each build's binary path and, for named rounds, both hashes. Python is included automatically. The focused experiment uses 1,000 repeated statements with no file I/O. The full model experiment reads actual paths. The core experiment preloads the inputs and materializes all raw RF tokens, counting them only after construction. Samples are balanced across positions in the same interpreter. Each implementation processes each workload 12 times.
+
+```powershell
+python -B benchmarks/steps.py .local/new-focused v2 scan tokens semantics reuse --focused
+python -B benchmarks/steps.py .local/new-paired v2 scan tokens semantics reuse
+python -B benchmarks/steps.py .local/new-core v2 scan tokens semantics reuse --core
+python -B benchmarks/iterations.py .local/new-charts scan tokens semantics reuse
+```
+
+The last command reads the **archived** paired, paired-core and focused records in results/next. It validates trial counts, positions, checksums and dataset identities before exporting CSV files and SVG. Isolated RSS uses the maximum process high-water mark. The paired experiment shares a process and is used for timing only. Running these checks from the source ZIP works with the archived data. Rebuilding the historical native controls needs Git history.
+
 To audit the archived data and regenerate the figures use `python -B benchmarks/report.py results .local/regenerated` with a fresh destination. It validates all four sets of group trials, the paired checksums, the input fingerprints and both full differential summaries. The CSV uses nanoseconds for totals and milliseconds for latency and stage columns. The Python baseline report contains run-specific commentary for this one Windows host.

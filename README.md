@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
+[0.2.0 report in Chinese](docs/ITERATIONS.zh-CN.md) · [Interleaved model measurements](docs/performance/iterations/iterations.svg) · [Raw timing summary](docs/performance/iterations/paired-iterations.csv)
+
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
 Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, assignment targets, candidate keyword calls, VAR options and RETURN prediction. RF checks context, handles templates and nested control flow, parses blocks and validates the original models. The optional batch API parallelizes scanning only.

@@ -1,5 +1,11 @@
 # 性能实验
 
+## 0.2.0 推荐引用的结果
+
+详见[四轮验收](docs/ITERATIONS.zh-CN.md)。[六种实现交错比较](docs/performance/iterations/paired-iterations.csv)每种 12 次。完整路径到模型相较同场 Python 在 Helsinki、Spryker、10,000 小文件和 30,002 行压力文件上依次加速 1.86、2.40、1.21、3.18 倍。同输出分词分别加速 2.79、2.03、2.93、1.15 倍。模型峰值取自[独立进程](docs/performance/iterations/iterations.csv)。所有速度均基于相同输出边界，未用原生计数推算完整性能。
+
+![完整模型 12 轮交错中位数](docs/performance/iterations/iterations.svg)
+
 阶段 10 见 [Release 归档](results/next/reuse/release/environment.json)。按每组 10 次试验的进程最大峰值，30,002 行压力文件从 Python 的 91.30 MiB 降到 71.38 MiB，降幅 21.82%。同一文件在阶段 9 为 80.16 MiB。Helsinki、Spryker 和 10,000 小文件的峰值分别较 Python 增加 0.74%、0.49%、1.49%。10 次新进程冷启动中位为 Python 442.33 ms、0.2.0 为 451.08 ms，均包括解释器启动、导入、首文件与退出。
 
 阶段 8 的 [构造器探针](results/next/probe/constructor.csv) 和 [语料计数](results/next/probe/populations.csv) 单独存档。模型 profile 中 RF Token.__init__ 的总调用数（含子类）从 46,457 降至 37,371（Helsinki），从 934,093 降至 811,069（Spryker）。相同扫描器哈希下，单独测量的 Spryker 模型中位耗时从 976.10 升到 1,119.80 ms。调用数下降不足以证明端到端加速，需参看后续交错实验。
@@ -10,7 +16,7 @@
 
 见 [Python 基线](docs/PERFORMANCE_BASELINE.md)。Helsinki 140.745 ms，Spryker 2267.062 ms，万文件 2478.055 ms。
 
-## 建议使用的端到端结果
+## 0.1.0 历史端到端结果
 
 Windows 11，Ryzen 9 8940HX，CPython 3.12.10，RF 7.5.2.dev1，Rust 1.100.1 GNU Release。每个工作负载将五种方法交错执行 10 轮，轮换首位并反向执行，降低运行顺序偏差。表中是包含文件读取和模型校验的中位毫秒数。原版与优化版均逐个释放模型，批次大小上限为 128。加速比是时间中位数之比。
 

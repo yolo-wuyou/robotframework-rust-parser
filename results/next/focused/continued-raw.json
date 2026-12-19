@@ -1,0 +1,585 @@
+{
+ "dataset": {
+  "line": "    Log    first\n    ...    more\n",
+  "copies": 1000,
+  "header": "*** Keywords ***\nExample\n"
+ },
+ "rows": [
+  {
+   "mode": "python",
+   "trial": 1,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 5676800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 1,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2915700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 1,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2809900,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 1,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2515200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 1,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2611300,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 1,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2424000,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 2,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2444200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 2,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2510800,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 2,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2585600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 2,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2435100,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 2,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2683600,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "python",
+   "trial": 2,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 5693700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 3,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2866500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 3,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2611200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 3,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2697900,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 3,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2510600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 3,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2474100,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 3,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 5515300,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 4,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 5916900,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "reuse",
+   "trial": 4,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2560300,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 4,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2580100,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 4,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2605200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 4,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2490100,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 4,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2639000,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 5,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2548500,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 5,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2554500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 5,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2644000,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 5,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2455300,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "python",
+   "trial": 5,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 5645400,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 5,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2744600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 6,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2674500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 6,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 5621400,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 6,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2465800,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "semantics",
+   "trial": 6,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2551200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 6,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2768600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 6,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 3528200,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 7,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2569400,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 7,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2533600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 7,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2393200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 7,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 5437800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 7,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2783900,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 7,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2584800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 8,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2496400,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 8,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2596600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 8,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 5331000,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 8,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2444500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 8,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2614300,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 8,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2474200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 9,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2571700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 9,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2365500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 9,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 5440700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 9,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2745700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 9,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2654300,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 9,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2529200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 10,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2423600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 10,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 2493600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "v2",
+   "trial": 10,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2652100,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 10,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 5942700,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 10,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 2433600,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "semantics",
+   "trial": 10,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2515500,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "reuse",
+   "trial": 11,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 2415300,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 11,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 5484000,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "v2",
+   "trial": 11,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 2781800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 11,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 2794800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "tokens",
+   "trial": 11,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 3475200,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 11,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 3546800,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "semantics",
+   "trial": 12,
+   "position": 0,
+   "checksum": 11004,
+   "elapsed_ns": 3557400,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "tokens",
+   "trial": 12,
+   "position": 1,
+   "checksum": 11004,
+   "elapsed_ns": 3177000,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "scan",
+   "trial": 12,
+   "position": 2,
+   "checksum": 11004,
+   "elapsed_ns": 3807600,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "v2",
+   "trial": 12,
+   "position": 3,
+   "checksum": 11004,
+   "elapsed_ns": 4000600,
+   "cpu_ns": 0
+  },
+  {
+   "mode": "python",
+   "trial": 12,
+   "position": 4,
+   "checksum": 11004,
+   "elapsed_ns": 7516900,
+   "cpu_ns": 15625000
+  },
+  {
+   "mode": "reuse",
+   "trial": 12,
+   "position": 5,
+   "checksum": 11004,
+   "elapsed_ns": 2663800,
+   "cpu_ns": 0
+  }
+ ]
+}

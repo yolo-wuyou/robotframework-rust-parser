@@ -18,6 +18,7 @@ from measure import metadata, extension_hashes
 sys.path.insert(0, str(RF / "src"))
 from robot.api import parsing as reference
 from robot.parsing.lexer.tokenizer import Tokenizer
+from robot.utils import FileReader
 
 NEXT = ROOT / "results/next"
 
@@ -74,7 +75,7 @@ def measure(out, case, funcs, files, dataset, rounds):
                  for k in cases}, flush=True)
 
 
-def run(out, names, focused):
+def run(out, names, focused, core=False):
     check_ref("upstream")
     packages = {"python": reference, **{name: load(name) for name in names}}
     out.mkdir(parents=True, exist_ok=False)
@@ -83,16 +84,23 @@ def run(out, names, focused):
     models = {k: (lambda p, parse=m.get_model: len(parse(p).sections)) for k, m in packages.items()}
     count = len(models)
     rounds = 2 * count * ((5 + count - 1) // count)
+    raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
+    split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
     if not focused:
         for ds in ("helsinki", "spryker", "n10000", "stress"):
             if ds in ("helsinki", "spryker"):
                 check_ref(ds)
             files = paths(ds)
             assert files and all(kind(p) == "suite" for p in files)
-            measure(out, ds, models, files, metadata(ds), rounds)
+            if core:
+                texts = []
+                for path in files:
+                    with FileReader(path) as reader:
+                        texts.append(reader.read())
+                measure(out, ds, split, texts, metadata(ds), rounds)
+            else:
+                measure(out, ds, models, files, metadata(ds), rounds)
         return
-    raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
-    split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
     header = "*** Keywords ***\nExample\n"
     for label, line in [
         ("plain", "    Log    hello    world\n"),
@@ -111,6 +119,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("wheels", nargs="+", help="v2 or a scripts/round.py run name")
-    parser.add_argument("--focused", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--focused", action="store_true")
+    group.add_argument("--core", action="store_true")
     args = parser.parse_args()
-    run(args.out, args.wheels, args.focused)
+    run(args.out, args.wheels, args.focused, args.core)

@@ -1,6 +1,6 @@
 # robotframework-rust-parser
 
-[English](README.md) · [验收报告](docs/ACCEPTANCE.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md)
+[English](README.md) · [0.2.0 验收报告](docs/ITERATIONS.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
 
 这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
 

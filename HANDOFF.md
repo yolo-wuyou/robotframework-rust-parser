@@ -1,5 +1,7 @@
 # 后续交接
 
+优先阅读 [0.2.0 验收](docs/ITERATIONS.zh-CN.md)和[后续建议](docs/OPEN_SOURCE.zh-CN.md)。结果目录 results/next/paired、paired-core、focused 分别对应完整模型、公开原始分词和定向测试。scripts/check_results.py 会重建旧图与新图，检查本地链接。所有试验保持独立输出名称。
+
 阶段 10 代码与 Release 数据在 results/next/reuse。scripts/dev.ps1 在当前工作区优先选择 .local/install-reuse 中已归档的构建。改源码后须在新目录构建并选择对应 wheel，避免测试旧扩展。scripts/round.py 会自动隔离新构建。已有两套 RF 对照分别是 .local/refs/upstream/src 和 .local/released。
 
 阶段 9 的首个 0.2.0 构建安装在 .local/install-semantics。新分类源码位于 src/semantic.rs，契约见 docs/ARCHITECTURE.md 及 tests/test_semantics.py。阶段 8 不含这些分类测试。

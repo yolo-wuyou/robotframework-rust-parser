@@ -1,5 +1,7 @@
 # Robot Framework Rust 解析器原型验收报告
 
+本文保留 0.1.0 首次验收结论。后续四轮优化、完整交错数据及最新交付物见 [0.2.0 验收报告](ITERATIONS.zh-CN.md)。
+
 **结论为原型验收通过，性能目标部分达成。** 在 Windows 11、CPython 3.12.10 上，完整建模的交错实验显示 Spryker 加速 1.91 倍、Helsinki 加速 1.40 倍、万文件加速 1.13 倍。两份公开语料的同输出分词均超过 2 倍。峰值内存降低 20% 的目标没有达到。全量样本在两版 RF 上都未发现输出差异。
 
 项目名为 robotframework-rust-parser，独立维护，未向 GitHub 或包仓库发送任何代码或制品。参考 [Issue #5616](https://github.com/robotframework/robotframework/issues/5616) 及其两条讨论，测试时的[上游提交](https://github.com/robotframework/robotframework/tree/29ebd9accbaa8cf637c7dd250eb0c1f11b61270d)为 29ebd9accbaa8cf637c7dd250eb0c1f11b61270d。完整调查见[调研文档](RESEARCH.md)。

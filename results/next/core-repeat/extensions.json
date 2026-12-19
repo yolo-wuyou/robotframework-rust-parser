@@ -1,0 +1,10 @@
+{
+  "v2": {
+    "sha256": "9940dcfc625a675abf77057c4f31aabd4e6a3c6006e167626e5062b8f5233cb9",
+    "adapter_sha256": "ba2da00da953875497f77fb8d76b60028eddefa1c81d7431499618d1fc7fbd6d"
+  },
+  "reuse": {
+    "sha256": "0c961e35ab4b04d6ba65fd4d4f3c326c22ba8429e256c00237e9abc83af1888a",
+    "adapter_sha256": "c2f2bdda678787e4a0173e97b749e6a4123c979b93584a724fc6a296ec271bf4"
+  }
+}

@@ -16,16 +16,18 @@
 
 ## Evidence from the external prototype
 
-On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, a ten-trial counterbalanced experiment measured these median path-to-model times.
+On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, the original 0.1.0 ten-trial counterbalanced experiment measured these median path-to-model times. This run also measured the lower-cost Python alternative.
 
 |Corpus|Python|Python dispatch control|Optional native front end|
 |---|---:|---:|---:|
 |Helsinki, 51 files|122 ms|112 ms|87 ms|
 |Spryker, 1064 files|2391 ms|2021 ms|1249 ms|
 
-The native scanner and ordinary call prediction run in Rust. The Python package creates the original RF objects and reuses RF grammar and validation. Pure native token counts are excluded from these numbers. Performance varies by file size and trial order. Memory savings have not reached 20% across the workloads.
+Version 0.2.0 additionally recognizes assignment targets and selected VAR and RETURN statements. The Python package creates the original RF objects and reuses RF grammar and validation. Pure native token counts are excluded from these numbers. Performance varies by file size and trial order. Memory savings have not reached 20% across the workloads.
 
 ## Verification and risks
+
+The [0.2.0 external measurements](performance/iterations/paired-iterations.csv) include 12 interleaved trials per implementation. Median path-to-model time changed from 121 to 65 ms on Helsinki and from 2,349 to 977 ms on Spryker, comparing unmodified Python with the prototype. The generated 10,000-file input improved by only 1.21×. The six-way trials report only equal-output token or model workloads. Native count-only figures remain in the independent benchmark archive.
 
 The external prototype passed 327 parsing tests and 99926 comparisons on 12491 source files, including 20 matching exceptions. The upstream unit tests use a separate process to redirect imports only in the test runner. The differential runner imports both implementations together. Independent experiments and detailed data are available in this working tree. No claim is made about the full upstream acceptance suite.
 

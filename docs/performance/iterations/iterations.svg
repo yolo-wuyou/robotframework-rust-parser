@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 666" role="img">
+<title>Validated RF model latency, milliseconds per full corpus</title>
+<rect width="100%" height="100%" fill="#f6f8fa"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172b40">
+<text x="32" y="44" font-size="26" font-weight="bold">Robot Framework   /   Full model latency</text>
+<text x="32" y="76" font-size="16">Windows x64   ·   CPython 3.12   ·   Release   ·   Interleaved medians in ms   ·   Shorter is faster</text>
+<rect x="28" y="102" width="490" height="245" rx="12" fill="white"/>
+<text x="46" y="136" font-size="19" font-weight="bold">Helsinki</text>
+<text x="46" y="171" font-size="15">python</text>
+<rect x="136" y="158" width="240.00" height="16" rx="3" fill="#58687b"/>
+<text x="498" y="171" font-size="14" text-anchor="end">121.06   (1.00×)</text>
+<text x="46" y="200" font-size="15">v2</text>
+<rect x="136" y="187" width="174.20" height="16" rx="3" fill="#a394c6"/>
+<text x="498" y="200" font-size="14" text-anchor="end">87.87   (1.38×)</text>
+<text x="46" y="229" font-size="15">scan</text>
+<rect x="136" y="216" width="175.04" height="16" rx="3" fill="#6493ca"/>
+<text x="498" y="229" font-size="14" text-anchor="end">88.29   (1.37×)</text>
+<text x="46" y="258" font-size="15">tokens</text>
+<rect x="136" y="245" width="157.45" height="16" rx="3" fill="#4484a2"/>
+<text x="498" y="258" font-size="14" text-anchor="end">79.42   (1.52×)</text>
+<text x="46" y="287" font-size="15">semantics</text>
+<rect x="136" y="274" width="136.85" height="16" rx="3" fill="#158e86"/>
+<text x="498" y="287" font-size="14" text-anchor="end">69.03   (1.75×)</text>
+<text x="46" y="316" font-size="15">reuse</text>
+<rect x="136" y="303" width="129.23" height="16" rx="3" fill="#006450"/>
+<text x="498" y="316" font-size="14" text-anchor="end">65.19   (1.86×)</text>
+<rect x="540" y="102" width="490" height="245" rx="12" fill="white"/>
+<text x="558" y="136" font-size="19" font-weight="bold">Spryker</text>
+<text x="558" y="171" font-size="15">python</text>
+<rect x="648" y="158" width="240.00" height="16" rx="3" fill="#58687b"/>
+<text x="1010" y="171" font-size="14" text-anchor="end">2348.56   (1.00×)</text>
+<text x="558" y="200" font-size="15">v2</text>
+<rect x="648" y="187" width="111.44" height="16" rx="3" fill="#a394c6"/>
+<text x="1010" y="200" font-size="14" text-anchor="end">1090.55   (2.15×)</text>
+<text x="558" y="229" font-size="15">scan</text>
+<rect x="648" y="216" width="113.98" height="16" rx="3" fill="#6493ca"/>
+<text x="1010" y="229" font-size="14" text-anchor="end">1115.33   (2.11×)</text>
+<text x="558" y="258" font-size="15">tokens</text>
+<rect x="648" y="245" width="99.37" height="16" rx="3" fill="#4484a2"/>
+<text x="1010" y="258" font-size="14" text-anchor="end">972.43   (2.42×)</text>
+<text x="558" y="287" font-size="15">semantics</text>
+<rect x="648" y="274" width="98.70" height="16" rx="3" fill="#158e86"/>
+<text x="1010" y="287" font-size="14" text-anchor="end">965.81   (2.43×)</text>
+<text x="558" y="316" font-size="15">reuse</text>
+<rect x="648" y="303" width="99.86" height="16" rx="3" fill="#006450"/>
+<text x="1010" y="316" font-size="14" text-anchor="end">977.18   (2.40×)</text>
+<rect x="28" y="362" width="490" height="245" rx="12" fill="white"/>
+<text x="46" y="396" font-size="19" font-weight="bold">10,000 small files</text>
+<text x="46" y="431" font-size="15">python</text>
+<rect x="136" y="418" width="240.00" height="16" rx="3" fill="#58687b"/>
+<text x="498" y="431" font-size="14" text-anchor="end">2462.19   (1.00×)</text>
+<text x="46" y="460" font-size="15">v2</text>
+<rect x="136" y="447" width="219.60" height="16" rx="3" fill="#a394c6"/>
+<text x="498" y="460" font-size="14" text-anchor="end">2252.93   (1.09×)</text>
+<text x="46" y="489" font-size="15">scan</text>
+<rect x="136" y="476" width="216.83" height="16" rx="3" fill="#6493ca"/>
+<text x="498" y="489" font-size="14" text-anchor="end">2224.53   (1.11×)</text>
+<text x="46" y="518" font-size="15">tokens</text>
+<rect x="136" y="505" width="205.48" height="16" rx="3" fill="#4484a2"/>
+<text x="498" y="518" font-size="14" text-anchor="end">2108.05   (1.17×)</text>
+<text x="46" y="547" font-size="15">semantics</text>
+<rect x="136" y="534" width="210.88" height="16" rx="3" fill="#158e86"/>
+<text x="498" y="547" font-size="14" text-anchor="end">2163.41   (1.14×)</text>
+<text x="46" y="576" font-size="15">reuse</text>
+<rect x="136" y="563" width="197.93" height="16" rx="3" fill="#006450"/>
+<text x="498" y="576" font-size="14" text-anchor="end">2030.61   (1.21×)</text>
+<rect x="540" y="362" width="490" height="245" rx="12" fill="white"/>
+<text x="558" y="396" font-size="19" font-weight="bold">30,002 lines</text>
+<text x="558" y="431" font-size="15">python</text>
+<rect x="648" y="418" width="240.00" height="16" rx="3" fill="#58687b"/>
+<text x="1010" y="431" font-size="14" text-anchor="end">676.51   (1.00×)</text>
+<text x="558" y="460" font-size="15">v2</text>
+<rect x="648" y="447" width="82.07" height="16" rx="3" fill="#a394c6"/>
+<text x="1010" y="460" font-size="14" text-anchor="end">231.35   (2.92×)</text>
+<text x="558" y="489" font-size="15">scan</text>
+<rect x="648" y="476" width="89.22" height="16" rx="3" fill="#6493ca"/>
+<text x="1010" y="489" font-size="14" text-anchor="end">251.49   (2.69×)</text>
+<text x="558" y="518" font-size="15">tokens</text>
+<rect x="648" y="505" width="87.02" height="16" rx="3" fill="#4484a2"/>
+<text x="1010" y="518" font-size="14" text-anchor="end">245.30   (2.76×)</text>
+<text x="558" y="547" font-size="15">semantics</text>
+<rect x="648" y="534" width="87.41" height="16" rx="3" fill="#158e86"/>
+<text x="1010" y="547" font-size="14" text-anchor="end">246.39   (2.75×)</text>
+<text x="558" y="576" font-size="15">reuse</text>
+<rect x="648" y="563" width="75.52" height="16" rx="3" fill="#006450"/>
+<text x="1010" y="576" font-size="14" text-anchor="end">212.87   (3.18×)</text>
+<text x="32" y="646" font-size="14">Bar scales vary by panel. Ratios use the Python median on the same inputs. Includes reading and validation.</text></g></svg>

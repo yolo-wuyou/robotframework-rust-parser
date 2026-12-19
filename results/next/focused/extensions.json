@@ -1,0 +1,22 @@
+{
+  "v2": {
+    "sha256": "9940dcfc625a675abf77057c4f31aabd4e6a3c6006e167626e5062b8f5233cb9",
+    "adapter_sha256": "ba2da00da953875497f77fb8d76b60028eddefa1c81d7431499618d1fc7fbd6d"
+  },
+  "scan": {
+    "sha256": "e9198e30a08a12b2ad0b402065c990cb7e26fc5e6ed2267ae08ae16a0041686c",
+    "adapter_sha256": "ba2da00da953875497f77fb8d76b60028eddefa1c81d7431499618d1fc7fbd6d"
+  },
+  "tokens": {
+    "sha256": "8bb4a1e09872f09e83f9f2cf2617b92b64558ed698eacdce6972e20c84197ea1",
+    "adapter_sha256": "9e177fea4bb85ede8ac826b3877a35391257dab9960160ade548569b4d47887c"
+  },
+  "semantics": {
+    "sha256": "9a8aef51c2f140c7e7b4b219bf413042372a06c71d0fb7642df52cb5994dd74d",
+    "adapter_sha256": "b52725bfd4d51e99e72ed01d76b745350107669e0fc97c6934fb17752d7f85e1"
+  },
+  "reuse": {
+    "sha256": "0c961e35ab4b04d6ba65fd4d4f3c326c22ba8429e256c00237e9abc83af1888a",
+    "adapter_sha256": "c2f2bdda678787e4a0173e97b749e6a4123c979b93584a724fc6a296ec271bf4"
+  }
+}
