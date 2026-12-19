@@ -1,0 +1,47 @@
+{
+  "helsinki": {
+    "files": 51,
+    "mismatches": 0,
+    "exceptions": 0,
+    "comparisons": 102,
+    "get_model-[False, None]": 51,
+    "get_model-[True, '/tmp/source']": 51
+  },
+  "spryker": {
+    "files": 1064,
+    "mismatches": 0,
+    "exceptions": 0,
+    "comparisons": 2128,
+    "get_model-[False, None]": 1064,
+    "get_model-[True, '/tmp/source']": 1064
+  },
+  "upstream": {
+    "files": 1375,
+    "mismatches": 0,
+    "exceptions": 2,
+    "comparisons": 2750,
+    "get_model-[False, None]": 1318,
+    "get_model-[True, '/tmp/source']": 1318,
+    "get_init_model-[False, None]": 30,
+    "get_init_model-[True, '/tmp/source']": 30,
+    "get_resource_model-[False, None]": 27,
+    "get_resource_model-[True, '/tmp/source']": 27,
+    "robot.errors.DataError": 2
+  },
+  "n10000": {
+    "files": 10000,
+    "mismatches": 0,
+    "exceptions": 0,
+    "comparisons": 20000,
+    "get_model-[False, None]": 10000,
+    "get_model-[True, '/tmp/source']": 10000
+  },
+  "stress": {
+    "files": 1,
+    "mismatches": 0,
+    "exceptions": 0,
+    "comparisons": 2,
+    "get_model-[False, None]": 1,
+    "get_model-[True, '/tmp/source']": 1
+  }
+}
