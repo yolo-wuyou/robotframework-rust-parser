@@ -48,7 +48,10 @@ def stages(package, source, totals):
     t7 = now()
     package.ConfigParser.parse(model)
     t8 = now()
-    model.validate_model()
+    if hasattr(package, "_ModelValidator"):
+        package._ModelValidator().visit(model)
+    else:
+        model.validate_model()
     marks = [t0, t1, t2, t3, t4, t5, t6, t7, t8, now()]
     assert model.source == source
     for i in range(len(totals)):

@@ -1,0 +1,18 @@
+   Compiling robotframework-rust-parser v0.3.0 (<project>)
+    Finished `release` profile [optimized] target(s) in 1.92s
+     Running unittests src\lib.rs (target\release\build\robotframework-rust-parser/fa8cc59638b11b41\out\rf_parser-fa8cc59638b11b41.exe)
+
+running 10 tests
+test semantic::tests::nested_and_escaped ... ok
+test semantic::tests::candidates_keep_physical_indices ... ok
+test semantic::tests::exact_header_only ... ok
+test tokenizer::tests::adjacent_pipe_cells_and_comments ... ok
+test tokenizer::tests::column_counts_code_points ... ok
+test batch::tests::keeps_order ... ok
+test semantic::tests::balanced_items ... ok
+test tokenizer::tests::offsets_match_slices ... ok
+test tokenizer::tests::lossless ... ok
+test tokenizer::tests::resume_each_group ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

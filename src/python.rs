@@ -1,9 +1,13 @@
-use crate::{Kind, Role, Statement, ordered_map, predict, statements, tokenize};
+use crate::{
+    Kind, Role, Section, Statement, ordered_map, predict, section_header, statements, tokenize,
+};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::{PyList, PyString};
 
-type Rows<'py> = (Vec<Bound<'py, PyList>>, Vec<usize>);
+// Zero means ordinary RF dispatch. Positive offsets identify indented
+// statements. A negative hint encodes a section at the bitwise inverse offset.
+type Rows<'py> = (Vec<Bound<'py, PyList>>, Vec<isize>);
 type RawChunk<'py> = (Vec<Bound<'py, PyList>>, Option<(usize, usize)>);
 
 /// Reuse the RF class and its constants so downstream code sees genuine mutable tokens.
@@ -22,6 +26,12 @@ struct Factory {
     variable: Py<PyAny>,
     option: Py<PyAny>,
     return_statement: Py<PyAny>,
+    setting_header: Py<PyAny>,
+    variable_header: Py<PyAny>,
+    test_header: Py<PyAny>,
+    task_header: Py<PyAny>,
+    keyword_header: Py<PyAny>,
+    comment_header: Py<PyAny>,
     indent: Py<PyString>,
 }
 
@@ -43,7 +53,21 @@ impl Factory {
         let mut recent: [Option<(&str, Bound<'py, PyString>)>; 16] = std::array::from_fn(|_| None);
         for row in rows {
             let candidate = classify.then(|| predict(&row)).flatten();
+            let header = if classify && candidate.is_none() {
+                section_header(&row)
+            } else {
+                None
+            };
             let index = candidate.map_or(0, |c| c.first);
+            let unclassified = match header {
+                Some((_, Section::Settings)) => &self.setting_header,
+                Some((_, Section::Variables)) => &self.variable_header,
+                Some((_, Section::Tests)) => &self.test_header,
+                Some((_, Section::Tasks)) => &self.task_header,
+                Some((_, Section::Keywords)) => &self.keyword_header,
+                Some((_, Section::Comments)) => &self.comment_header,
+                None => &self.none,
+            };
             let tokens = PyList::empty(py);
             for (i, t) in row.into_iter().enumerate() {
                 if i < index && t.kind == Kind::Data {
@@ -56,7 +80,7 @@ impl Factory {
                     Kind::Comment => &self.comment,
                     Kind::Continuation => &self.continuation,
                     Kind::Data => match candidate.map(|c| c.role(i)) {
-                        None => &self.none,
+                        None => unclassified,
                         Some(Role::Keyword) => &self.keyword,
                         Some(Role::Argument) => &self.argument,
                         Some(Role::Assign) => &self.assign,
@@ -89,7 +113,8 @@ impl Factory {
                 };
                 tokens.append(object)?;
             }
-            hints.push(index);
+            // Both indices are bounded by the length of the allocated row.
+            hints.push(header.map_or(index as isize, |(i, _)| !(i as isize)));
             output.push(tokens);
         }
         Ok((output, hints))
@@ -117,6 +142,12 @@ impl Factory {
             variable: class.getattr("VARIABLE")?.unbind(),
             option: class.getattr("OPTION")?.unbind(),
             return_statement: class.getattr("RETURN_STATEMENT")?.unbind(),
+            setting_header: class.getattr("SETTING_HEADER")?.unbind(),
+            variable_header: class.getattr("VARIABLE_HEADER")?.unbind(),
+            test_header: class.getattr("TESTCASE_HEADER")?.unbind(),
+            task_header: class.getattr("TASK_HEADER")?.unbind(),
+            keyword_header: class.getattr("KEYWORD_HEADER")?.unbind(),
+            comment_header: class.getattr("COMMENT_HEADER")?.unbind(),
             indent: PyString::new(py, "    ").unbind(),
             class: class.clone().unbind(),
         })

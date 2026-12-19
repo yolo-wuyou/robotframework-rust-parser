@@ -1,5 +1,12 @@
 # 解析架构
 
+## 0.3 处理小文件
+
+1. Python 继续通过 RF FileReader 判断输入是文本、路径还是流，并复用它的 UTF-8 解码、BOM 和 CRLF 规则。读取普通文件时从已打开句柄取得文件类型。构造模型时把原路径写入 File.source，省去 FileParser 为此目的进行的第二次路径查询。无法取得元数据、调用方提供流或自定义 Path 时仍沿用 RF 判定。上游在稍后查询路径，外部并发修改文件名时两者存在时间差。
+2. 仅在 lang=None 时复制当前解释器导入时构建的 RF 英语配置。语言实例、翻译表、布尔值集合与正则状态隔离到每次调用。调用方显式提供的语言设置交由 RF 处理。
+3. Rust 的 section_header 只匹配单数据单元的六种标准英文标题。内部负整数提示以按位取反编码下标，0 代表 RF 处理，正数代表缩进体内候选。Python 使用当前语言映射和文件类型复核。仅在 suite 且映射保持标准含义时直接创建对应 RF 节分析器，省去对候选节逐个重试。原始 Token 分词不启用预测。
+4. 模型仍由 RF 语法栈构造。校验器继承 ModelValidator，只针对 File 的 sections 和只含 header、body 字段的普通块按原字段顺序遍历。保留 ctx.block、node.validate 和每个子节点的访问。含 end、orelse 或 next 的块继续由 RF 遍历。附加测试逐节点核对原版与新遍历的类型顺序和祖先块栈。
+
 [固定源码](https://github.com/robotframework/robotframework/tree/29ebd9accbaa8cf637c7dd250eb0c1f11b61270d/src/robot/parsing)。下图分开目录发现与文件内解析。连线表示数据或服务依赖，省略标准库。
 
 ```mermaid

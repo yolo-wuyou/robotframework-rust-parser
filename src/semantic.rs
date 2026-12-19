@@ -5,6 +5,35 @@
 
 use crate::tokenizer::{Kind, Token, plain_word, whitespace};
 
+/// Unambiguous spelling candidates. The adapter must still check the file
+/// context and the active language's mapping before accepting them.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Section {
+    Settings,
+    Variables,
+    Tests,
+    Tasks,
+    Keywords,
+    Comments,
+}
+
+/// Recognize a single exact header cell in either format. Leave aliases,
+/// singular forms, malformed headers and extra data to Robot Framework.
+pub fn section_header(row: &[Token<'_>]) -> Option<(usize, Section)> {
+    let mut cells = row.iter().enumerate().filter(|(_, t)| t.kind == Kind::Data);
+    let (index, marker) = cells.next()?;
+    let section = match marker.value {
+        "*** Settings ***" => Section::Settings,
+        "*** Variables ***" => Section::Variables,
+        "*** Test Cases ***" => Section::Tests,
+        "*** Tasks ***" => Section::Tasks,
+        "*** Keywords ***" => Section::Keywords,
+        "*** Comments ***" => Section::Comments,
+        _ => return None,
+    };
+    cells.next().is_none().then_some((index, section))
+}
+
 /// Recognize a whole assignment target, including nested names and items.
 /// Delimiters are ASCII, so Unicode names can be scanned as bytes.
 pub fn is_assignment(value: &str) -> bool {
@@ -152,6 +181,20 @@ mod tests {
     use super::*;
     use crate::tokenize;
     use proptest::prelude::*;
+
+    #[test]
+    fn exact_header_only() {
+        let input =
+            "| *** Tasks *** | # note |\n*** Test Cases ***    more\n    *** Keywords ***\n";
+        let rows = tokenize(input, false);
+        assert_eq!(section_header(&rows[0]), Some((1, Section::Tasks)));
+        assert_eq!(section_header(&rows[1]), None);
+        assert_eq!(section_header(&rows[2]), None);
+        assert_eq!(
+            section_header(&tokenize(input, true)[0]),
+            Some((0, Section::Tasks))
+        );
+    }
 
     #[test]
     fn nested_and_escaped() {

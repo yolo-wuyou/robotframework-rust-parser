@@ -4,7 +4,7 @@
 mod tokenizer;
 pub use tokenizer::{Kind, Statement, Token, plain_call, statements, tokenize};
 mod semantic;
-pub use semantic::{Prediction, Role, is_assignment, predict};
+pub use semantic::{Prediction, Role, Section, is_assignment, predict, section_header};
 mod batch;
 pub use batch::ordered_map;
 #[cfg(feature = "python")]

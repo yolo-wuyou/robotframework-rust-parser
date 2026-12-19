@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 local candidate
+
+- Recognized canonical section headers in Rust with a file and language guard. Preserved upstream handling of malformed, remapped and localized sections.
+- Specialized traversal of ordinary RF blocks while retaining the validation context and nested branch traversal. Added side-by-side visitor tests and 600 generated multi-section cases per RF reference.
+
 ## 0.2.2 experiment
 
 - Reused regular-file metadata at read time and isolated default language maps for each parse. Retained upstream handling of custom paths, user streams and configured languages.

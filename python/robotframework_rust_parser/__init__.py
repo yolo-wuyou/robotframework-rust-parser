@@ -13,12 +13,17 @@ from stat import S_ISREG
 
 from robot.conf import Languages, LanguagesLike
 from robot.errors import DataError
-from robot.parsing.lexer.blocklexers import KeywordLexer, TestCaseLexer, TestOrKeywordLexer
+from robot.parsing.lexer.blocklexers import (
+    CommentSectionLexer, KeywordLexer, KeywordSectionLexer, SettingSectionLexer,
+    TaskSectionLexer, TestCaseLexer, TestCaseSectionLexer, TestOrKeywordLexer,
+    VariableSectionLexer,
+)
 from robot.parsing.lexer.lexer import (
     InitFileContext, Lexer, ResourceFileContext, SuiteFileContext,
 )
 from robot.parsing.lexer.tokens import Token
 from robot.parsing.model import File, Statement
+from robot.parsing.model.blocks import ModelValidator
 from robot.parsing.parser.parser import ConfigParser, _statements_to_model, _tokens_to_statements
 from robot.utils import FileReader, get_error_message, Source
 
@@ -29,6 +34,14 @@ from ._native import count_many as count_many
 _factory = _native.Factory(Token)
 _PATH_TYPE = type(Path())
 _ENGLISH = Languages()
+_SECTIONS = {
+    Token.SETTING_HEADER: ("Settings", SettingSectionLexer),
+    Token.VARIABLE_HEADER: ("Variables", VariableSectionLexer),
+    Token.TESTCASE_HEADER: ("Test Cases", TestCaseSectionLexer),
+    Token.TASK_HEADER: ("Tasks", TaskSectionLexer),
+    Token.KEYWORD_HEADER: ("Keywords", KeywordSectionLexer),
+    Token.COMMENT_HEADER: ("Comments", CommentSectionLexer),
+}
 _PREDICTED_TYPES = frozenset((
     Token.ASSIGN, Token.KEYWORD, Token.ARGUMENT, Token.VAR, Token.VARIABLE,
     Token.OPTION, Token.RETURN_STATEMENT,
@@ -110,6 +123,25 @@ class Tokenizer:
             rows, cursor = _factory.raw_chunk(data, data_only, *cursor)
 
 
+class _ModelValidator(ModelValidator):
+    """Use RF validation rules and context, specializing only field traversal."""
+
+    def visit_File(self, node):
+        for section in node.sections:
+            self.visit(section)
+
+    def visit_Block(self, node):
+        if node._fields != ("header", "body"):
+            # IF, TRY and nested loops have additional branches and end tokens.
+            return super().visit_Block(node)
+        with self.ctx.block(node):
+            node.validate(self.ctx)
+            if node.header is not None:
+                self.visit(node.header)
+            for child in node.body:
+                self.visit(child)
+
+
 class _Lexer(Lexer):
     def _split_trailing_commented_and_empty_lines(self, row):
         if not row or row[0].lineno == row[-1].lineno:
@@ -121,7 +153,20 @@ class _Lexer(Lexer):
         sections = self.lexer.lexers
         templates = {}
         for i, (row, index) in enumerate(zip(rows, hints, strict=True)):
-            if index:
+            if index < 0:
+                # Rust only tags rows with one data token. RF's header lexer
+                # would assign that token's type and leave other cells intact.
+                marker = row[~index]
+                name, section = _SECTIONS[marker.type]
+                ctx = self.lexer.ctx
+                hints[i] = 0
+                if isinstance(ctx, SuiteFileContext) and ctx.languages.headers.get(name) == name:
+                    sections.append(section(ctx))
+                    if model and (self.data_only or row[0].lineno == row[-1].lineno):
+                        hints[i] = index
+                    continue
+                marker.type = None
+            elif index:
                 hints[i] = 0
                 # A native candidate has a single unmaterialized indentation
                 # cell, optionally preceded by a pipe separator.
@@ -204,7 +249,7 @@ class _Lexer(Lexer):
         if path is not None:
             model.source = path
         ConfigParser.parse(model)
-        model.validate_model()
+        _ModelValidator().visit(model)
         return model
 
 

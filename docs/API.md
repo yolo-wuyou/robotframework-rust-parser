@@ -1,5 +1,9 @@
 # Python 与 Rust 接口
 
+0.3 提供 Rust 函数 `section_header(&[Token]) -> Option<(usize, Section)>`，返回标题的原始 Token 下标和节类别。仅接受唯一数据单元为标准英文复数标题的行。枚举包含 Settings、Variables、Tests、Tasks、Keywords、Comments。翻译、重映射、资源与初始化文件的节是否合法由上层 RF 上下文决定。
+
+Python 的所有公共参数及返回类型保持不变。普通文件的模型 source 使用读取时确认的路径。自定义 Path 与调用方的流沿用 RF 处理。语言表与用例设置仍按文件隔离，显式传入共享的 Languages 对象时遵循 RF 原行为。
+
 0.2 新增 Rust 的 `is_assignment(&str)` 和 `predict(&[Token])`。前者只判断完整赋值目标，后者返回可选的 `Prediction`。其中 `first` 是原始行第一个有效数据单元的下标，`role(i)` 只适用于自此开始的数据单元。角色分为 Assign、Keyword、Argument、Var、Variable、Option、Return。预测仍须根据所属块与模板确认，使用方需要最终结果时请使用下列 Python 入口。原有 `plain_call` 的保守行为不变。
 
 包名为 robotframework_rust_parser。导入不会修改 robot 包的全局属性。六个兼容函数保留 RF 参数顺序和默认值。

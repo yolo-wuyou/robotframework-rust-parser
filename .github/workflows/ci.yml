@@ -42,6 +42,10 @@ jobs:
       - run: python tests/upstream.py rust .local/rust.json
       - run: python tests/differential.py .local/diff
       - run: python tests/batch_parity.py .local/batches
+      - run: python tests/section_matrix.py .local/sections-pinned
+      - run: python tests/section_matrix.py .local/sections-released
+        env:
+          RF_TEST_INSTALLED_VERSION: "7.5.1"
       - run: python tests/differential.py .local/release-diff --sets helsinki spryker
         env:
           RF_TEST_INSTALLED_VERSION: "7.5.1"

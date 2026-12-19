@@ -1,0 +1,38 @@
+   Compiling robotframework-rust-parser v0.3.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.21s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/6b124f1530ea1523\out\tokenizer-6b124f1530ea1523.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0316 s (10k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [138.26 µs 146.09 µs 153.81 µs]
+                        thrpt:  [179.81 MiB/s 189.31 MiB/s 200.04 MiB/s]
+                 change:
+                        time:   [−5.0207% +1.4984% +8.4150%] (p = 0.66 > 0.05)
+                        thrpt:  [−7.7619% −1.4762% +5.2861%]
+                        No change in performance detected.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0103 s (12k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [168.77 µs 186.86 µs 199.08 µs]
+                        thrpt:  [148.50 MiB/s 158.22 MiB/s 175.17 MiB/s]
+                 change:
+                        time:   [−8.4381% +2.5894% +14.759%] (p = 0.67 > 0.05)
+                        thrpt:  [−12.861% −2.5240% +9.2157%]
+                        No change in performance detected.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0047 s (13k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [144.67 µs 150.50 µs 159.05 µs]
+                        thrpt:  [203.86 MiB/s 215.45 MiB/s 224.14 MiB/s]
+                 change:
+                        time:   [−5.1816% −0.0587% +4.8453%] (p = 0.99 > 0.05)
+                        thrpt:  [−4.6214% +0.0587% +5.4648%]
+                        No change in performance detected.
+Found 4 outliers among 20 measurements (20.00%)
+  2 (10.00%) low mild
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+
