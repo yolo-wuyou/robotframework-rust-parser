@@ -95,6 +95,31 @@ def check(run):
     print(run, "verified")
 
 
+def check_gc_probes():
+    repeat = NEXT / "stream-repeat"
+    native(repeat)
+    assert read(NEXT / "stream/inputs.json")["src/tokenizer.rs"] in (repeat / "sources.txt").read_text()
+    for case in ("space", "pipes", "continued"):
+        sample = read(repeat / "criterion" / case / "sample.json")
+        assert len(sample["times"]) == len(sample["iters"]) == 20
+    for run in ("reuse", "stream"):
+        with (NEXT / "probe" / (run + "-gc.csv")).open() as stream:
+            rows = list(csv.DictReader(stream))
+        assert len(rows) == 40
+        for ds in ("spryker", "stress"):
+            checksum = read(BASE / (ds + "-py-core.json"))[0]["checksum"]
+            for state in ("True", "False"):
+                measurements = [r for r in rows if r["case"] == ds and r["gc"] == state]
+                assert sorted(int(r["trial"]) for r in measurements) == list(range(10))
+                assert all(int(r["elapsed_ns"]) > 0 and int(r["checksum"]) == checksum
+                           for r in measurements)
+                for r in measurements:
+                    collections = [int(r[g]) for g in ("gen0", "gen1", "gen2")]
+                    assert min(collections) >= 0
+                    if state == "False":
+                        assert not any(collections)
+
+
 if __name__ == "__main__":
     for name in sys.argv[1:]:
         check(name)

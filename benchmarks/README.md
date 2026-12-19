@@ -62,4 +62,20 @@ python -B benchmarks/iterations.py .local/new-charts scan tokens semantics reuse
 
 The last command reads the **archived** paired, paired-core and focused records in results/next. It validates trial counts, positions, checksums and dataset identities before exporting CSV files and SVG. Isolated RSS uses the maximum process high-water mark. The paired experiment shares a process and is used for timing only. Running these checks from the source ZIP works with the archived data. Rebuilding the historical native controls needs Git history.
 
+## 0.2.1 stream follow-up
+
+The original six-way experiment and a separate three-way repeat both showed a Spryker regression for raw Token iteration. In a dedicated diagnostic process, gc_probe.py alternates normal and disabled cyclic GC over ten trials. Its output is a diagnostic with a checksum. Production code keeps the caller's GC state intact. stream applies bounded object conversion to the raw iterator only, preserving entire logical statements. The same full Release gate applies.
+
+```powershell
+python -B benchmarks/steps.py .local/repeat-core v2 reuse --core
+python -B benchmarks/gc_probe.py .local/before-gc.csv reuse
+python -B benchmarks/gc_probe.py .local/after-gc.csv stream
+python -B benchmarks/steps.py .local/check-stream-core v2 reuse stream --core
+python -B benchmarks/steps.py .local/check-stream-focused v2 reuse stream --focused
+python -B benchmarks/steps.py .local/check-stream-model v2 stream
+python -B benchmarks/iterations.py .local/stream-charts stream
+```
+
+The three-way full model run has 12 rounds per implementation. Core and focused runs add the previous implementation for 16 rounds and include the cost of constructing every Python Token. The final command rebuilds the report from results/next/stream, core-repeat, stream-model, stream-core and stream-focused. See scripts/check_results.py for a non-destructive archive audit.
+
 To audit the archived data and regenerate the figures use `python -B benchmarks/report.py results .local/regenerated` with a fresh destination. It validates all four sets of group trials, the paired checksums, the input fingerprints and both full differential summaries. The CSV uses nanoseconds for totals and milliseconds for latency and stage columns. The Python baseline report contains run-specific commentary for this one Windows host.

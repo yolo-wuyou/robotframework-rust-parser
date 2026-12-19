@@ -77,12 +77,12 @@ def links():
                 assert target.is_relative_to(ROOT) and target.exists(), (path.name, url)
 
 
-def iterations():
+def iterations(name, *runs):
     with tempfile.TemporaryDirectory(dir=ROOT / ".local") as work:
-        out = Path(work) / "iterations"
+        out = Path(work) / name
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks/iterations.py", out,
-                        "scan", "tokens", "semantics", "reuse"], check=True)
-        archived = ROOT / "docs/performance/iterations"
+                        *runs], check=True)
+        archived = ROOT / "docs/performance" / name
         assert {p.name for p in archived.iterdir()} == {p.name for p in out.iterdir()}
         for path in out.iterdir():
             assert path.read_text(encoding="utf8") == (archived / path.name).read_text(encoding="utf8")
@@ -94,6 +94,7 @@ if __name__ == "__main__":
     (ROOT / ".local").mkdir(exist_ok=True)
     validation()
     tables()
-    iterations()
+    iterations("iterations", "scan", "tokens", "semantics", "reuse")
+    iterations("stream", "stream")
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

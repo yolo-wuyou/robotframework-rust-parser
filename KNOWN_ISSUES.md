@@ -6,4 +6,5 @@
 - 批量 get_models 只使用 suite 上下文。读取和模型构建串行，原生扫描并行。批内物化全部数据及模型，过大批次会抬升峰值。每批建池对短输入不划算。建议先试 1 线程和 32 到 128 个文件的小批次。
 - 单文件仍需保留完整 Python Token，当前峰值无法普遍减少 20%。旧版纯 Rust 管道及续行的回退已通过同进程复测解决，文件读取、Python 对象与模型验证仍影响端到端收益。真实语料与微基准应分开解读，详见 BENCHMARKS.md。
 - Python 缓存仅为静态语料实验，可能因相同时间戳及尺寸漏判更改，还会共享可变 AST。未提供持久化、增量解析或生产缓存。
-- 原生 wheel 是本地未签名实验产物。dist/reuse 下的 0.2.0 已检查源码路径和 RECORD。dist/semantics 是同版本号的中间实验，dist/portable 是原版 0.1.0。请按 docs/BUILD.md 的哈希识别本次构建。dist 根目录及 target 下早期开发构建保留本地路径，不建议分发。
+- 原生 wheel 是本地未签名实验产物。dist/stream 下的 0.2.1 已检查源码路径和 RECORD。dist/semantics 和 dist/reuse 是 0.2.0 实验，dist/portable 是原版 0.1.0。请按 docs/BUILD.md 的哈希识别本次构建。dist 根目录及 target 下早期开发构建保留本地路径，不建议分发。
+- Tokenizer.tokenize 按批次构造对象，但源字符串仍完整驻留。一个极长的逻辑语句可能超过批次阈值。若调用者把迭代器全部收集成列表，仍须持有全部 Token。语义 Token 和模型入口没有改为流式解析。

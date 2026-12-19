@@ -1,0 +1,9 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+reuse,space,130.164,138.287,121.055,1.1423
+reuse,pipes,177.14,193.577,144.732,1.3375
+reuse,continued,220.969,219.559,140.721,1.5602
+reuse,long_chain,500.375,516.265,332.727,1.5516
+stream,space,185.713,192.706,185.072,1.0413
+stream,pipes,181.095,187.691,135.837,1.3817
+stream,continued,221.043,221.344,140.669,1.5735
+stream,long_chain,502.879,532.042,339.038,1.5693

@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
-[0.2.0 report in Chinese](docs/ITERATIONS.zh-CN.md) · [Interleaved model measurements](docs/performance/iterations/iterations.svg) · [Raw timing summary](docs/performance/iterations/paired-iterations.csv)
+[0.2.1 report in Chinese](docs/STREAM.zh-CN.md) · [Model and tokenizer speedups](docs/performance/stream/stream.svg) · [Earlier six-way comparison](docs/performance/iterations/paired-iterations.csv)
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
@@ -21,11 +21,11 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.2.0
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.2.1
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/reuse in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/stream in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens

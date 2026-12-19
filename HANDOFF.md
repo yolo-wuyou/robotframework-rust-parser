@@ -1,8 +1,12 @@
 # 后续交接
 
-优先阅读 [0.2.0 验收](docs/ITERATIONS.zh-CN.md)和[后续建议](docs/OPEN_SOURCE.zh-CN.md)。结果目录 results/next/paired、paired-core、focused 分别对应完整模型、公开原始分词和定向测试。scripts/check_results.py 会重建旧图与新图，检查本地链接。所有试验保持独立输出名称。
+当前结论见 [0.2.1 验收报告](docs/STREAM.zh-CN.md)。建议下一步在固定的小文件工作负载中拆分读取、上下文创建和模型验证，或准备上游独立基准补丁。0.2.1 最终交错结果和图表用 `python -B benchmarks/iterations.py .local/fresh-stream-report stream` 复算，输出路径应为空闲目录。
 
-阶段 10 代码与 Release 数据在 results/next/reuse。scripts/dev.ps1 在当前工作区优先选择 .local/install-reuse 中已归档的构建。改源码后须在新目录构建并选择对应 wheel，避免测试旧扩展。scripts/round.py 会自动隔离新构建。已有两套 RF 对照分别是 .local/refs/upstream/src 和 .local/released。
+当前候选是 dist/stream 里的 0.2.1，scripts/dev.ps1 默认选择 .local/install-stream。0.2.0 数据继续保留。原始迭代器的按需转换见 src/tokenizer.rs 的 positioned、src/python.rs 的 raw_chunk 和 tests/test_reuse.py。脚本按运行名构建独立 wheel，修改源码后不要直接用旧安装验收。
+
+优先阅读 [0.2.1 验收](docs/STREAM.zh-CN.md)、[0.2.0 验收](docs/ITERATIONS.zh-CN.md)和[后续建议](docs/OPEN_SOURCE.zh-CN.md)。最终交错试验在 results/next 的 stream-model、stream-core、stream-focused。先前的 paired、paired-core、focused 分别对应第一组完整模型、公开原始分词和定向测试。scripts/check_results.py 会重建旧图与新图，检查本地链接。所有试验保持独立输出名称。
+
+阶段 10 代码与 Release 数据在 results/next/reuse。scripts/round.py 会自动隔离新构建。已有两套 RF 对照分别是 .local/refs/upstream/src 和 .local/released。
 
 阶段 9 的首个 0.2.0 构建安装在 .local/install-semantics。新分类源码位于 src/semantic.rs，契约见 docs/ARCHITECTURE.md 及 tests/test_semantics.py。阶段 8 不含这些分类测试。
 
@@ -14,7 +18,7 @@
 
 ## 当前状态
 
-已完成六阶段原型和四次后续优化。0.2.0 的目标安装为 .local/install-reuse，交付 wheel 在 dist/reuse。早期构建仅供对照，dist/semantics 中同版本名的 wheel 为中间实验。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+已完成六阶段原型和五次后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
 
 原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
 

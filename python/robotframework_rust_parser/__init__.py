@@ -49,8 +49,20 @@ class Tokenizer:
 
     def tokenize(self, data: str, data_only: bool = False) -> Iterator[list[Token]]:
         """Yield one list per logical statement, including the empty-input group."""
-        rows, _ = _scan(data, data_only, False)
-        yield from rows
+        try:
+            rows, cursor = _factory.raw_chunk(data, data_only, 0, 1)
+        except UnicodeEncodeError:
+            from robot.parsing.lexer.tokenizer import Tokenizer as PythonTokenizer
+            yield from PythonTokenizer().tokenize(data, data_only)
+            return
+        while True:
+            yield from rows
+            if cursor is None:
+                return
+            # Drop our references before the next conversion. A caller that
+            # keeps an earlier list still owns independent RF tokens.
+            del rows
+            rows, cursor = _factory.raw_chunk(data, data_only, *cursor)
 
 
 class _Lexer(Lexer):

@@ -1,0 +1,13 @@
+test,mode,trials,median_ms,speedup_vs_python,speedup_vs_v2
+helsinki,python,12,129.5324,1.0,0.6901
+helsinki,v2,12,89.3838,1.4492,1.0
+helsinki,stream,12,77.5859,1.6695,1.1521
+n10000,python,12,2514.0185,1.0,0.8668
+n10000,v2,12,2179.2284,1.1536,1.0
+n10000,stream,12,2049.6346,1.2266,1.0632
+spryker,python,12,2165.5208,1.0,0.4922
+spryker,v2,12,1065.8537,2.0317,1.0
+spryker,stream,12,1061.9024,2.0393,1.0037
+stress,python,12,626.7151,1.0,0.3868
+stress,v2,12,242.398,2.5855,1.0
+stress,stream,12,222.9896,2.8105,1.087

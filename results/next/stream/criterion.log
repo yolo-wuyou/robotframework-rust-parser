@@ -1,0 +1,39 @@
+   Compiling robotframework-rust-parser v0.2.1 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.05s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/551d0f00114147a0\out\tokenizer-551d0f00114147a0.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0098 s (15k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [110.61 µs 113.89 µs 118.11 µs]
+                        thrpt:  [234.16 MiB/s 242.84 MiB/s 250.04 MiB/s]
+                 change:
+                        time:   [−20.403% −15.787% −10.863%] (p = 0.00 < 0.05)
+                        thrpt:  [+12.187% +18.747% +25.633%]
+                        Performance has improved.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high severe
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0002 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [190.68 µs 199.92 µs 210.78 µs]
+                        thrpt:  [140.26 MiB/s 147.88 MiB/s 155.04 MiB/s]
+                 change:
+                        time:   [+27.092% +35.865% +44.701%] (p = 0.00 < 0.05)
+                        thrpt:  [−30.892% −26.398% −21.317%]
+                        Performance has regressed.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0268 s (14k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [145.36 µs 153.73 µs 165.21 µs]
+                        thrpt:  [196.27 MiB/s 210.93 MiB/s 223.06 MiB/s]
+                 change:
+                        time:   [−12.875% −6.0968% +1.6129%] (p = 0.13 > 0.05)
+                        thrpt:  [−1.5873% +6.4927% +14.778%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  2 (10.00%) high mild
+  1 (5.00%) high severe
+

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 local candidate
+
+- Materialized raw tokens in bounded groups without changing process-wide GC settings. Preserved caller-owned token lists and whole continuation chains. Added resume-position property tests and dedicated regression measurements.
+
 ## 0.2.0 local candidate
 
 - Added a six-way, same-interpreter comparison for core and end-to-end parsing. Retained separate process memory measurements.

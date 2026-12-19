@@ -1,16 +1,16 @@
 # robotframework-rust-parser
 
-[English](README.md) · [0.2.0 验收报告](docs/ITERATIONS.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
+[English](README.md) · [0.2.1 验收报告](docs/STREAM.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
 
 这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
 
 ## 在 Windows 使用
 
-本机验证环境为 CPython 3.12 x64。0.2.0 的交付 wheel 位于 dist/reuse。Rust 负责分词、赋值目标识别、VAR 选项与 RETURN 候选，RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
+本机验证环境为 CPython 3.12 x64。0.2.1 的交付 wheel 位于 dist/stream。Rust 负责分词、赋值目标识别、VAR 选项与 RETURN 候选，RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
 
 ```powershell
 python -m venv .local\demo
-.\.local\demo\Scripts\python.exe -m pip install .\dist\reuse\robotframework_rust_parser-0.2.0-cp312-cp312-win_amd64.whl
+.\.local\demo\Scripts\python.exe -m pip install .\dist\stream\robotframework_rust_parser-0.2.1-cp312-cp312-win_amd64.whl
 .\.local\demo\Scripts\python.exe -c "from robotframework_rust_parser import get_model; print(get_model('*** Test Cases ***\nDemo\n    No Operation\n').sections[0].body[0].name)"
 ```
 

@@ -28,3 +28,25 @@ def test_stream_still_owns_public_tokens_after_model_construction():
     stream = candidate.get_tokens(source)
     candidate.get_model(source)
     assert list(stream) == list(reference.get_tokens(source))
+
+
+def test_chunk_boundaries_and_retained_rows():
+    data = ("| | Log | 中🦀 |\r\n    ...    next\u2028# tail\n\n" * 97
+            + "    Log" + "    value" * 500 + "\r\n"
+            + "    ...    extra\n" * 500 + "\tLog\tend")
+    for simple in (False, True):
+        assert raw(ReferenceTokenizer, data, simple) == raw(candidate.Tokenizer, data, simple)
+        expected = list(ReferenceTokenizer().tokenize(data, simple))
+        iterator = candidate.Tokenizer().tokenize(data, simple)
+        first = next(iterator)
+        assert list(iterator) == expected[1:]
+        assert first == expected[0]
+
+
+def test_chunk_has_a_bounded_lookahead():
+    data = "    Log    value\n" * 100
+    rows, cursor = candidate._factory.raw_chunk(data, False, 0, 1)
+    assert len(rows) == 48
+    assert cursor == (len("    Log    value\n") * 48, 49)
+    assert rows[-1][-1].lineno == 48
+    assert candidate._factory.raw_chunk("", False, 0, 1) == ([[]], None)

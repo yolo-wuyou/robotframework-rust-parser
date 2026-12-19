@@ -1,6 +1,12 @@
 # 性能实验
 
-## 0.2.0 推荐引用的结果
+## 0.2.1 最终对照
+
+推荐引用 [最终验收及数据边界](docs/STREAM.zh-CN.md)。对 Python 原版，Helsinki、Spryker、万文件和压力文件的 [12 轮完整模型](docs/performance/stream/models.csv)分别加速 1.67、2.04、1.23、2.81 倍。[16 轮同输出原始分词](docs/performance/stream/tokens.csv)分别加速 3.33、2.95、2.84、2.55 倍。内存、分位数、CPU 和吞吐在[独立进程表格](docs/performance/stream/iterations.csv)。0.2.0 的对照分开保留。
+
+![0.2.1 核心和模型速度](docs/performance/stream/stream.svg)
+
+## 0.2.0 历史结果
 
 详见[四轮验收](docs/ITERATIONS.zh-CN.md)。[六种实现交错比较](docs/performance/iterations/paired-iterations.csv)每种 12 次。完整路径到模型相较同场 Python 在 Helsinki、Spryker、10,000 小文件和 30,002 行压力文件上依次加速 1.86、2.40、1.21、3.18 倍。同输出分词分别加速 2.79、2.03、2.93、1.15 倍。模型峰值取自[独立进程](docs/performance/iterations/iterations.csv)。所有速度均基于相同输出边界，未用原生计数推算完整性能。
 

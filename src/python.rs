@@ -4,6 +4,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyList, PyString};
 
 type Rows<'py> = (Vec<Bound<'py, PyList>>, Vec<usize>);
+type RawChunk<'py> = (Vec<Bound<'py, PyList>>, Option<(usize, usize)>);
 
 /// Reuse the RF class and its constants so downstream code sees genuine mutable tokens.
 #[pyclass(frozen)]
@@ -119,6 +120,37 @@ impl Factory {
             indent: PyString::new(py, "    ").unbind(),
             class: class.clone().unbind(),
         })
+    }
+
+    /// Bound the number of live RF objects when an iterator consumer only
+    /// needs one logical statement at a time. Never split a statement.
+    fn raw_chunk<'py>(
+        &self,
+        py: Python<'py>,
+        text: &str,
+        data_only: bool,
+        offset: usize,
+        first_line: usize,
+    ) -> PyResult<RawChunk<'py>> {
+        let source = text
+            .get(offset..)
+            .ok_or_else(|| PyValueError::new_err("Invalid byte offset"))?;
+        if first_line == 0 || first_line.checked_add(source.len()).is_none() {
+            return Err(PyValueError::new_err("Invalid line number"));
+        }
+        let (rows, next) = py.detach(|| {
+            let mut rows = Vec::new();
+            let mut count = 0;
+            for (row, cursor) in crate::tokenizer::positioned(source, data_only, first_line) {
+                count += row.len();
+                rows.push(row);
+                if count >= 384 || rows.len() >= 48 {
+                    return (rows, cursor.map(|(i, line)| (offset + i, line)));
+                }
+            }
+            (rows, None)
+        });
+        Ok((self.build(py, rows, false)?.0, next))
     }
 
     fn scan<'py>(

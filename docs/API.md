@@ -34,7 +34,7 @@ assert counts == [sum(map(len, rows)) for rows in groups]
 assert len(models) == len(texts)
 ```
 
-- Tokenizer.tokenize 将原始 Unicode 字符串分成逻辑语句，每条是列表。未分类数据的 type 为 None。空输入产生一条空语句。该接口不做 FileReader 的换行规范化，迭代时先物化整个文件。
+- Tokenizer.tokenize 将原始 Unicode 字符串分成逻辑语句，每条是列表。未分类数据的 type 为 None。空输入产生一条空语句。该接口不做 FileReader 的换行规范化。0.2.1 支持逐批生成 Python 对象，输入本身仍为完整字符串。一次转换达到 48 条语句或 384 个 Token 后在下一个逻辑边界暂停。单条超长语句不拆开，已交给调用者的行不会复用或修改。
 - tokenize_many(texts, *, data_only=False, threads=1) 返回三层列表。count_many(texts, threads=1, data_only=False) 接受字符串序列，返回每个文件的原始 token 数，避免 Python 对象物化。count_many 要求输入可编码成 UTF-8。其他接口遇到孤立代理码点时显式使用原版分词。
 - get_models(sources, *, data_only=False, curdir=None, lang=None, threads=1) 按 suite 语义处理所有输入。批量先读完再分词，出错会抛出异常，不返回部分结果。原生扫描可并行，读盘、Token 转换、语义、AST 保持顺序。大任务建议分批传入。resource 和 init 请使用相应单文件入口。
 - 线程数须为正。单线程或单输入时不创建池，其他情况每批创建独立 Rayon 池，线程不超过文件数。在调用者已有并行时优先使用单线程。输入可含重复项，结果对象互相独立。

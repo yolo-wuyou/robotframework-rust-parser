@@ -1,0 +1,37 @@
+    Finished `bench` profile [optimized] target(s) in 0.10s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/551d0f00114147a0\out\tokenizer-551d0f00114147a0.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0145 s (12k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [132.87 µs 141.03 µs 150.45 µs]
+                        thrpt:  [183.83 MiB/s 196.11 MiB/s 208.15 MiB/s]
+                 change:
+                        time:   [+23.541% +29.667% +35.564%] (p = 0.00 < 0.05)
+                        thrpt:  [−26.234% −22.879% −19.055%]
+                        Performance has regressed.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0105 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [139.36 µs 142.32 µs 147.33 µs]
+                        thrpt:  [200.66 MiB/s 207.72 MiB/s 212.14 MiB/s]
+                 change:
+                        time:   [−31.342% −26.742% −21.406%] (p = 0.00 < 0.05)
+                        thrpt:  [+27.236% +36.505% +45.648%]
+                        Performance has improved.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high mild
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0204 s (10k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [133.70 µs 135.74 µs 138.04 µs]
+                        thrpt:  [234.89 MiB/s 238.87 MiB/s 242.53 MiB/s]
+                 change:
+                        time:   [−12.402% −3.4661% +6.9108%] (p = 0.54 > 0.05)
+                        thrpt:  [−6.4641% +3.5905% +14.157%]
+                        No change in performance detected.
+Found 3 outliers among 20 measurements (15.00%)
+  3 (15.00%) high severe
+

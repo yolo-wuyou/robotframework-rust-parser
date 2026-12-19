@@ -7,7 +7,7 @@ import sys
 
 from corpus import DATASETS, ROOT
 sys.path.insert(0, str(ROOT / "scripts"))
-from check_next import BASE, NEXT, check, native, read
+from check_next import BASE, NEXT, check, check_gc_probes, native, read
 
 LABEL = {"helsinki": "Helsinki", "spryker": "Spryker", "n10000": "10,000 small files",
          "stress": "30,002 lines"}
@@ -44,23 +44,23 @@ def isolated(root, runs):
                 w.writerow([name, case, *[round(n, 3) for n in vals], round(vals[1]/vals[2], 4)])
 
 
-def paired(root, runs):
+def paired(root, runs, folders=("paired", "paired-core", "focused"), filename="paired-iterations.csv"):
     modes = ["python", "v2", *runs]
     summary = {}
-    with (root / "paired-iterations.csv").open("x", newline="") as stream:
+    with (root / filename).open("x", newline="") as stream:
         w = csv.writer(stream)
         w.writerow(["test", "mode", "trials", "median_ms", "speedup_vs_python", "speedup_vs_v2"])
-        for folder in ("paired", "paired-core", "focused"):
+        for folder in folders:
             versions = read(NEXT / folder / "extensions.json")
             assert list(versions) == modes[1:]
             for name in runs:
                 ext = read(NEXT / name / "release/environment.json")["extension"]
                 assert all(ext[k] == v for k, v in versions[name].items())
             files = sorted(p for p in (NEXT / folder).glob("*.json") if p.stem != "extensions")
-            assert len(files) == (10 if folder == "focused" else 4)
+            assert len(files) == (10 if folder.endswith("focused") else 4)
             for path in files:
                 payload = read(path)
-                if folder != "focused":
+                if not folder.endswith("focused"):
                     assert payload["dataset"] == read(BASE / "environment.json")["datasets"][path.stem]
                 data = payload["rows"]
                 assert len({r["checksum"] for r in data}) == 1
@@ -72,7 +72,7 @@ def paired(root, runs):
                     assert set(hist) == set(range(len(modes))) and len(set(hist.values())) == 1
                     assert len(rows) >= 10 and len({r["trial"] for r in rows}) == len(rows)
                     values[mode] = median(r["elapsed_ns"] for r in rows) / 1e6
-                label = path.stem + ("-core" if folder == "paired-core" else "")
+                label = path.stem + ("-core" if folder.endswith("-core") else "")
                 summary[label] = values
                 for mode, ms in values.items():
                     w.writerow([label, mode, len(rows), round(ms, 4),
@@ -105,11 +105,53 @@ def plot(path, modes, results):
     path.write_text("\n".join(svg) + "\n", encoding="utf8")
 
 
-if __name__ == "__main__":
+def stream_data(out):
+    check("stream")
+    check_gc_probes()
+    out.mkdir(parents=True, exist_ok=False)
+    isolated(out, ["reuse", "stream"])
+    _, models = paired(out, ["stream"], ["stream-model"], "models.csv")
+    _, tokens = paired(out, ["reuse", "stream"], ["stream-core", "stream-focused"], "tokens.csv")
+    _, repeat = paired(out, ["reuse"], ["core-repeat"], "repeat.csv")
+    assert set(repeat) == set(models)
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 518" role="img">',
+           '<title>0.2.1 versus RF Python, equal-output speedups</title>',
+           '<rect width="100%" height="100%" fill="#f5f8fb"/>',
+           '<g font-family="Segoe UI,Arial,sans-serif" fill="#122f42">',
+           '<text x="34" y="45" font-weight="bold" font-size="26">Robot Framework   /   0.2.1</text>',
+           '<text x="34" y="75" font-size="16">Speedup over Python   ·   Windows x64   ·   CPython 3.12   ·   Release   ·   Higher is faster</text>']
+    series = [("RF Token rows", tokens, "-core", "#096965", 2.0),
+              ("Validated models", models, "", "#315890", 1.5)]
+    for i, (heading, results, suffix, color, target) in enumerate(series):
+        x = 30 + 510*i
+        best = max(results[ds + suffix]["python"]/results[ds + suffix]["stream"] for ds in LABEL)
+        scale = 380 / max(best, target)
+        svg.extend([f'<rect x="{x}" y="102" width="480" height="347" rx="12" fill="white"/>',
+                    f'<text x="{x+20}" y="138" font-weight="bold" font-size="20">{heading}</text>'])
+        for index, (ds, label) in enumerate(LABEL.items()):
+            y = 165 + 68*index
+            trial = results[ds + suffix]
+            speed = trial["python"] / trial["stream"]
+            svg.extend([f'<text x="{x+20}" y="{y+9}" font-size="15">{label}</text>',
+                        f'<rect x="{x+20}" y="{y+19}" width="{speed*scale:.2f}" height="20" rx="4" fill="{color}"/>',
+                        f'<text x="{x+455}" y="{y+35}" text-anchor="end" font-weight="bold" font-size="16">{speed:.2f}×</text>',
+                        f'<path d="M{x+20+target*scale:.2f},{y+13} v32" stroke="#b75b14" stroke-width="2"/>'])
+        svg.append(f'<text x="{x+20}" y="432" font-size="14" fill="#995010">Orange marker   /   {target:.1f}× target</text>')
+    svg.append('<text x="34" y="486" font-size="14">Independent panel scales. Median ratio of 16 interleaved trials on loaded text and 12 path-to-model trials.</text></g></svg>')
+    (out / "stream.svg").write_text("\n".join(svg) + "\n", encoding="utf8")
+
+
+def main():
     out = Path(sys.argv[1])
     runs = sys.argv[2:]
+    if runs == ["stream"]:
+        return stream_data(out)
     for item in runs:
         check(item)
     out.mkdir(parents=True, exist_ok=False)
     isolated(out, runs)
     plot(out / "iterations.svg", *paired(out, runs))
+
+
+if __name__ == "__main__":
+    main()

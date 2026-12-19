@@ -27,6 +27,8 @@ Version 0.2.0 additionally recognizes assignment targets and selected VAR and RE
 
 ## Verification and risks
 
+The latest 0.2.1 run used bounded conversion in the public raw tokenizer. In a [12-round model comparison](performance/stream/models.csv), Python and the prototype took 129.53 and 77.59 ms for Helsinki, 2,165.52 and 1,061.90 ms for Spryker. The prototype's Spryker model time was very close to that of 0.1.0 in this run. Its [raw-token throughput](performance/stream/tokens.csv) improved across both projects. The stresses of per-file I/O remain visible for the 10,000-file case (1.23×). No interpreter-wide GC settings change in the package.
+
 The [0.2.0 external measurements](performance/iterations/paired-iterations.csv) include 12 interleaved trials per implementation. Median path-to-model time changed from 121 to 65 ms on Helsinki and from 2,349 to 977 ms on Spryker, comparing unmodified Python with the prototype. The generated 10,000-file input improved by only 1.21×. The six-way trials report only equal-output token or model workloads. Native count-only figures remain in the independent benchmark archive.
 
 The external prototype passed 327 parsing tests and 99926 comparisons on 12491 source files, including 20 matching exceptions. The upstream unit tests use a separate process to redirect imports only in the test runner. The differential runner imports both implementations together. Independent experiments and detailed data are available in this working tree. No claim is made about the full upstream acceptance suite.

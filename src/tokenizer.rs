@@ -228,20 +228,34 @@ pub fn tokenize(source: &str, data_only: bool) -> Vec<Statement<'_>> {
 
 /// Iterate without retaining earlier rows of large files.
 pub fn statements(source: &str, data_only: bool) -> impl Iterator<Item = Statement<'_>> {
+    positioned(source, data_only, 1).map(|(row, _)| row)
+}
+
+/// Resume at a logical boundary, including data-only mode where token values
+/// cannot reconstruct the original physical lines. A cursor points to the
+/// first byte and one-based line number of the lookahead row.
+pub(crate) fn positioned(
+    source: &str,
+    data_only: bool,
+    first_line: usize,
+) -> impl Iterator<Item = (Statement<'_>, Option<(usize, usize)>)> {
     let mut physical = lines(source).enumerate().fuse();
     let mut current = Vec::with_capacity(16);
     let mut finished = false;
+    let mut offset = 0;
     std::iter::from_fn(move || {
         if finished {
             return None;
         }
         for (index, line) in physical.by_ref() {
+            let start = offset;
+            offset += line.len();
             let text = line.trim_end_matches(whitespace);
             let base = current.len();
             let mut row = Row {
                 tokens: &mut current,
                 base,
-                line: index + 1,
+                line: index + first_line,
                 column: 0,
                 data_only,
                 ascii: text.is_ascii(),
@@ -259,12 +273,12 @@ pub fn statements(source: &str, data_only: bool) -> impl Iterator<Item = Stateme
                 let completed = current[..base].to_vec();
                 current.copy_within(base.., 0);
                 current.truncate(current.len() - base);
-                return Some(completed);
+                return Some((completed, Some((start, first_line + index))));
             }
         }
         finished = true;
         current.shrink_to_fit();
-        Some(std::mem::take(&mut current))
+        Some((std::mem::take(&mut current), None))
     })
 }
 
@@ -328,6 +342,22 @@ mod tests {
     }
 
     proptest! {
+        #[test]
+        fn resume_each_group(input in "[a-zA-Z0-9 \t\r\n\u{1f}\u{2028}#|.中🦀]{0,512}", simple in any::<bool>()) {
+            let mut remaining = input.as_str();
+            let mut line = 1;
+            let mut all = Vec::new();
+            loop {
+                let (row, next) = positioned(remaining, simple, line).next().unwrap();
+                all.push(row);
+                let Some((offset, next_line)) = next else { break };
+                prop_assert!(offset > 0 && next_line > line);
+                remaining = &remaining[offset..];
+                line = next_line;
+            }
+            prop_assert_eq!(all, tokenize(&input, simple));
+        }
+
         #[test]
         fn lossless(input in "[a-zA-Z0-9 \t\r\n\u{1c}\u{1f}\u{a0}#|.中🦀]{0,512}") {
             let groups = tokenize(&input, false);
