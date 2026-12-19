@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 10 代码与 Release 数据在 results/next/reuse。scripts/dev.ps1 在当前工作区优先选择 .local/install-reuse 中已归档的构建。改源码后须在新目录构建并选择对应 wheel，避免测试旧扩展。scripts/round.py 会自动隔离新构建。已有两套 RF 对照分别是 .local/refs/upstream/src 和 .local/released。
+
 阶段 9 的首个 0.2.0 构建安装在 .local/install-semantics。新分类源码位于 src/semantic.rs，契约见 docs/ARCHITECTURE.md 及 tests/test_semantics.py。阶段 8 不含这些分类测试。
 
 阶段 8 的隔离安装为 .local/install-tokens。benchmarks/steps.py 通过不同包名加载 wheel，核对扩展路径与哈希后在相同解释器内交错记录。scripts/check_next.py 按运行名核对归档、wheel 和完整输出计数。
@@ -10,7 +12,7 @@
 
 ## 当前状态
 
-已完成六阶段原型。[中文验收](docs/ACCEPTANCE.zh-CN.md) 说明通过项和限制。交付 wheel 在 dist/portable，早期构建保留在 dist 根目录和 target 中，仅供开发。不要上传任何早期构建。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+已完成六阶段原型和四次后续优化。0.2.0 的目标安装为 .local/install-reuse，交付 wheel 在 dist/reuse。早期构建仅供对照，dist/semantics 中同版本名的 wheel 为中间实验。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
 
 原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
 
@@ -28,4 +30,4 @@ python -B tests/batch_parity.py .local/recheck-batches
 python -B benchmarks/report.py results .local/recheck-report
 ```
 
-下一步优先检查纯 Rust 的管道和续行收集回退，并优化 Python 对象分配。不要将原生计数指标和完整建模混用。完整上游测试和跨平台验证待补。提交 Issue、PR、推送和发布均未授权。
+不要将原生计数指标和完整建模混用。完整上游测试和跨平台验证待补。提交 Issue、PR、推送和发布均未授权。

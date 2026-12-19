@@ -1,0 +1,36 @@
+    Finished `bench` profile [optimized] target(s) in 0.09s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/2c1c4d0d0830da21\out\tokenizer-2c1c4d0d0830da21.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0022 s (12k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [124.12 µs 129.05 µs 134.94 µs]
+                        thrpt:  [204.96 MiB/s 214.31 MiB/s 222.83 MiB/s]
+                 change:
+                        time:   [+18.103% +25.397% +32.752%] (p = 0.00 < 0.05)
+                        thrpt:  [−24.672% −20.253% −15.328%]
+                        Performance has regressed.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0026 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [143.02 µs 144.44 µs 146.68 µs]
+                        thrpt:  [201.56 MiB/s 204.68 MiB/s 206.71 MiB/s]
+                 change:
+                        time:   [−9.7742% −4.3014% +0.6520%] (p = 0.14 > 0.05)
+                        thrpt:  [−0.6477% +4.4948% +10.833%]
+                        No change in performance detected.
+Found 2 outliers among 20 measurements (10.00%)
+  1 (5.00%) high mild
+  1 (5.00%) high severe
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0245 s (15k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [139.85 µs 150.33 µs 165.79 µs]
+                        thrpt:  [195.57 MiB/s 215.69 MiB/s 231.85 MiB/s]
+                 change:
+                        time:   [−6.9611% +0.5737% +8.8278%] (p = 0.89 > 0.05)
+                        thrpt:  [−8.1117% −0.5704% +7.4819%]
+                        No change in performance detected.
+

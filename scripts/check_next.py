@@ -56,6 +56,9 @@ def check(run):
     assert upstream.pop("total") == 327 and upstream.pop("backend") == "rust"
     assert not any(upstream.values())
     assert re.search(r"^\d+ passed in ", (dest / "pytest.log").read_text(), re.M)
+    if (dest / "pytest-released.log").exists():
+        assert (dest / "pytest.log").read_text().split(" passed in ")[0] == (
+            dest / "pytest-released.log").read_text().split(" passed in ")[0]
     assert "0 failed; 0 ignored" in (dest / "rust.log").read_text()
     wheel = read(dest / "wheel.json")
     assert wheel["release"] and wheel["record_verified"] and wheel["entrypoints"] == 6

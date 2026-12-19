@@ -36,6 +36,10 @@ impl Factory {
         let mut hints = Vec::with_capacity(rows.len());
         let mut line = 0;
         let mut lineno = line.into_pyobject(py)?;
+        // Keep one short spelling per position, scoped to this conversion
+        // chunk. Never intern input globally or share mutable Token objects.
+        let reuse = rows.len() >= 16;
+        let mut recent: [Option<(&str, Bound<'py, PyString>)>; 16] = std::array::from_fn(|_| None);
         for row in rows {
             let candidate = classify.then(|| predict(&row)).flatten();
             let index = candidate.map_or(0, |c| c.first);
@@ -67,6 +71,18 @@ impl Factory {
                 }
                 let object = if t.value == "    " {
                     class.call1((kind, &self.indent, &lineno, t.column))?
+                } else if reuse && i < recent.len() && (2..=128).contains(&t.value.len()) {
+                    match &recent[i] {
+                        Some((last, value)) if *last == t.value => {
+                            class.call1((kind, value, &lineno, t.column))?
+                        }
+                        _ => {
+                            let value = PyString::new(py, t.value);
+                            let token = class.call1((kind, &value, &lineno, t.column))?;
+                            recent[i] = Some((t.value, value));
+                            token
+                        }
+                    }
                 } else {
                     class.call1((kind, t.value, &lineno, t.column))?
                 };

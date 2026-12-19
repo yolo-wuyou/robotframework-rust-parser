@@ -77,11 +77,14 @@ class _Lexer(Lexer):
                     and (first_type != Token.RETURN_STATEMENT or isinstance(body, KeywordLexer))
                     and (not body.lexers or not body.lexers[-1].accepts_more(row))
                 ):
-                    if isinstance(body, TestCaseLexer) and first_type != Token.VAR:
-                        templates.setdefault(body.ctx, []).append(row)
                     row.pop(pos)
                     if model and (self.data_only or row[0].lineno == row[-1].lineno):
+                        # Statement stores tuple(tokens). Release the staging
+                        # list here and allow RF to retain the exact tuple.
+                        rows[i] = tuple(row)
                         hints[i] = index
+                    if isinstance(body, TestCaseLexer) and first_type != Token.VAR:
+                        templates.setdefault(body.ctx, []).append(rows[i])
                     continue
                 # The syntax is call-like, but context may be a setting, a
                 # comment section or a nested block owned by the RF lexer.

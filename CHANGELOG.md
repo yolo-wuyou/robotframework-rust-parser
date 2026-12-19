@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 local candidate
 
+- Reused short, immutable text within large conversion chunks and retired temporary lists earlier on confirmed model paths. Added mutation isolation checks across rows and files.
 - Added native assignment target recognition, VAR option classification and guarded RETURN prediction. Restored original data cells outside supported contexts and resolved late template settings before emission.
-
 - Bound the RF token factory once per adapter, deferred unused indentation objects, and avoided ephemeral EOS objects on single-statement model paths. The public token iterator still produces RF EOS objects.
-
 - Reused a logical statement buffer, removed redundant terminal pipe cells and added an ASCII whitespace path. Added counterbalanced native comparisons and pinned each Release worker to its measured wheel.
+
+## 0.1.0 prototype
 
 - Pinned the reference parser and two public corpora. Documented compatibility and test boundaries.
 - Added a deterministic generator, isolated Python benchmarks, profiler, semantic comparison harness and the original Windows measurements.

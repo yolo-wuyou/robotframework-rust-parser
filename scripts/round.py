@@ -63,13 +63,14 @@ def main(name):
     [wheel] = dest.glob("*.whl")
     run([*PY, "-m", "pip", "install", "--no-index", "--no-deps", "--target", package, wheel])
     run([*PY, "scripts/verify_wheel.py", wheel, out / "wheel.json"], released)
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         jobs = [
             pool.submit(run, [*PY, "tests/differential.py", out / "pinned"], env),
             pool.submit(run, [*PY, "tests/differential.py", out / "released"], released),
             pool.submit(run, [*PY, "tests/batch_parity.py", out / "batch"], env),
             pool.submit(run, [*PY, "tests/upstream.py", "rust", out / "upstream.json"], env),
             pool.submit(run, [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], env, out / "pytest.log"),
+            pool.submit(run, [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], released, out / "pytest-released.log"),
         ]
         for job in jobs:
             job.result()

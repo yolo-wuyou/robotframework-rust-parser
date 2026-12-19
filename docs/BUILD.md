@@ -17,23 +17,23 @@ cargo fmt --check
 cargo clippy --locked --release --all-targets --all-features -- -D warnings
 cargo test --release --locked
 python scripts/notices.py
-python scripts/build_wheel.py --out dist/portable
-python -m pip install --no-index --no-deps --find-links dist/portable robotframework-rust-parser==0.1.0
+python scripts/build_wheel.py --out dist/local
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.2.0
 python -B -m pytest -q
 ```
 
 scripts/notices.py 读取 Cargo 元数据生成依赖声明，更新依赖后需检查授权文本。验证发行物时应在新环境安装具体 wheel 及兼容的已发布 RF，确保没有 checkout 的 PYTHONPATH，再运行下列命令并使用未占用的结果名。
 
 ```powershell
-python scripts/verify_wheel.py .\dist\portable\robotframework_rust_parser-0.1.0-cp312-cp312-win_amd64.whl .local/package-check.json
+python scripts/verify_wheel.py .\dist\local\robotframework_rust_parser-0.2.0-cp312-cp312-win_amd64.whl .local/package-check.json
 ```
 
 离线构建须事先取得缓存。此机 Cargo 的官方静态下载地址 TLS 握手失败，已按官方索引锁文件逐包校验镜像下载。未在版本库中设置镜像或关闭 TLS。开发时仅本地 Git 提交，未发布制品。
 
 ## 交付版校验
 
-原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。仅分发 dist/portable 下的构建。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
+原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
 
-本次交付的 CPython 3.12 Windows x64 wheel 大小为 628100 字节，SHA-256 为 `d3c44457be2e3cf0e3ca3daff9fad90e5c31c537102dbfececec516f0b441a13`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM 和六个接口，记录在 [wheel-integrity.json](../results/validation/wheel-integrity.json)。自行重建的 wheel 请用 scripts/verify_wheel.py 独立验证。scripts/check_results.py 用于核对本次归档，如在相同路径存在不同构建会报告哈希不符。
+本次交付的 CPython 3.12 Windows x64 wheel 位于 dist/reuse，大小为 634001 字节，SHA-256 为 `0d8786a37eeca8d6fa0557c170cb4f35e18256519799ecf4e1ea5c6debb523af`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM 和六个接口，记录在 [wheel.json](../results/next/reuse/wheel.json)。同版本号的 dist/semantics 为中间实验，dist/portable 对应旧版 0.1.0。开发环境脚本会优先选择 .local/install-reuse。自行重建时请在独立环境使用 scripts/verify_wheel.py 验证。
 
 以已安装的 RF 为对照时，在独立虚拟环境中安装指定版本和 wheel，清除指向源码检出的 PYTHONPATH。设置 `$env:RF_TEST_INSTALLED_VERSION = "7.5.1"` 后运行 `python -B tests/differential.py .local/released-check`。默认模式强制加载固定上游源码。

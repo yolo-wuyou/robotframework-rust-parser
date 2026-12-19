@@ -4,7 +4,7 @@
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
-Rust handles Unicode line and column accounting, space and pipe syntax, comments, continuations, logical grouping, candidate keyword calls and ordered parallel scanning. RF handles context, complex lexing, variables, block parsing, model creation and validation. The optional batch API parallelizes scanning only.
+Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, assignment targets, candidate keyword calls, VAR options and RETURN prediction. RF checks context, handles templates and nested control flow, parses blocks and validates the original models. The optional batch API parallelizes scanning only.
 
 ## Install from source
 
@@ -18,12 +18,12 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python scripts/build_wheel.py --out dist/portable
-python -m pip install --no-index --no-deps --find-links dist/portable robotframework-rust-parser==0.1.0
+python scripts/build_wheel.py --out dist/local
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.2.0
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. A portable CPython 3.12 x64 Windows wheel is available under dist/portable in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/reuse in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens
