@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 experiment
+
+- Reused regular-file metadata at read time and isolated default language maps for each parse. Retained upstream handling of custom paths, user streams and configured languages.
+
 ## Small-file investigation
 
 - Added stage timing for actual suite contexts, source metadata, model assembly and validation, plus a paired file metadata experiment.

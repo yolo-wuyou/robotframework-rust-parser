@@ -24,7 +24,8 @@ def write(path, payload):
 
 def stages(package, source, totals):
     t0 = now()
-    lexer = package._Lexer(package.SuiteFileContext(), False)
+    languages = package._language_config(None) if hasattr(package, "_language_config") else None
+    lexer = package._Lexer(package.SuiteFileContext(lang=languages), False)
     t1 = now()
     if hasattr(package, "_read_model_source"):
         text, path = package._read_model_source(lexer, source)

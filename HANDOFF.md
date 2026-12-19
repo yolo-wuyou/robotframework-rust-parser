@@ -1,5 +1,7 @@
 # 后续交接
 
+万文件第一轮为 .local/install-handle，Release 与差分位于 results/next/handle，单独插桩在 results/small/handle。基线 stream 与 handle 的读盘和路径判断须相加后比较，句柄检查已包含在 handle 的读取时间中。
+
 万文件基线可通过 `python -B benchmarks/small_files.py .local/new-small stream --profile --probes` 复测。首次采集将两个 profile 放在 results/small/before，10 轮耗时放在 results/small/stream。
 
 当前结论见 [0.2.1 验收报告](docs/STREAM.zh-CN.md)。建议下一步在固定的小文件工作负载中拆分读取、上下文创建和模型验证，或准备上游独立基准补丁。0.2.1 最终交错结果和图表用 `python -B benchmarks/iterations.py .local/fresh-stream-report stream` 复算，输出路径应为空闲目录。

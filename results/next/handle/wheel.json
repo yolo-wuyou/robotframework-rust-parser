@@ -1,0 +1,21 @@
+{
+  "filename": "robotframework_rust_parser-0.2.2-cp312-cp312-win_amd64.whl",
+  "robot": "7.5.1",
+  "sha256": "a00c24dcecc2a8c50a547e7a4cc42da90d6e2461b3cdd9c5af6fb1ffd4ec134d",
+  "record_verified": true,
+  "package": "0.2.2",
+  "release": true,
+  "entrypoints": 6,
+  "wheel_members": [
+    "robotframework_rust_parser/__init__.py",
+    "robotframework_rust_parser/_native.cp312-win_amd64.pyd",
+    "robotframework_rust_parser-0.2.2.dist-info/METADATA",
+    "robotframework_rust_parser-0.2.2.dist-info/WHEEL",
+    "robotframework_rust_parser-0.2.2.dist-info/licenses/LICENSE",
+    "robotframework_rust_parser-0.2.2.dist-info/licenses/NOTICE",
+    "robotframework_rust_parser-0.2.2.dist-info/licenses/THIRD_PARTY.md",
+    "robotframework_rust_parser-0.2.2.dist-info/licenses/THIRD_PARTY_LICENSES.txt",
+    "robotframework_rust_parser-0.2.2.dist-info/sboms/robotframework-rust-parser.cyclonedx.json",
+    "robotframework_rust_parser-0.2.2.dist-info/RECORD"
+  ]
+}

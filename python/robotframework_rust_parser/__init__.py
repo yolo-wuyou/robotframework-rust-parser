@@ -6,8 +6,13 @@ Copyright 2008-2015 Nokia Networks, 2016- Robot Framework Foundation.
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
+from io import BufferedReader
+import os
+from pathlib import Path
+from stat import S_ISREG
 
-from robot.conf import LanguagesLike
+from robot.conf import Languages, LanguagesLike
+from robot.errors import DataError
 from robot.parsing.lexer.blocklexers import KeywordLexer, TestCaseLexer, TestOrKeywordLexer
 from robot.parsing.lexer.lexer import (
     InitFileContext, Lexer, ResourceFileContext, SuiteFileContext,
@@ -15,13 +20,15 @@ from robot.parsing.lexer.lexer import (
 from robot.parsing.lexer.tokens import Token
 from robot.parsing.model import File, Statement
 from robot.parsing.parser.parser import ConfigParser, _statements_to_model, _tokens_to_statements
-from robot.utils import Source
+from robot.utils import FileReader, get_error_message, Source
 
 from . import _native
 from ._native import count_many as count_many
 
 # Interpreter-local immutable references. Token instances are always fresh.
 _factory = _native.Factory(Token)
+_PATH_TYPE = type(Path())
+_ENGLISH = Languages()
 _PREDICTED_TYPES = frozenset((
     Token.ASSIGN, Token.KEYWORD, Token.ARGUMENT, Token.VAR, Token.VARIABLE,
     Token.OPTION, Token.RETURN_STATEMENT,
@@ -32,6 +39,44 @@ __all__ = [
     "get_model", "get_resource_model", "get_init_model", "get_models",
     "Token", "Tokenizer", "tokenize_many", "count_many",
 ]
+
+
+def _language_config(lang):
+    if lang is not None:
+        # RF owns custom language resolution and caller-supplied Languages objects.
+        return lang
+    # RF builds the same title-cased English tables on every default parse.
+    # Keep all mutable tables, language instances and regex state file-local.
+    local = Languages(add_english=False)
+    local.languages.append(type(_ENGLISH.languages[0])())
+    local.headers = _ENGLISH.headers.copy()
+    local.settings = _ENGLISH.settings.copy()
+    local.bdd_prefixes = _ENGLISH.bdd_prefixes.copy()
+    local.true_strings = _ENGLISH.true_strings.copy()
+    local.false_strings = _ENGLISH.false_strings.copy()
+    local.deprecations = _ENGLISH.deprecations.copy()
+    return local
+
+
+def _read_model_source(lexer, source):
+    """Return text and, when known, the regular file path used for this read."""
+    # Custom Path implementations and caller-owned streams keep RF semantics.
+    if type(source) is not _PATH_TYPE and (type(source) is not str or "\n" in source):
+        return lexer._read(source), None
+    try:
+        with FileReader(source, accept_text=True) as reader:
+            text = reader.read()
+            if isinstance(reader.file, BufferedReader):
+                try:
+                    regular = S_ISREG(os.fstat(reader.file.fileno()).st_mode)
+                except (OSError, ValueError):
+                    # A missing handle must not make a successful RF read fail.
+                    regular = False
+                if regular:
+                    return text, source if type(source) is _PATH_TYPE else Path(source)
+            return text, None
+    except Exception:
+        raise DataError(get_error_message())
 
 
 def _scan(data: str, data_only: bool, predict: bool):
@@ -145,14 +190,19 @@ class _Lexer(Lexer):
                         if visible:
                             yield Statement.from_tokens(visible)
 
-    def build(self, source, curdir, batch=None):
+    def build(self, source, curdir, batch=None, path=None):
         if batch is None:
-            batch = _scan(self._read(source), self.data_only, True)
+            text, path = _read_model_source(self, source)
+            batch = _scan(text, self.data_only, True)
+            del text
         if curdir:
             statements = _tokens_to_statements(self.consume(*batch), curdir)
         else:
             statements = self.consume(*batch, model=True)
-        model = _statements_to_model(statements, source)
+        # FileParser normally stats the path again solely to populate File.source.
+        model = _statements_to_model(statements, source if path is None else None)
+        if path is not None:
+            model.source = path
         ConfigParser.parse(model)
         model.validate_model()
         return model
@@ -166,37 +216,37 @@ def _tokens(context, source, data_only, tokenize_variables):
 def get_tokens(source: Source, data_only: bool = False, tokenize_variables: bool = False,
                lang: LanguagesLike = None) -> Iterator[Token]:
     """Return classified suite tokens with original RF type and position semantics."""
-    return _tokens(SuiteFileContext(lang=lang), source, data_only, tokenize_variables)
+    return _tokens(SuiteFileContext(lang=_language_config(lang)), source, data_only, tokenize_variables)
 
 
 def get_resource_tokens(source: Source, data_only: bool = False, tokenize_variables: bool = False,
                         lang: LanguagesLike = None) -> Iterator[Token]:
     """Return classified resource tokens."""
-    return _tokens(ResourceFileContext(lang=lang), source, data_only, tokenize_variables)
+    return _tokens(ResourceFileContext(lang=_language_config(lang)), source, data_only, tokenize_variables)
 
 
 def get_init_tokens(source: Source, data_only: bool = False, tokenize_variables: bool = False,
                     lang: LanguagesLike = None) -> Iterator[Token]:
     """Return classified suite initialization tokens."""
-    return _tokens(InitFileContext(lang=lang), source, data_only, tokenize_variables)
+    return _tokens(InitFileContext(lang=_language_config(lang)), source, data_only, tokenize_variables)
 
 
 def get_model(source: Source, data_only: bool = False, curdir: str | None = None,
               lang: LanguagesLike = None) -> File:
     """Build and validate an RF suite model."""
-    return _Lexer(SuiteFileContext(lang=lang), data_only).build(source, curdir)
+    return _Lexer(SuiteFileContext(lang=_language_config(lang)), data_only).build(source, curdir)
 
 
 def get_resource_model(source: Source, data_only: bool = False, curdir: str | None = None,
                        lang: LanguagesLike = None) -> File:
     """Build and validate an RF resource model."""
-    return _Lexer(ResourceFileContext(lang=lang), data_only).build(source, curdir)
+    return _Lexer(ResourceFileContext(lang=_language_config(lang)), data_only).build(source, curdir)
 
 
 def get_init_model(source: Source, data_only: bool = False, curdir: str | None = None,
                    lang: LanguagesLike = None) -> File:
     """Build and validate an RF initialization model."""
-    return _Lexer(InitFileContext(lang=lang), data_only).build(source, curdir)
+    return _Lexer(InitFileContext(lang=_language_config(lang)), data_only).build(source, curdir)
 
 
 def tokenize_many(texts: Iterable[str], *, data_only: bool = False,
@@ -214,13 +264,17 @@ def get_models(sources: Iterable[Source], *, data_only: bool = False, curdir: st
     """Parse a batch of suite sources. Read serially, scan in parallel, build in order."""
     items = list(sources)
     reader = Lexer(SuiteFileContext())
-    texts = [reader._read(source) for source in items]
+    texts, paths = [], []
+    for source in items:
+        text, path = _read_model_source(reader, source)
+        texts.append(text)
+        paths.append(path)
     try:
         batches = _factory.scan_many(texts, data_only, True, threads)
     except UnicodeEncodeError:
         batches = [_scan(text, data_only, True) for text in texts]
     models = []
-    for source, batch in zip(items, batches, strict=True):
-        lexer = _Lexer(SuiteFileContext(lang=lang), data_only)
-        models.append(lexer.build(source, curdir, batch))
+    for source, batch, path in zip(items, batches, paths, strict=True):
+        lexer = _Lexer(SuiteFileContext(lang=_language_config(lang)), data_only)
+        models.append(lexer.build(source, curdir, batch, path))
     return models
