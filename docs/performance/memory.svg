@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 656" role="img">
+<title>Peak working set, full models</title><desc>MiB   /   separate worker per workload   /   includes the CPython interpreter</desc>
+<rect width="100%" height="100%" rx="12" fill="#f6f8fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#1b2e49">
+<text x="28" y="39" font-size="24" font-weight="700">Peak working set, full models</text>
+<text x="28" y="68" font-size="14">MiB   /   separate worker per workload   /   includes the CPython interpreter</text>
+<rect x="28" y="91" width="13" height="13" fill="#75879e" rx="2"/>
+<text x="48" y="103" font-size="14">Python</text>
+<rect x="348" y="91" width="13" height="13" fill="#1964a0" rx="2"/>
+<text x="368" y="103" font-size="14">Rust + PyO3</text>
+<text x="28" y="162" font-size="16" font-weight="600">helsinki</text>
+<rect x="149" y="134" width="285.01" height="17" rx="3" fill="#75879e"/>
+<text x="443.01" y="148" font-size="14">41.30</text>
+<rect x="149" y="156" width="285.61" height="17" rx="3" fill="#1964a0"/>
+<text x="443.61" y="170" font-size="14">41.39</text>
+<text x="28" y="232" font-size="16" font-weight="600">spryker</text>
+<rect x="149" y="204" width="318.17" height="17" rx="3" fill="#75879e"/>
+<text x="476.17" y="218" font-size="14">46.11</text>
+<rect x="149" y="226" width="316.98" height="17" rx="3" fill="#1964a0"/>
+<text x="474.98" y="240" font-size="14">45.94</text>
+<text x="28" y="302" font-size="16" font-weight="600">n10</text>
+<rect x="149" y="274" width="286.82" height="17" rx="3" fill="#75879e"/>
+<text x="444.82" y="288" font-size="14">41.57</text>
+<rect x="149" y="296" width="285.12" height="17" rx="3" fill="#1964a0"/>
+<text x="443.12" y="310" font-size="14">41.32</text>
+<text x="28" y="372" font-size="16" font-weight="600">n100</text>
+<rect x="149" y="344" width="287.20" height="17" rx="3" fill="#75879e"/>
+<text x="445.20" y="358" font-size="14">41.62</text>
+<rect x="149" y="366" width="287.14" height="17" rx="3" fill="#1964a0"/>
+<text x="445.14" y="380" font-size="14">41.61</text>
+<text x="28" y="442" font-size="16" font-weight="600">n1000</text>
+<rect x="149" y="414" width="286.58" height="17" rx="3" fill="#75879e"/>
+<text x="444.58" y="428" font-size="14">41.53</text>
+<rect x="149" y="436" width="284.04" height="17" rx="3" fill="#1964a0"/>
+<text x="442.04" y="450" font-size="14">41.16</text>
+<text x="28" y="512" font-size="16" font-weight="600">n10000</text>
+<rect x="149" y="484" width="350.94" height="17" rx="3" fill="#75879e"/>
+<text x="508.94" y="498" font-size="14">50.86</text>
+<rect x="149" y="506" width="352.02" height="17" rx="3" fill="#1964a0"/>
+<text x="510.02" y="520" font-size="14">51.02</text>
+<text x="28" y="582" font-size="16" font-weight="600">stress</text>
+<rect x="149" y="554" width="630.00" height="17" rx="3" fill="#75879e"/>
+<text x="788.00" y="568" font-size="14">91.30</text>
+<rect x="149" y="576" width="554.80" height="17" rx="3" fill="#1964a0"/>
+<text x="712.80" y="590" font-size="14">80.40</text>
+</g></svg>

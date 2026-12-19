@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 656" role="img">
+<title>Speedup over unmodified Python</title><desc>10 trials per cell   /   median elapsed time ratio   /   higher is faster</desc>
+<rect width="100%" height="100%" rx="12" fill="#f6f8fb"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#1b2e49">
+<text x="28" y="39" font-size="24" font-weight="700">Speedup over unmodified Python</text>
+<text x="28" y="68" font-size="14">10 trials per cell   /   median elapsed time ratio   /   higher is faster</text>
+<rect x="28" y="91" width="13" height="13" fill="#1964a0" rx="2"/>
+<text x="48" y="103" font-size="14">Validated model from a path</text>
+<rect x="348" y="91" width="13" height="13" fill="#09816f" rx="2"/>
+<text x="368" y="103" font-size="14">Raw RF tokens from text</text>
+<text x="28" y="162" font-size="16" font-weight="600">helsinki</text>
+<rect x="149" y="134" width="374.95" height="17" rx="3" fill="#1964a0"/>
+<text x="532.95" y="148" font-size="14">1.95×</text>
+<rect x="149" y="156" width="588.92" height="17" rx="3" fill="#09816f"/>
+<text x="746.92" y="170" font-size="14">3.06×</text>
+<text x="28" y="232" font-size="16" font-weight="600">spryker</text>
+<rect x="149" y="204" width="442.23" height="17" rx="3" fill="#1964a0"/>
+<text x="600.23" y="218" font-size="14">2.30×</text>
+<rect x="149" y="226" width="464.51" height="17" rx="3" fill="#09816f"/>
+<text x="622.51" y="240" font-size="14">2.42×</text>
+<text x="28" y="302" font-size="16" font-weight="600">n10</text>
+<rect x="149" y="274" width="276.49" height="17" rx="3" fill="#1964a0"/>
+<text x="434.49" y="288" font-size="14">1.44×</text>
+<rect x="149" y="296" width="461.28" height="17" rx="3" fill="#09816f"/>
+<text x="619.28" y="310" font-size="14">2.40×</text>
+<text x="28" y="372" font-size="16" font-weight="600">n100</text>
+<rect x="149" y="344" width="245.60" height="17" rx="3" fill="#1964a0"/>
+<text x="403.60" y="358" font-size="14">1.28×</text>
+<rect x="149" y="366" width="425.72" height="17" rx="3" fill="#09816f"/>
+<text x="583.72" y="380" font-size="14">2.21×</text>
+<text x="28" y="442" font-size="16" font-weight="600">n1000</text>
+<rect x="149" y="414" width="244.74" height="17" rx="3" fill="#1964a0"/>
+<text x="402.74" y="428" font-size="14">1.27×</text>
+<rect x="149" y="436" width="472.43" height="17" rx="3" fill="#09816f"/>
+<text x="630.43" y="450" font-size="14">2.46×</text>
+<text x="28" y="512" font-size="16" font-weight="600">n10000</text>
+<rect x="149" y="484" width="242.92" height="17" rx="3" fill="#1964a0"/>
+<text x="400.92" y="498" font-size="14">1.26×</text>
+<rect x="149" y="506" width="630.00" height="17" rx="3" fill="#09816f"/>
+<text x="788.00" y="520" font-size="14">3.28×</text>
+<text x="28" y="582" font-size="16" font-weight="600">stress</text>
+<rect x="149" y="554" width="549.97" height="17" rx="3" fill="#1964a0"/>
+<text x="707.97" y="568" font-size="14">2.86×</text>
+<rect x="149" y="576" width="264.63" height="17" rx="3" fill="#09816f"/>
+<text x="422.63" y="590" font-size="14">1.38×</text>
+</g></svg>

@@ -23,3 +23,7 @@
 | 合计 | 12491 | 99926 | 20 | 0 |
 
 正常输出 99906 项，另有 14 次 VariableError 和 6 次 DataError 的类型和消息相同。一份非法编码文件没有原始 Unicode 输入，六个公开模式均保留，仅无法做两种原始分词。每份可解码样本比较两种原始分词、四种语义 Token 和两种模型，含 data_only 和变量拆分的组合。结果见 [summary.json](../results/validation/rust-v1/summary.json)。差异按文件、模式、字段位置及两侧值写入 differences.jsonl，零差异时文件为空。比较器遇到结果不一致时完成全量后返回非零状态。
+
+## 优化后复测
+
+v2 以相同清单重新进行全量差分，逐组结果与上表相同，见 [v2 结果](../results/validation/rust-v2/summary.json)。另设单行语句、延迟模板、无 curdir 的 data_only 以及大文件分块边界测试。表中结果限于实际语料和版本，不代表对任意输入的形式化证明。多文件模型批次另做顺序、重复项、异常和等价性测试。

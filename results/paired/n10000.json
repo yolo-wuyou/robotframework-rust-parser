@@ -1,0 +1,411 @@
+{
+ "dataset": {
+  "files": 10000,
+  "bytes": 1223118,
+  "lines": 64000,
+  "sha256": "ce0661b5381714591b813197521a1c23d4eb2eea38b45454048093d0ad9e71e2"
+ },
+ "batch_size": 128,
+ "rows": [
+  {
+   "mode": "python",
+   "trial": 1,
+   "elapsed_ns": 2721893200,
+   "cpu_ns": 2671875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 1,
+   "elapsed_ns": 2368701200,
+   "cpu_ns": 2328125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 1,
+   "elapsed_ns": 2480656400,
+   "cpu_ns": 2468750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 1,
+   "elapsed_ns": 1789107000,
+   "cpu_ns": 1796875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 1,
+   "elapsed_ns": 1791828100,
+   "cpu_ns": 1828125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 2,
+   "elapsed_ns": 2022860000,
+   "cpu_ns": 2125000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 2,
+   "elapsed_ns": 1664057700,
+   "cpu_ns": 1640625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 2,
+   "elapsed_ns": 2132342700,
+   "cpu_ns": 2093750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 2,
+   "elapsed_ns": 2709911100,
+   "cpu_ns": 2703125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 2,
+   "elapsed_ns": 2639412600,
+   "cpu_ns": 2625000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 3,
+   "elapsed_ns": 2578944900,
+   "cpu_ns": 2562500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 3,
+   "elapsed_ns": 2258220800,
+   "cpu_ns": 2234375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 3,
+   "elapsed_ns": 1639364000,
+   "cpu_ns": 1625000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 3,
+   "elapsed_ns": 1760993000,
+   "cpu_ns": 1906250000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 3,
+   "elapsed_ns": 2729332300,
+   "cpu_ns": 2703125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 4,
+   "elapsed_ns": 2582040800,
+   "cpu_ns": 2546875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 4,
+   "elapsed_ns": 1939174600,
+   "cpu_ns": 2046875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 4,
+   "elapsed_ns": 2061033000,
+   "cpu_ns": 1968750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 4,
+   "elapsed_ns": 2364647200,
+   "cpu_ns": 2359375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 4,
+   "elapsed_ns": 2751469000,
+   "cpu_ns": 2734375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 5,
+   "elapsed_ns": 2670666800,
+   "cpu_ns": 2671875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 5,
+   "elapsed_ns": 2079689800,
+   "cpu_ns": 2078125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 5,
+   "elapsed_ns": 2015402200,
+   "cpu_ns": 2125000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 5,
+   "elapsed_ns": 2813307400,
+   "cpu_ns": 2765625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 5,
+   "elapsed_ns": 2517471200,
+   "cpu_ns": 2515625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 6,
+   "elapsed_ns": 2476459100,
+   "cpu_ns": 2453125000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 6,
+   "elapsed_ns": 2968531200,
+   "cpu_ns": 2968750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 6,
+   "elapsed_ns": 2013628700,
+   "cpu_ns": 2218750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 6,
+   "elapsed_ns": 2204732000,
+   "cpu_ns": 2187500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 6,
+   "elapsed_ns": 2455075900,
+   "cpu_ns": 2437500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 7,
+   "elapsed_ns": 1868141100,
+   "cpu_ns": 1859375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 7,
+   "elapsed_ns": 1873360400,
+   "cpu_ns": 2093750000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 7,
+   "elapsed_ns": 2881042800,
+   "cpu_ns": 2859375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 7,
+   "elapsed_ns": 2627502700,
+   "cpu_ns": 2609375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 7,
+   "elapsed_ns": 2452356200,
+   "cpu_ns": 2437500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 8,
+   "elapsed_ns": 2384154700,
+   "cpu_ns": 2390625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 8,
+   "elapsed_ns": 2520514800,
+   "cpu_ns": 2531250000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 8,
+   "elapsed_ns": 2790082200,
+   "cpu_ns": 2765625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 8,
+   "elapsed_ns": 1861892500,
+   "cpu_ns": 1906250000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 8,
+   "elapsed_ns": 1877933500,
+   "cpu_ns": 1859375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 9,
+   "elapsed_ns": 1966201200,
+   "cpu_ns": 2046875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 9,
+   "elapsed_ns": 2545456900,
+   "cpu_ns": 2546875000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 9,
+   "elapsed_ns": 2378736200,
+   "cpu_ns": 2375000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 9,
+   "elapsed_ns": 2435062900,
+   "cpu_ns": 2437500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 9,
+   "elapsed_ns": 1763749900,
+   "cpu_ns": 1750000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch1",
+   "trial": 10,
+   "elapsed_ns": 1710026200,
+   "cpu_ns": 1687500000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "rust",
+   "trial": 10,
+   "elapsed_ns": 2495138900,
+   "cpu_ns": 2484375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "optimized",
+   "trial": 10,
+   "elapsed_ns": 2781728700,
+   "cpu_ns": 2765625000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "python",
+   "trial": 10,
+   "elapsed_ns": 2793463300,
+   "cpu_ns": 2750000000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  },
+  {
+   "mode": "batch8",
+   "trial": 10,
+   "elapsed_ns": 2251507600,
+   "cpu_ns": 2484375000,
+   "checksum": 20000,
+   "process_high_water": 86405120
+  }
+ ]
+}

@@ -111,3 +111,26 @@ def test_signatures_and_original_identity():
                         for p in inspect.signature(getattr(module, name)).parameters.values()]
             assert signature(reference) == signature(candidate)
             assert getattr(reference, name).__module__.startswith("robot.parsing.")
+
+
+@pytest.mark.parametrize("simple", [False, True])
+def test_model_shortcut_and_batch_without_curdir(simple):
+    # Exercise direct statement creation including the late template lookup.
+    texts = CASES + [
+        "*** Test Cases ***\nCase\n    Log    one\n    ...    two\n    # end\n\n",
+        "| *** Test Cases *** |\n| Case |\n| | Call | | b |\n",
+        "*** Tasks ***\nX\n    Log    a\n    [Template]    K\n    Another    b\n",
+        "*** Keywords ***\nK\n    Log    hello\n    Log    world\n",
+        "*** Test Cases ***\nA\n    Log    x\n    \t# comment\nB\n    No Operation\n",
+    ]
+    expected = [freeze(reference.get_model(t, simple)) for t in texts]
+    assert expected == [freeze(candidate.get_model(t, simple)) for t in texts]
+    assert expected == [freeze(m) for m in candidate.get_models(texts, data_only=simple, threads=4)]
+
+
+def test_large_chunk_boundary_with_continuation():
+    text = ("*** Test Cases ***\nX\n" + "    Log    payload🦀\n" * 1021
+            + "    Log    ${x}\n    ...    继续\n# note\n" + "    Log    more\n" * 8000)
+    for simple in (False, True):
+        assert raw(ReferenceTokenizer, text, simple) == raw(candidate.Tokenizer, text, simple)
+    assert evaluate(reference, "get_model", text, {}) == evaluate(candidate, "get_model", text, {})
