@@ -91,6 +91,8 @@ def run(args, ds, mode):
     tokenizer = Tokenizer()
     if mode.startswith("rs"):
         import robotframework_rust_parser as rust
+        if not rust._native.release:
+            raise RuntimeError("A Release wheel is required")
         funcs = getters(rust)
         tokenizer = rust.Tokenizer()
     if mode == "optimized":
@@ -204,6 +206,11 @@ def main():
                 repeat=args.repeat, threads=args.threads, modes=args.modes,
                 timestamp=__import__("datetime").datetime.now().astimezone().isoformat(),
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip())
+    if any(m.startswith("rs") for m in args.modes):
+        import robotframework_rust_parser as rust
+        meta["extension"] = dict(release=rust._native.release,
+            sha256=hashlib.sha256(Path(rust._native.__file__).read_bytes()).hexdigest(),
+            rustc=subprocess.check_output(["rustc", "-Vv"], text=True).strip())
     with (args.out / "environment.json").open("x", encoding="utf8") as f:
         json.dump(meta, f, indent=2)
     cold(args.out, "robotframework_rust_parser" if "rs-model" in args.modes else "robot.api.parsing", args.repeat)
