@@ -1,0 +1,13 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+stream,space,185.713,192.706,185.072,1.0413
+stream,pipes,181.095,187.691,135.837,1.3817
+stream,continued,221.043,221.344,140.669,1.5735
+stream,long_chain,502.879,532.042,339.038,1.5693
+handle,space,203.569,220.255,186.755,1.1794
+handle,pipes,238.966,237.083,178.939,1.3249
+handle,continued,223.916,224.31,140.43,1.5973
+handle,long_chain,517.665,531.669,332.994,1.5966
+sections,space,194.671,204.284,186.976,1.0926
+sections,pipes,255.405,265.441,210.012,1.2639
+sections,continued,295.243,308.884,213.586,1.4462
+sections,long_chain,509.881,539.125,320.358,1.6829

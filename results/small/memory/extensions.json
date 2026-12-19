@@ -1,0 +1,14 @@
+{
+  "stream": {
+    "sha256": "16b72b3348396576700114c450655eda8c7aa4f21c7d0fae87752185dd8df385",
+    "adapter_sha256": "1a45c47831cd0d9b41f8605ef333d12414285d3674a24fb76ce586e44ddcdbba"
+  },
+  "handle": {
+    "sha256": "271d4b620f7e8e8f785a8722e166093b6812c61a2ac873d47371d82b22156ce0",
+    "adapter_sha256": "befaa979da96100f739882e3eb6e2e1b0fca27cc9ab88f9e0f9c6741acaa2dd4"
+  },
+  "sections": {
+    "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+    "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34"
+  }
+}

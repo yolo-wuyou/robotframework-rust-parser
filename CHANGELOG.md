@@ -2,6 +2,7 @@
 
 ## 0.3.0 local candidate
 
+- Verified 320,372 differential checks. Compared path-based and preloaded models, isolated validation, repeated cold starts and new Python memory controls. Added regeneration checks for all new CSV and SVG output.
 - Recognized canonical section headers in Rust with a file and language guard. Preserved upstream handling of malformed, remapped and localized sections.
 - Specialized traversal of ordinary RF blocks while retaining the validation context and nested branch traversal. Added side-by-side visitor tests and 600 generated multi-section cases per RF reference.
 

@@ -1,8 +1,16 @@
 # 性能实验
 
-## 0.2.1 最终对照
+## 0.3.0 万文件与公开项目
 
-推荐引用 [最终验收及数据边界](docs/STREAM.zh-CN.md)。对 Python 原版，Helsinki、Spryker、万文件和压力文件的 [12 轮完整模型](docs/performance/stream/models.csv)分别加速 1.67、2.04、1.23、2.81 倍。[16 轮同输出原始分词](docs/performance/stream/tokens.csv)分别加速 3.33、2.95、2.84、2.55 倍。内存、分位数、CPU 和吞吐在[独立进程表格](docs/performance/stream/iterations.csv)。0.2.0 的对照分开保留。
+详见[中文验收报告](docs/SMALL_FILES.zh-CN.md)。[同进程交错实验](docs/performance/small/paired.csv)中，Helsinki、Spryker、万文件和压力文件的完整模型分别加速 2.07、2.32、1.64 和 2.94 倍，原始分词分别加速 3.60、3.17、2.45 和 2.83 倍。万文件从路径到校验完成耗时 2.25 秒，较同场 0.2.1 降低 31.35%。
+
+[独立进程复跑](docs/performance/workers/workers.csv)中万文件仅加速 1.30 倍，小文件仍有波动。压力文件峰值降低 22.42%，其他六组为 −0.49% 至 +1.78%。[交替冷启动](docs/performance/workers/first-file.csv)中位为原版 572.55 ms、新版 579.28 ms。所有结果限定于 Windows GNU x64、CPython 3.12.10、RF 7.5.2.dev1 和 Release 构建。
+
+![0.3.0 万文件模型耗时](docs/performance/small/small.svg)
+
+## 0.2.1 历史对照
+
+见 [0.2.1 验收及数据边界](docs/STREAM.zh-CN.md)。对 Python 原版，Helsinki、Spryker、万文件和压力文件的 [12 轮完整模型](docs/performance/stream/models.csv)分别加速 1.67、2.04、1.23、2.81 倍。[16 轮同输出原始分词](docs/performance/stream/tokens.csv)分别加速 3.33、2.95、2.84、2.55 倍。内存、分位数、CPU 和吞吐在[独立进程表格](docs/performance/stream/iterations.csv)。0.2.0 的对照分开保留。
 
 ![0.2.1 核心和模型速度](docs/performance/stream/stream.svg)
 

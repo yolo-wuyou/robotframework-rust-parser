@@ -80,7 +80,8 @@ def links():
 def iterations(name, *runs):
     with tempfile.TemporaryDirectory(dir=ROOT / ".local") as work:
         out = Path(work) / name
-        subprocess.run([sys.executable, "-B", ROOT / "benchmarks/iterations.py", out,
+        report = {"small": "small_report.py", "workers": "worker_report.py"}.get(name, "iterations.py")
+        subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
         assert {p.name for p in archived.iterdir()} == {p.name for p in out.iterdir()}
@@ -96,5 +97,7 @@ if __name__ == "__main__":
     tables()
     iterations("iterations", "scan", "tokens", "semantics", "reuse")
     iterations("stream", "stream")
+    iterations("small")
+    iterations("workers")
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

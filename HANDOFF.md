@@ -1,16 +1,18 @@
 # 后续交接
 
+最新结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。优先验证完整上游测试和真实工作区增量读取的收益。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
+
 当前候选为 **0.3.0**，本地 wheel 位于 dist/sections，开发脚本优先选择 .local/install-sections。上一版保留在 .local/install-stream。请使用全新输出目录复测。新增跨节测试为 tests/section_matrix.py，分段数据和补充检查位于 results/small。
 
 万文件第一轮为 .local/install-handle，Release 与差分位于 results/next/handle，单独插桩在 results/small/handle。基线 stream 与 handle 的读盘和路径判断须相加后比较，句柄检查已包含在 handle 的读取时间中。
 
 万文件基线可通过 `python -B benchmarks/small_files.py .local/new-small stream --profile --probes` 复测。首次采集将两个 profile 放在 results/small/before，10 轮耗时放在 results/small/stream。
 
-当前结论见 [0.2.1 验收报告](docs/STREAM.zh-CN.md)。建议下一步在固定的小文件工作负载中拆分读取、上下文创建和模型验证，或准备上游独立基准补丁。0.2.1 最终交错结果和图表用 `python -B benchmarks/iterations.py .local/fresh-stream-report stream` 复算，输出路径应为空闲目录。
+0.2.1 的历史结果和图表用 `python -B benchmarks/iterations.py .local/fresh-stream-report stream` 复算，输出路径应为空闲目录。
 
 历史候选 0.2.1 的 wheel 在 dist/stream。0.2.0 数据继续保留。原始迭代器的按需转换见 src/tokenizer.rs 的 positioned、src/python.rs 的 raw_chunk 和 tests/test_reuse.py。脚本按运行名构建独立 wheel，修改源码后不要直接用旧安装验收。
 
-优先阅读 [0.2.1 验收](docs/STREAM.zh-CN.md)、[0.2.0 验收](docs/ITERATIONS.zh-CN.md)和[后续建议](docs/OPEN_SOURCE.zh-CN.md)。最终交错试验在 results/next 的 stream-model、stream-core、stream-focused。先前的 paired、paired-core、focused 分别对应第一组完整模型、公开原始分词和定向测试。scripts/check_results.py 会重建旧图与新图，检查本地链接。所有试验保持独立输出名称。
+历史资料有 [0.2.1 验收](docs/STREAM.zh-CN.md)、[0.2.0 验收](docs/ITERATIONS.zh-CN.md)和[开源建议](docs/OPEN_SOURCE.zh-CN.md)。0.2.1 交错试验在 results/next 的 stream-model、stream-core、stream-focused。先前的 paired、paired-core、focused 分别对应第一组完整模型、公开原始分词和定向测试。所有试验保持独立输出名称。
 
 阶段 10 代码与 Release 数据在 results/next/reuse。scripts/round.py 会自动隔离新构建。已有两套 RF 对照分别是 .local/refs/upstream/src 和 .local/released。
 
@@ -24,7 +26,7 @@
 
 ## 当前状态
 
-已完成六阶段原型和五次后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+已完成六阶段原型和截至 0.3.0 的后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
 
 原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
 
@@ -39,6 +41,8 @@ python -B -m pytest -q
 python -B tests/upstream.py rust .local/recheck-upstream.json
 python -B tests/differential.py .local/recheck-files
 python -B tests/batch_parity.py .local/recheck-batches
+python -B tests/section_matrix.py .local/recheck-sections
+python -B tests/preloaded.py .local/recheck-texts
 python -B benchmarks/report.py results .local/recheck-report
 ```
 

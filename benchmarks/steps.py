@@ -75,7 +75,7 @@ def measure(out, case, funcs, files, dataset, rounds):
                  for k in cases}, flush=True)
 
 
-def run(out, names, focused, core=False):
+def run(out, names, focused, core=False, memory=False):
     check_ref("upstream")
     packages = {"python": reference, **{name: load(name) for name in names}}
     out.mkdir(parents=True, exist_ok=False)
@@ -87,17 +87,17 @@ def run(out, names, focused, core=False):
     raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
     split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
     if not focused:
-        for ds in ("helsinki", "spryker", "n10000", "stress"):
+        for ds in (("n10000",) if memory else ("helsinki", "spryker", "n10000", "stress")):
             if ds in ("helsinki", "spryker"):
                 check_ref(ds)
             files = paths(ds)
             assert files and all(kind(p) == "suite" for p in files)
-            if core:
+            if core or memory:
                 texts = []
                 for path in files:
                     with FileReader(path) as reader:
                         texts.append(reader.read())
-                measure(out, ds, split, texts, metadata(ds), rounds)
+                measure(out, ds, split if core else models, texts, metadata(ds), rounds)
             else:
                 measure(out, ds, models, files, metadata(ds), rounds)
         return
@@ -122,5 +122,6 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--focused", action="store_true")
     group.add_argument("--core", action="store_true")
+    group.add_argument("--memory", action="store_true", help="Build 10,000 models from preloaded Unicode")
     args = parser.parse_args()
-    run(args.out, args.wheels, args.focused, args.core)
+    run(args.out, args.wheels, args.focused, args.core, args.memory)

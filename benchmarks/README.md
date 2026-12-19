@@ -78,4 +78,33 @@ python -B benchmarks/iterations.py .local/stream-charts stream
 
 The three-way full model run has 12 rounds per implementation. Core and focused runs add the previous implementation for 16 rounds and include the cost of constructing every Python Token. The final command rebuilds the report from results/next/stream, core-repeat, stream-model, stream-core and stream-focused. See scripts/check_results.py for a non-destructive archive audit.
 
+## 0.3.0 small suites
+
+The wheel labels stream, handle and sections refer to 0.2.1, 0.2.2 and 0.3.0 respectively. The two new wheels passed the same full scripts/round.py gate. Use the same reference checkouts, generated suites and matching installed packages as in previous experiments. Run from the repository root with a fresh output name each time.
+
+```powershell
+. .\scripts\dev.ps1
+python -B benchmarks/small_files.py .local/diag-stream stream --profile --probes
+python -B benchmarks/small_files.py .local/diag-handle handle
+python -B benchmarks/small_files.py .local/diag-sections sections
+python -B benchmarks/steps.py .local/diag-memory stream handle sections --memory
+python -B benchmarks/steps.py .local/diag-core stream sections --core
+python -B benchmarks/steps.py .local/diag-models stream handle sections
+python -B tests/section_matrix.py .local/section-check
+python -B tests/preloaded.py .local/preloaded-check
+python -B benchmarks/validate_models.py .local/validation.json sections
+python -B benchmarks/small_report.py .local/small-charts
+python -B benchmarks/first_file.py .local/startup-paired.json sections
+python -B benchmarks/measure.py .local/fresh-python --modes python
+python -B benchmarks/worker_report.py .local/worker-tables
+```
+
+The first run creates fresh profiles. The original profiles are stored separately under results/small/before. The probe compares 1,000 FileReader reads and a path check with 1,000 reads and a regular-file check on an open descriptor. It rotates order across ten rounds. All stage runs use the complete 10,000-file dataset. Instrumentation explicitly consumes the statement iterator, resolves the source path outside block assembly, and executes RF validation. For handle and sections the descriptor check is included in the read stage. Compare the per-trial sum of read and source_path across builds. The stage table uses nanoseconds. Stage medians do not add up to the median total. Use the paired timings for end-to-end conclusions.
+
+The memory experiment constructs fresh validated models from preloaded Unicode strings without reading paths in the timed loop. It has no AST cache. The models experiment parses source paths and includes the source attribute. Python and all three wheels run 16 times each in both comparisons. The raw tokenizer experiment compares Python and two wheels in 12 rounds. The paired table reports median, median of the lower and upper halves, CPU time and round wins against Python. RSS is measured in separate workers. The small_report.py script audits the archived datasets, trial order and counts, binary hashes, checksums and section matrix, then rebuilds the CSV and SVG files. No historical measurements are rewritten.
+
+tests/preloaded.py performs a separate full model and round-trip comparison for all 10,000 in-memory inputs. validate_models.py isolates visitor overhead using the same 1,000 valid RF models for both validators. It compares the complete frozen structure after each trial outside the timed region. Malformed inputs and error-producing nodes are checked separately by the differential and section matrix suites.
+
+An additional current-session Python worker control is archived under results/small/python. Compare its maximum per-process working set with results/next/sections/release while retaining the original results/baseline figures. The independent first_file.py experiment runs Python and the 0.3.0 wheel in new interpreter processes in alternating order, using the same PYTHONPATH. Startup includes imports, the first validated model, checksum output and process exit. The filesystem cache is uncontrolled. worker_report.py reads the archived controls and regenerates both tables.
+
 To audit the archived data and regenerate the figures use `python -B benchmarks/report.py results .local/regenerated` with a fresh destination. It validates all four sets of group trials, the paired checksums, the input fingerprints and both full differential summaries. The CSV uses nanoseconds for totals and milliseconds for latency and stage columns. The Python baseline report contains run-specific commentary for this one Windows host.

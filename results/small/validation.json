@@ -1,0 +1,134 @@
+{
+ "dataset": {
+  "files": 1000,
+  "bytes": 120318,
+  "lines": 6400,
+  "sha256": "58c465b825aeb3933d788d5da3c87957913f849c88ee0ab88e24127a9e2ec5d9"
+ },
+ "extension": {
+  "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+  "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34"
+ },
+ "rows": [
+  {
+   "trial": 1,
+   "mode": "python",
+   "elapsed_ns": 10493400
+  },
+  {
+   "trial": 1,
+   "mode": "sections",
+   "elapsed_ns": 9388700
+  },
+  {
+   "trial": 2,
+   "mode": "sections",
+   "elapsed_ns": 9580800
+  },
+  {
+   "trial": 2,
+   "mode": "python",
+   "elapsed_ns": 10208400
+  },
+  {
+   "trial": 3,
+   "mode": "python",
+   "elapsed_ns": 10290200
+  },
+  {
+   "trial": 3,
+   "mode": "sections",
+   "elapsed_ns": 10409100
+  },
+  {
+   "trial": 4,
+   "mode": "sections",
+   "elapsed_ns": 9376100
+  },
+  {
+   "trial": 4,
+   "mode": "python",
+   "elapsed_ns": 11189100
+  },
+  {
+   "trial": 5,
+   "mode": "python",
+   "elapsed_ns": 11445300
+  },
+  {
+   "trial": 5,
+   "mode": "sections",
+   "elapsed_ns": 9684400
+  },
+  {
+   "trial": 6,
+   "mode": "sections",
+   "elapsed_ns": 9484500
+  },
+  {
+   "trial": 6,
+   "mode": "python",
+   "elapsed_ns": 11619600
+  },
+  {
+   "trial": 7,
+   "mode": "python",
+   "elapsed_ns": 10808700
+  },
+  {
+   "trial": 7,
+   "mode": "sections",
+   "elapsed_ns": 10087900
+  },
+  {
+   "trial": 8,
+   "mode": "sections",
+   "elapsed_ns": 9411200
+  },
+  {
+   "trial": 8,
+   "mode": "python",
+   "elapsed_ns": 10927500
+  },
+  {
+   "trial": 9,
+   "mode": "python",
+   "elapsed_ns": 13263200
+  },
+  {
+   "trial": 9,
+   "mode": "sections",
+   "elapsed_ns": 9270300
+  },
+  {
+   "trial": 10,
+   "mode": "sections",
+   "elapsed_ns": 10199600
+  },
+  {
+   "trial": 10,
+   "mode": "python",
+   "elapsed_ns": 10810600
+  },
+  {
+   "trial": 11,
+   "mode": "python",
+   "elapsed_ns": 11311700
+  },
+  {
+   "trial": 11,
+   "mode": "sections",
+   "elapsed_ns": 10534400
+  },
+  {
+   "trial": 12,
+   "mode": "sections",
+   "elapsed_ns": 10145300
+  },
+  {
+   "trial": 12,
+   "mode": "python",
+   "elapsed_ns": 11732000
+  }
+ ]
+}

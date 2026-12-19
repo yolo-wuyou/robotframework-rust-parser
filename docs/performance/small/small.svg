@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 646" role="img">
+<title>End-to-end performance on 10,000 small suites</title>
+<rect width="1080" height="646" fill="#f2f6f9"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172f44">
+<text x="36" y="48" font-size="28" font-weight="bold">10,000 small suites   /   Validated Robot Framework models</text>
+<text x="36" y="82" font-size="16">Windows x64    ·    CPython 3.12    ·    Release    ·    16 interleaved trials per build    ·    Median milliseconds</text>
+<rect x="32" y="110" width="498" height="373" rx="14" fill="#fff"/>
+<text x="52" y="150" font-size="21" font-weight="bold">From file paths</text>
+<text x="52" y="189" font-size="16">Python</text>
+<text x="506" y="189" text-anchor="end" font-size="16">3,685.43 ms</text>
+<rect x="52" y="200" width="350.00" height="22" rx="4" fill="#65768c"/>
+<text x="506" y="218" text-anchor="end" font-size="17" font-weight="bold">1.00×</text>
+<text x="52" y="264" font-size="16">0.2.1</text>
+<text x="506" y="264" text-anchor="end" font-size="16">3,281.98 ms</text>
+<rect x="52" y="275" width="311.68" height="22" rx="4" fill="#7564ae"/>
+<text x="506" y="293" text-anchor="end" font-size="17" font-weight="bold">1.12×</text>
+<text x="52" y="339" font-size="16">0.2.2</text>
+<text x="506" y="339" text-anchor="end" font-size="16">2,354.55 ms</text>
+<rect x="52" y="350" width="223.61" height="22" rx="4" fill="#3983b2"/>
+<text x="506" y="368" text-anchor="end" font-size="17" font-weight="bold">1.57×</text>
+<text x="52" y="414" font-size="16">0.3.0</text>
+<text x="506" y="414" text-anchor="end" font-size="16">2,253.19 ms</text>
+<rect x="52" y="425" width="213.98" height="22" rx="4" fill="#007c68"/>
+<text x="506" y="443" text-anchor="end" font-size="17" font-weight="bold">1.64×</text>
+<rect x="546" y="110" width="498" height="373" rx="14" fill="#fff"/>
+<text x="566" y="150" font-size="21" font-weight="bold">From preloaded text</text>
+<text x="566" y="189" font-size="16">Python</text>
+<text x="1020" y="189" text-anchor="end" font-size="16">1,553.90 ms</text>
+<rect x="566" y="200" width="350.00" height="22" rx="4" fill="#65768c"/>
+<text x="1020" y="218" text-anchor="end" font-size="17" font-weight="bold">1.00×</text>
+<text x="566" y="264" font-size="16">0.2.1</text>
+<text x="1020" y="264" text-anchor="end" font-size="16">1,092.83 ms</text>
+<rect x="566" y="275" width="246.15" height="22" rx="4" fill="#7564ae"/>
+<text x="1020" y="293" text-anchor="end" font-size="17" font-weight="bold">1.42×</text>
+<text x="566" y="339" font-size="16">0.2.2</text>
+<text x="1020" y="339" text-anchor="end" font-size="16">918.22 ms</text>
+<rect x="566" y="350" width="206.82" height="22" rx="4" fill="#3983b2"/>
+<text x="1020" y="368" text-anchor="end" font-size="17" font-weight="bold">1.69×</text>
+<text x="566" y="414" font-size="16">0.3.0</text>
+<text x="1020" y="414" text-anchor="end" font-size="16">823.12 ms</text>
+<rect x="566" y="425" width="185.40" height="22" rx="4" fill="#007c68"/>
+<text x="1020" y="443" text-anchor="end" font-size="17" font-weight="bold">1.89×</text>
+<text x="36" y="522" font-size="17" font-weight="bold">What changed</text>
+<text x="36" y="552" font-size="16">0.2.2    Reuse open-file metadata and prepare independent language tables.</text>
+<text x="36" y="580" font-size="16">0.3.0    Classify canonical section headers in Rust and specialize traversal for ordinary RF blocks.</text>
+<text x="36" y="617" font-size="14">Shorter bars are faster. Panels have independent scales. Ratios compare to Python in each panel.</text>
+</g></svg>

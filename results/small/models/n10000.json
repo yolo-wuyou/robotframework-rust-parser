@@ -1,0 +1,522 @@
+{
+ "dataset": {
+  "files": 10000,
+  "bytes": 1223118,
+  "lines": 64000,
+  "sha256": "ce0661b5381714591b813197521a1c23d4eb2eea38b45454048093d0ad9e71e2"
+ },
+ "rows": [
+  {
+   "mode": "python",
+   "trial": 1,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 4933587700,
+   "cpu_ns": 4906250000
+  },
+  {
+   "mode": "stream",
+   "trial": 1,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 4259430200,
+   "cpu_ns": 4234375000
+  },
+  {
+   "mode": "handle",
+   "trial": 1,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2990782300,
+   "cpu_ns": 3000000000
+  },
+  {
+   "mode": "sections",
+   "trial": 1,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2883455400,
+   "cpu_ns": 2890625000
+  },
+  {
+   "mode": "sections",
+   "trial": 2,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2693038300,
+   "cpu_ns": 2687500000
+  },
+  {
+   "mode": "handle",
+   "trial": 2,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2978235400,
+   "cpu_ns": 2937500000
+  },
+  {
+   "mode": "stream",
+   "trial": 2,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 4202677700,
+   "cpu_ns": 4171875000
+  },
+  {
+   "mode": "python",
+   "trial": 2,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 4571584100,
+   "cpu_ns": 4562500000
+  },
+  {
+   "mode": "stream",
+   "trial": 3,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 4338326300,
+   "cpu_ns": 4312500000
+  },
+  {
+   "mode": "handle",
+   "trial": 3,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2852925700,
+   "cpu_ns": 2812500000
+  },
+  {
+   "mode": "sections",
+   "trial": 3,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2717516000,
+   "cpu_ns": 2656250000
+  },
+  {
+   "mode": "python",
+   "trial": 3,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 4686098000,
+   "cpu_ns": 4656250000
+  },
+  {
+   "mode": "python",
+   "trial": 4,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 4738397000,
+   "cpu_ns": 4687500000
+  },
+  {
+   "mode": "sections",
+   "trial": 4,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2644488400,
+   "cpu_ns": 2640625000
+  },
+  {
+   "mode": "handle",
+   "trial": 4,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2829037200,
+   "cpu_ns": 2828125000
+  },
+  {
+   "mode": "stream",
+   "trial": 4,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 4246733000,
+   "cpu_ns": 4218750000
+  },
+  {
+   "mode": "handle",
+   "trial": 5,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2516257100,
+   "cpu_ns": 2468750000
+  },
+  {
+   "mode": "sections",
+   "trial": 5,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2416065700,
+   "cpu_ns": 2328125000
+  },
+  {
+   "mode": "python",
+   "trial": 5,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3912762700,
+   "cpu_ns": 3921875000
+  },
+  {
+   "mode": "stream",
+   "trial": 5,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 3474367300,
+   "cpu_ns": 3468750000
+  },
+  {
+   "mode": "stream",
+   "trial": 6,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 3383027200,
+   "cpu_ns": 3343750000
+  },
+  {
+   "mode": "python",
+   "trial": 6,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3699654100,
+   "cpu_ns": 3687500000
+  },
+  {
+   "mode": "sections",
+   "trial": 6,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2345500900,
+   "cpu_ns": 2281250000
+  },
+  {
+   "mode": "handle",
+   "trial": 6,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2304288000,
+   "cpu_ns": 2312500000
+  },
+  {
+   "mode": "sections",
+   "trial": 7,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2162443100,
+   "cpu_ns": 2140625000
+  },
+  {
+   "mode": "python",
+   "trial": 7,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3671212700,
+   "cpu_ns": 3640625000
+  },
+  {
+   "mode": "stream",
+   "trial": 7,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3196456400,
+   "cpu_ns": 3171875000
+  },
+  {
+   "mode": "handle",
+   "trial": 7,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2331147700,
+   "cpu_ns": 2328125000
+  },
+  {
+   "mode": "handle",
+   "trial": 8,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2257037300,
+   "cpu_ns": 2234375000
+  },
+  {
+   "mode": "stream",
+   "trial": 8,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3354425600,
+   "cpu_ns": 3281250000
+  },
+  {
+   "mode": "python",
+   "trial": 8,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3729971300,
+   "cpu_ns": 3718750000
+  },
+  {
+   "mode": "sections",
+   "trial": 8,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2142309100,
+   "cpu_ns": 2109375000
+  },
+  {
+   "mode": "python",
+   "trial": 9,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 3642691900,
+   "cpu_ns": 3578125000
+  },
+  {
+   "mode": "stream",
+   "trial": 9,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3175719800,
+   "cpu_ns": 3171875000
+  },
+  {
+   "mode": "handle",
+   "trial": 9,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2356341800,
+   "cpu_ns": 2328125000
+  },
+  {
+   "mode": "sections",
+   "trial": 9,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2246715900,
+   "cpu_ns": 2250000000
+  },
+  {
+   "mode": "sections",
+   "trial": 10,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2376060000,
+   "cpu_ns": 2375000000
+  },
+  {
+   "mode": "handle",
+   "trial": 10,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2393682900,
+   "cpu_ns": 2406250000
+  },
+  {
+   "mode": "stream",
+   "trial": 10,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3254106800,
+   "cpu_ns": 3187500000
+  },
+  {
+   "mode": "python",
+   "trial": 10,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 3591255400,
+   "cpu_ns": 3578125000
+  },
+  {
+   "mode": "stream",
+   "trial": 11,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 3309855800,
+   "cpu_ns": 3265625000
+  },
+  {
+   "mode": "handle",
+   "trial": 11,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2352766200,
+   "cpu_ns": 2328125000
+  },
+  {
+   "mode": "sections",
+   "trial": 11,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2243294200,
+   "cpu_ns": 2250000000
+  },
+  {
+   "mode": "python",
+   "trial": 11,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 3704813000,
+   "cpu_ns": 3656250000
+  },
+  {
+   "mode": "python",
+   "trial": 12,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 3519365200,
+   "cpu_ns": 3500000000
+  },
+  {
+   "mode": "sections",
+   "trial": 12,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2196739700,
+   "cpu_ns": 2187500000
+  },
+  {
+   "mode": "handle",
+   "trial": 12,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2316953300,
+   "cpu_ns": 2281250000
+  },
+  {
+   "mode": "stream",
+   "trial": 12,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 3241317000,
+   "cpu_ns": 3218750000
+  },
+  {
+   "mode": "handle",
+   "trial": 13,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2303434600,
+   "cpu_ns": 2296875000
+  },
+  {
+   "mode": "sections",
+   "trial": 13,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 2161534700,
+   "cpu_ns": 2125000000
+  },
+  {
+   "mode": "python",
+   "trial": 13,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3665295900,
+   "cpu_ns": 3671875000
+  },
+  {
+   "mode": "stream",
+   "trial": 13,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 3251186900,
+   "cpu_ns": 3250000000
+  },
+  {
+   "mode": "stream",
+   "trial": 14,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 3146120700,
+   "cpu_ns": 3156250000
+  },
+  {
+   "mode": "python",
+   "trial": 14,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3574127200,
+   "cpu_ns": 3531250000
+  },
+  {
+   "mode": "sections",
+   "trial": 14,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 2130478400,
+   "cpu_ns": 2125000000
+  },
+  {
+   "mode": "handle",
+   "trial": 14,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2376358900,
+   "cpu_ns": 2359375000
+  },
+  {
+   "mode": "sections",
+   "trial": 15,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2259671100,
+   "cpu_ns": 2250000000
+  },
+  {
+   "mode": "python",
+   "trial": 15,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3636027300,
+   "cpu_ns": 3593750000
+  },
+  {
+   "mode": "stream",
+   "trial": 15,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3225820300,
+   "cpu_ns": 3218750000
+  },
+  {
+   "mode": "handle",
+   "trial": 15,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2246655100,
+   "cpu_ns": 2250000000
+  },
+  {
+   "mode": "handle",
+   "trial": 16,
+   "position": 0,
+   "checksum": 20000,
+   "elapsed_ns": 2218900100,
+   "cpu_ns": 2218750000
+  },
+  {
+   "mode": "stream",
+   "trial": 16,
+   "position": 1,
+   "checksum": 20000,
+   "elapsed_ns": 3247611800,
+   "cpu_ns": 3250000000
+  },
+  {
+   "mode": "python",
+   "trial": 16,
+   "position": 2,
+   "checksum": 20000,
+   "elapsed_ns": 3600005500,
+   "cpu_ns": 3593750000
+  },
+  {
+   "mode": "sections",
+   "trial": 16,
+   "position": 3,
+   "checksum": 20000,
+   "elapsed_ns": 2094105900,
+   "cpu_ns": 2078125000
+  }
+ ]
+}
