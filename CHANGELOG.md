@@ -1,5 +1,9 @@
 # Changelog
 
+## Batch diagnostics
+
+- Measured full list retention, time to first model, manual 32-file batches and repeated pool creation before adding a streaming batch API.
+
 ## 0.3.0 local candidate
 
 - Added isolated runs of RF's complete Python unit suite and its 297 parsing acceptance tests. Recorded both setup failures and reference clock failures and a standalone timer probe.

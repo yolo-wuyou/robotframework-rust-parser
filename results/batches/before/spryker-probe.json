@@ -1,0 +1,37 @@
+{
+  "dataset": "spryker",
+  "mode": "probe",
+  "window": 32,
+  "label": "sections",
+  "extension": {
+    "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+    "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34"
+  },
+  "samples": {
+    "paths": {
+      "rss": 43573248,
+      "peak": 44953600
+    },
+    "read": {
+      "rss": 58392576,
+      "peak": 58392576
+    },
+    "scan_and_tokens": {
+      "rss": 189018112,
+      "peak": 191016960
+    },
+    "validated_with_staging": {
+      "rss": 228073472,
+      "peak": 228073472
+    },
+    "models_only": {
+      "rss": 207880192,
+      "peak": 228073472
+    },
+    "consumed": {
+      "rss": 68931584,
+      "peak": 228073472
+    }
+  },
+  "checksum": 2054
+}

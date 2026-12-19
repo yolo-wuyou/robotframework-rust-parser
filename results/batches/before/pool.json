@@ -1,0 +1,302 @@
+{
+  "dataset": {
+    "files": 1000,
+    "bytes": 120318,
+    "lines": 6400,
+    "sha256": "58c465b825aeb3933d788d5da3c87957913f849c88ee0ab88e24127a9e2ec5d9"
+  },
+  "extension": {
+    "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+    "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34"
+  },
+  "rows": [
+    {
+      "trial": 1,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1513000,
+      "checksum": 25400
+    },
+    {
+      "trial": 1,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 21334900,
+      "checksum": 25400
+    },
+    {
+      "trial": 1,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1175900,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 593000,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 23022700,
+      "checksum": 25400
+    },
+    {
+      "trial": 2,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 904600,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 22556400,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1174800,
+      "checksum": 25400
+    },
+    {
+      "trial": 3,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 701000,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1335300,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 680300,
+      "checksum": 25400
+    },
+    {
+      "trial": 4,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 18046100,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1306300,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1547000,
+      "checksum": 25400
+    },
+    {
+      "trial": 5,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 23268500,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 17810200,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1288700,
+      "checksum": 25400
+    },
+    {
+      "trial": 6,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1059300,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1703800,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 18215500,
+      "checksum": 25400
+    },
+    {
+      "trial": 7,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1010900,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 888700,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 16884600,
+      "checksum": 25400
+    },
+    {
+      "trial": 8,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1841300,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 17493800,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 1024000,
+      "checksum": 25400
+    },
+    {
+      "trial": 9,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1166300,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 832400,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 818100,
+      "checksum": 25400
+    },
+    {
+      "trial": 10,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 14742700,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 987500,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 1422900,
+      "checksum": 25400
+    },
+    {
+      "trial": 11,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 15983900,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "case": "windows",
+      "calls": 32,
+      "threads": 8,
+      "elapsed_ns": 21551400,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "case": "one-call",
+      "calls": 1,
+      "threads": 8,
+      "elapsed_ns": 649900,
+      "checksum": 25400
+    },
+    {
+      "trial": 12,
+      "case": "serial",
+      "calls": 32,
+      "threads": 1,
+      "elapsed_ns": 916200,
+      "checksum": 25400
+    }
+  ]
+}

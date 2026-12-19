@@ -1,0 +1,37 @@
+{
+  "dataset": "n10000",
+  "mode": "probe",
+  "window": 32,
+  "label": "sections",
+  "extension": {
+    "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+    "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34"
+  },
+  "samples": {
+    "paths": {
+      "rss": 48988160,
+      "peak": 50368512
+    },
+    "read": {
+      "rss": 54226944,
+      "peak": 54226944
+    },
+    "scan_and_tokens": {
+      "rss": 98017280,
+      "peak": 98918400
+    },
+    "validated_with_staging": {
+      "rss": 134930432,
+      "peak": 134934528
+    },
+    "models_only": {
+      "rss": 132530176,
+      "peak": 134934528
+    },
+    "consumed": {
+      "rss": 64376832,
+      "peak": 134934528
+    }
+  },
+  "checksum": 20000
+}

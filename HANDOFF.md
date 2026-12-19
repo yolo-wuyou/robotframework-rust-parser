@@ -1,5 +1,7 @@
 # 后续交接
 
+批量对照 0.3.0 完成。复跑用 `python -B benchmarks/model_batches.py .local/batch-new sections --modes probe manual eager` 和 `python -B benchmarks/pool_cost.py .local/pool-new.json sections`。两项均读取原来的 sections 安装，写入全新位置。
+
 最新结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。下一步关注真实工作区的有界批量处理和增量选择。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
 
 [上游集成](tests/integration/README.md)已覆盖完整 Python 单元测试和解析验收。使用 `--label sections` 或全新安装的 `--installation .local/suites-install`。结果使用新文件名。原版两次复测出现 `test_timeouts.TestTimer.test_time_left` 失败，保留非零状态。复现用 `python -B benchmarks/clock_resolution.py .local/new-clock.json`。本机集成驱动与锁定依赖位于 tests/integration，解压的工作副本及包含机器路径的日志仅在 .local 下。
