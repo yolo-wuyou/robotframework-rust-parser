@@ -1,0 +1,116 @@
+"""Measure models in counterbalanced order within one interpreter.
+
+Load different private extension binaries under distinct parent packages.
+Inputs are fully validated separately by scripts/round.py.
+"""
+import argparse
+import gc
+from importlib.util import module_from_spec, spec_from_file_location
+import json
+from pathlib import Path
+from statistics import median
+import sys
+from time import perf_counter_ns as clock, process_time_ns
+
+from corpus import ROOT, RF, paths, kind, check_ref
+from measure import metadata, extension_hashes
+
+sys.path.insert(0, str(RF / "src"))
+from robot.api import parsing as reference
+from robot.parsing.lexer.tokenizer import Tokenizer
+
+NEXT = ROOT / "results/next"
+
+
+def load(candidate):
+    if candidate == "v2":
+        base = ROOT / ".local/portable-check"
+    else:
+        base = ROOT / ".local" / ("install-" + candidate)
+    folder = base / "robotframework_rust_parser"
+    label = "candidate_" + candidate.replace("-", "_").replace(".", "_")
+    spec = spec_from_file_location(label, folder / "__init__.py")
+    module = module_from_spec(spec)
+    sys.modules[label] = module
+    spec.loader.exec_module(module)
+    if not module._native.release or Path(module._native.__file__).resolve().parent != folder.resolve():
+        raise RuntimeError(candidate)
+    if candidate != "v2":
+        candidate_dir = NEXT / candidate
+        env = json.loads((candidate_dir / "release/environment.json").read_text())
+        for key, value in extension_hashes(module).items():
+            if env["extension"][key] != value:
+                raise RuntimeError((candidate, key))
+    return module
+
+
+def measure(out, case, funcs, files, dataset, rounds):
+    cases = list(funcs)
+    if rounds % (2 * len(cases)):
+        raise ValueError("Require fully balanced positions")
+    rows, expected = [], None
+    for trial in range(rounds):
+        offset = trial // 2 % len(cases)
+        order = cases[offset:] + cases[:offset]
+        if trial % 2:
+            order.reverse()
+        for pos, name in enumerate(order):
+            parse = funcs[name]
+            gc.collect()
+            start_cpu = process_time_ns()
+            start = clock()
+            check = sum(parse(p) for p in files)
+            elapsed = clock() - start
+            cpu = process_time_ns() - start_cpu
+            if expected is None:
+                expected = check
+            if check != expected:
+                raise AssertionError((case, name, check, expected))
+            rows.append(dict(mode=name, trial=trial + 1, position=pos, checksum=check,
+                             elapsed_ns=elapsed, cpu_ns=cpu))
+    with (out / (case + ".json")).open("x") as stream:
+        json.dump(dict(dataset=dataset, rows=rows), stream, indent=1)
+    print(case, {k: round(median(r["elapsed_ns"] for r in rows if r["mode"] == k)/1e6, 3)
+                 for k in cases}, flush=True)
+
+
+def run(out, names, focused):
+    check_ref("upstream")
+    packages = {"python": reference, **{name: load(name) for name in names}}
+    out.mkdir(parents=True, exist_ok=False)
+    with (out / "extensions.json").open("x") as stream:
+        json.dump({k: extension_hashes(m) for k, m in packages.items() if k != "python"}, stream, indent=2)
+    models = {k: (lambda p, parse=m.get_model: len(parse(p).sections)) for k, m in packages.items()}
+    count = len(models)
+    rounds = 2 * count * ((5 + count - 1) // count)
+    if not focused:
+        for ds in ("helsinki", "spryker", "n10000", "stress"):
+            if ds in ("helsinki", "spryker"):
+                check_ref(ds)
+            files = paths(ds)
+            assert files and all(kind(p) == "suite" for p in files)
+            measure(out, ds, models, files, metadata(ds), rounds)
+        return
+    raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
+    split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
+    header = "*** Keywords ***\nExample\n"
+    for label, line in [
+        ("plain", "    Log    hello    world\n"),
+        ("pipe", "| | Log | café 中文 🦀 |\n"),
+        ("continued", "    Log    first\n    ...    more\n"),
+        ("assign", "    ${a}[0]    @{b}=    Get Values    ${source}\n"),
+        ("var", "    VAR    ${name}    a    b    separator=x    scope=LOCAL\n"),
+    ]:
+        text = header + line * 1000
+        dataset = dict(line=line, copies=1000, header=header)
+        measure(out, label + "-model", models, [text], dataset, rounds)
+        measure(out, label + "-raw", split, [text], dataset, rounds)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("out", type=Path)
+    parser.add_argument("wheels", nargs="+", help="v2 or a scripts/round.py run name")
+    parser.add_argument("--focused", action="store_true")
+    args = parser.parse_args()
+    run(args.out, args.wheels, args.focused)

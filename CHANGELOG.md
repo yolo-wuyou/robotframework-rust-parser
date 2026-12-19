@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bound the RF token factory once per adapter, deferred unused indentation objects, and avoided ephemeral EOS objects on single-statement model paths. The public token iterator still produces RF EOS objects.
+
 - Reused a logical statement buffer, removed redundant terminal pipe cells and added an ASCII whitespace path. Added counterbalanced native comparisons and pinned each Release worker to its measured wheel.
 
 - Pinned the reference parser and two public corpora. Documented compatibility and test boundaries.

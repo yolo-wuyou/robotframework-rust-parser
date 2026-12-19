@@ -30,6 +30,10 @@ CASES = [
     "| *** Test Cases *** |\n| Case |\n| | Log | | 🦀 |\n| | ... | | # more |\n| | ... | a |\n",
     "*** Keywords ***\nK\n    Log    a\n" + "    ...    b\n" * 1024 + "    Log    c\n",
     "*** Keywords ***\nK\n    Log\x1f\x1ftwo\x1fspaces\n ...\t# 段尾\n| | ... | | |\n",
+    "| *** Settings *** |\n| | Unknown | a |\n| *** Comments *** |\n| | Log | b |\n",
+    "*** Test Cases ***\n    Log    a\nT    Log    first\n    IF    $x    Log    a    ELSE    B\n",
+    "*** Test Cases ***\nT\n| | IF | $x |\n| | Log | a |\n| | END |\n| | Log | b |\n",
+    "*** Keywords ***\nK\n    ...\n    ...    Call    b\n    Log    ok\n    # tail\n\n",
 ]
 
 
@@ -47,6 +51,16 @@ def test_equivalence(text, simple):
             name = prefix + suffix
             expected = evaluate(reference, name, StringIO(text), options)
             assert expected == evaluate(candidate, name, StringIO(text), options)
+
+
+def test_fresh_public_tokens():
+    source = "*** Test Cases ***\nCase\n    Log    text\n    Log    text\n"
+    first = list(candidate.get_tokens(source))
+    again = list(candidate.get_tokens(source))
+    assert all(isinstance(t, reference.Token) for t in first)
+    assert len({id(t) for t in first + again}) == len(first) + len(again)
+    next(t for t in first if t.type == reference.Token.KEYWORD).value = "changed"
+    assert list(reference.get_tokens(source)) == again
 
 
 def test_seeded_unicode_differential():

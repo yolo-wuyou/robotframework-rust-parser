@@ -1,0 +1,5 @@
+dataset,files,raw_tokens,predicted_rows,tokens_in_model,model_rows
+helsinki,51,39732,2733,35586,8095
+spryker,1064,879982,73799,793282,116065
+n10000,10000,254000,14000,232000,62000
+stress,1,240004,30000,210004,30002

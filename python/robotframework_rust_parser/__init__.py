@@ -20,6 +20,9 @@ from robot.utils import Source
 from . import _native
 from ._native import count_many as count_many
 
+# Interpreter-local immutable references. Token instances are always fresh.
+_factory = _native.Factory(Token)
+
 __all__ = [
     "get_tokens", "get_resource_tokens", "get_init_tokens",
     "get_model", "get_resource_model", "get_init_model", "get_models",
@@ -29,7 +32,7 @@ __all__ = [
 
 def _scan(data: str, data_only: bool, predict: bool):
     try:
-        return _native.scan(data, data_only, predict)
+        return _factory.scan(data, data_only, predict)
     except UnicodeEncodeError:
         # Python streams can contain lone surrogates, which Rust str cannot represent.
         from robot.parsing.lexer.tokenizer import Tokenizer as PythonTokenizer
@@ -59,6 +62,9 @@ class _Lexer(Lexer):
         for i, (row, index) in enumerate(zip(rows, hints, strict=True)):
             if index:
                 hints[i] = 0
+                # A native candidate has a single unmaterialized indentation
+                # cell, optionally preceded by a pipe separator.
+                pos = 0 if type(row[0]) is int else 1
                 children = sections[-1].lexers if sections else ()
                 body = children[-1] if children else None
                 if isinstance(body, TestOrKeywordLexer) and (
@@ -66,15 +72,13 @@ class _Lexer(Lexer):
                 ):
                     if isinstance(body, TestCaseLexer):
                         templates.setdefault(body.ctx, []).append(row[index])
+                    row.pop(pos)
                     if model and (self.data_only or row[0].lineno == row[-1].lineno):
-                        # plain_call guarantees exactly one leading empty cell.
-                        # Pipe format has a separator before it. No EOS is needed
-                        # between a Rust statement boundary and an RF Statement.
-                        row.pop(0 if row[0].type is None else 1)
                         hints[i] = index
                     continue
                 # The syntax is call-like, but context may be a setting, a
                 # comment section or a nested block owned by the RF lexer.
+                row[pos] = Token(None, "", row[index].lineno, row[pos])
                 for t in row[index:]:
                     if t.type in (Token.KEYWORD, Token.ARGUMENT):
                         t.type = None
@@ -94,12 +98,28 @@ class _Lexer(Lexer):
         return stream
 
     def _statements(self, hints):
+        ignored = {None, Token.COMMENT} if self.data_only else {None}
+        inline_if = Token.INLINE_IF
         for row, direct in zip(self.statements, hints, strict=True):
             if direct:
                 yield Statement.from_tokens(row)
             else:
                 groups = (row,) if self.data_only else self._split_trailing_commented_and_empty_lines(row)
-                yield from _tokens_to_statements(self._get_tokens(groups), None)
+                for group in groups:
+                    # A single RF statement already has a known boundary.
+                    # Preserve the upstream path for virtual ENDs, inline test
+                    # bodies and any other statements requiring embedded EOS.
+                    visible = []
+                    for token in group:
+                        if token.type in ignored:
+                            continue
+                        if token._add_eos_before or token._add_eos_after or token.type == inline_if:
+                            yield from _tokens_to_statements(self._get_tokens((group,)), None)
+                            break
+                        visible.append(token)
+                    else:
+                        if visible:
+                            yield Statement.from_tokens(visible)
 
     def build(self, source, curdir, batch=None):
         if batch is None:
@@ -160,7 +180,7 @@ def tokenize_many(texts: Iterable[str], *, data_only: bool = False,
     """Split raw strings in input order. Only the native scanning step runs in parallel."""
     inputs = list(texts)
     try:
-        return [rows for rows, _ in _native.scan_many(inputs, data_only, False, threads)]
+        return [rows for rows, _ in _factory.scan_many(inputs, data_only, False, threads)]
     except UnicodeEncodeError:
         return [_scan(text, data_only, False)[0] for text in inputs]
 
@@ -172,7 +192,7 @@ def get_models(sources: Iterable[Source], *, data_only: bool = False, curdir: st
     reader = Lexer(SuiteFileContext())
     texts = [reader._read(source) for source in items]
     try:
-        batches = _native.scan_many(texts, data_only, True, threads)
+        batches = _factory.scan_many(texts, data_only, True, threads)
     except UnicodeEncodeError:
         batches = [_scan(text, data_only, True) for text in texts]
     models = []

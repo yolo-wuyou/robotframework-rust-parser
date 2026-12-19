@@ -6,54 +6,56 @@ use pyo3::types::{PyList, PyString};
 type Rows<'py> = (Vec<Bound<'py, PyList>>, Vec<usize>);
 
 /// Reuse the RF class and its constants so downstream code sees genuine mutable tokens.
-struct Factory<'py> {
-    class: Bound<'py, PyAny>,
-    none: Bound<'py, PyAny>,
-    separator: Bound<'py, PyAny>,
-    eol: Bound<'py, PyAny>,
-    comment: Bound<'py, PyAny>,
-    continuation: Bound<'py, PyAny>,
-    keyword: Bound<'py, PyAny>,
-    argument: Bound<'py, PyAny>,
-    indent: Bound<'py, PyString>,
+#[pyclass(frozen)]
+struct Factory {
+    class: Py<PyAny>,
+    none: Py<PyAny>,
+    separator: Py<PyAny>,
+    eol: Py<PyAny>,
+    comment: Py<PyAny>,
+    continuation: Py<PyAny>,
+    keyword: Py<PyAny>,
+    argument: Py<PyAny>,
+    indent: Py<PyString>,
 }
 
-impl<'py> Factory<'py> {
-    fn new(py: Python<'py>) -> PyResult<Self> {
-        let class = py.import("robot.parsing.lexer.tokens")?.getattr("Token")?;
-        Ok(Self {
-            none: py.None().into_bound(py),
-            separator: class.getattr("SEPARATOR")?,
-            eol: class.getattr("EOL")?,
-            comment: class.getattr("COMMENT")?,
-            continuation: class.getattr("CONTINUATION")?,
-            keyword: class.getattr("KEYWORD")?,
-            argument: class.getattr("ARGUMENT")?,
-            indent: PyString::new(py, "    "),
-            class,
-        })
-    }
-
-    fn build(&self, rows: Vec<Statement<'_>>, predict: bool) -> PyResult<Rows<'py>> {
-        let py = self.class.py();
+impl Factory {
+    fn build<'py>(
+        &self,
+        py: Python<'py>,
+        rows: Vec<Statement<'_>>,
+        predict: bool,
+    ) -> PyResult<Rows<'py>> {
+        let class = self.class.bind(py);
         let mut output = Vec::with_capacity(rows.len());
         let mut hints = Vec::with_capacity(rows.len());
         let mut line = 0;
         let mut lineno = line.into_pyobject(py)?;
         for row in rows {
             let index = if predict {
-                plain_call(&row).unwrap_or(0)
+                // Keep the exact indentation column instead of building a
+                // discarded RF token. Limit this to one physical header row.
+                plain_call(&row)
+                    .filter(|&i| {
+                        row[0].line == row[i].line
+                            && row.iter().take(2).any(|t| t.kind == Kind::Data)
+                    })
+                    .unwrap_or(0)
             } else {
                 0
             };
             let tokens = PyList::empty(py);
             for (i, t) in row.into_iter().enumerate() {
+                if i < index && t.kind == Kind::Data {
+                    tokens.append(t.column)?;
+                    continue;
+                }
                 let kind = match t.kind {
                     Kind::Separator => &self.separator,
                     Kind::Eol => &self.eol,
                     Kind::Comment => &self.comment,
                     Kind::Continuation => &self.continuation,
-                    Kind::Data if index == 0 || i < index => &self.none,
+                    Kind::Data if index == 0 => &self.none,
                     Kind::Data if index == i => &self.keyword,
                     Kind::Data => &self.argument,
                 };
@@ -62,9 +64,9 @@ impl<'py> Factory<'py> {
                     lineno = line.into_pyobject(py)?;
                 }
                 let object = if t.value == "    " {
-                    self.class.call1((kind, &self.indent, &lineno, t.column))?
+                    class.call1((kind, &self.indent, &lineno, t.column))?
                 } else {
-                    self.class.call1((kind, t.value, &lineno, t.column))?
+                    class.call1((kind, t.value, &lineno, t.column))?
                 };
                 tokens.append(object)?;
             }
@@ -75,47 +77,68 @@ impl<'py> Factory<'py> {
     }
 }
 
-#[pyfunction]
-fn scan<'py>(py: Python<'py>, text: &str, data_only: bool, predict: bool) -> PyResult<Rows<'py>> {
-    let factory = Factory::new(py)?;
-    if text.len() <= 128 * 1024 {
-        return factory.build(py.detach(|| tokenize(text, data_only)), predict);
-    }
-    // Bound the overlap between borrowed Rust descriptors and owned Python tokens.
-    let mut input = statements(text, data_only);
-    let mut output = (Vec::new(), Vec::new());
-    loop {
-        let rows = py.detach(|| input.by_ref().take(1024).collect::<Vec<_>>());
-        if rows.is_empty() {
-            return Ok(output);
-        }
-        let (tokens, hints) = factory.build(rows, predict)?;
-        output.0.extend(tokens);
-        output.1.extend(hints);
-    }
-}
-
 fn borrow_inputs<'a>(py: Python<'a>, inputs: &'a [Py<PyString>]) -> PyResult<Vec<&'a str>> {
     inputs.iter().map(|s| s.bind(py).to_str()).collect()
 }
 
-#[pyfunction]
-fn scan_many<'py>(
-    py: Python<'py>,
-    texts: Vec<Py<PyString>>,
-    data_only: bool,
-    predict: bool,
-    threads: usize,
-) -> PyResult<Vec<Rows<'py>>> {
-    let sources = borrow_inputs(py, &texts)?;
-    let batch = py
-        .detach(|| ordered_map(&sources, threads, |s| tokenize(s, data_only)))
-        .map_err(PyValueError::new_err)?;
-    let factory = Factory::new(py)?;
-    batch
-        .into_iter()
-        .map(|rows| factory.build(rows, predict))
-        .collect()
+#[pymethods]
+impl Factory {
+    #[new]
+    fn new(py: Python<'_>, class: &Bound<'_, PyAny>) -> PyResult<Self> {
+        Ok(Self {
+            none: py.None(),
+            separator: class.getattr("SEPARATOR")?.unbind(),
+            eol: class.getattr("EOL")?.unbind(),
+            comment: class.getattr("COMMENT")?.unbind(),
+            continuation: class.getattr("CONTINUATION")?.unbind(),
+            keyword: class.getattr("KEYWORD")?.unbind(),
+            argument: class.getattr("ARGUMENT")?.unbind(),
+            indent: PyString::new(py, "    ").unbind(),
+            class: class.clone().unbind(),
+        })
+    }
+
+    fn scan<'py>(
+        &self,
+        py: Python<'py>,
+        text: &str,
+        data_only: bool,
+        predict: bool,
+    ) -> PyResult<Rows<'py>> {
+        if text.len() <= 128 * 1024 {
+            return self.build(py, py.detach(|| tokenize(text, data_only)), predict);
+        }
+        // Bound the overlap between borrowed Rust descriptors and owned Python tokens.
+        let mut input = statements(text, data_only);
+        let mut output = (Vec::new(), Vec::new());
+        loop {
+            let rows = py.detach(|| input.by_ref().take(1024).collect::<Vec<_>>());
+            if rows.is_empty() {
+                return Ok(output);
+            }
+            let (tokens, hints) = self.build(py, rows, predict)?;
+            output.0.extend(tokens);
+            output.1.extend(hints);
+        }
+    }
+
+    fn scan_many<'py>(
+        &self,
+        py: Python<'py>,
+        texts: Vec<Py<PyString>>,
+        data_only: bool,
+        predict: bool,
+        threads: usize,
+    ) -> PyResult<Vec<Rows<'py>>> {
+        let sources = borrow_inputs(py, &texts)?;
+        let batch = py
+            .detach(|| ordered_map(&sources, threads, |s| tokenize(s, data_only)))
+            .map_err(PyValueError::new_err)?;
+        batch
+            .into_iter()
+            .map(|rows| self.build(py, rows, predict))
+            .collect()
+    }
 }
 
 #[pyfunction(signature=(texts, threads=1, data_only=false))]
@@ -136,8 +159,7 @@ fn count_many(
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    module.add_function(wrap_pyfunction!(scan, module)?)?;
-    module.add_function(wrap_pyfunction!(scan_many, module)?)?;
+    module.add_class::<Factory>()?;
     module.add_function(wrap_pyfunction!(count_many, module)?)?;
     module.add("release", !cfg!(debug_assertions))?;
     Ok(())
