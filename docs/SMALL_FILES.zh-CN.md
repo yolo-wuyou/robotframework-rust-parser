@@ -82,10 +82,27 @@
 
 另用开发版 RF 对上述 10,000 份[预加载文本模型](../results/small/preloaded/summary.json)逐份检查 AST、Token 和序列化回写，零差异，零异常。0.3.0 合计完成 320,372 项差分，一致率为 100%。该数字统计不同配置和接口上的比较次数，同一个文件可能计入多次。覆盖之外的输入仍有风险。
 
+## 上游集成验收
+
+取固定提交 `29ebd9a` 的独立可写副本，分别运行原版与 0.3.0。上游测试源码和断言保持原样。测试驱动仅在专用进程内替换公共入口、构建器已导入的引用与 Tokenizer，记录调用次数。原版也使用相同的计数机制。两边每次的用例编号摘要一致。测试过程、独立依赖及命令见[复现指南](../tests/integration/README.md)。
+
+| 测试 | 原版通过 / 失败 / 跳过 | 0.3.0 通过 / 失败 / 跳过 |
+|---|---:|---:|
+| [完整 Python 单测首轮](../results/small/upstream/units.json) | 2,463 / 0 / 1 | 2,463 / 0 / 1 |
+| [重新安装 wheel 后复跑](../results/small/upstream/units-verified.json) | 2,462 / 1 / 1 | 2,463 / 0 / 1 |
+| [单独串行复跑](../results/small/upstream/units-serial.json) | 2,462 / 1 / 1 | 2,463 / 0 / 1 |
+| [解析验收 atest/robot/parsing](../results/small/upstream/parsing-verified.json) | 297 / 0 / 0 | 297 / 0 / 0 |
+
+两边完整 Python 单测每次均记录 761 次公开接口调用。唯一跳过的 `test_param_defaults` 由 RF 按 Python 3.13 版本条件跳过。两次复跑的原版 `test_timeouts.TestTimer.test_time_left` 均在睡眠 10 ms 后剩余时间小于 1 秒的断言失败，对照驱动均返回 1。该测试调用 RF 的 TestTimeout，无需调用解析器。该机 CPython 3.12 的单调时钟报告 15.625 ms 分辨率，[直接复现实验](../results/small/upstream/clock.json)中 100 次实际等待 10.04 至 10.71 ms，34 次仍读到剩余时间恰好 1 秒。未更改时钟、测试或跳过条件。这一现象也可能影响使用扩展的进程。
+
+解析验收最终每边记录 74 个子进程，调用 113 次 suite、42 次 resource 和 8 次 init 建模。上游验收主进程使用原版，受测子进程由上游 `--interpreter` 参数选择。定制解析器和报告处理可不进入这三个模型接口。通过范围限于此目录，按上游对当前平台的规则选择用例。
+
+**此前的验收驱动故障也已保留。** [第一次启动](../results/small/upstream/setup-attempt.json)在 Python 侧缺少 xmlschema，子进程解释器选错，且上游最新报告目录未创建。297 项失败，记录到零次解析调用，尚未启动候选。修复依赖、解释器路径和输出目录后，[第二次两边各出现相同的 17 项失败](../results/small/upstream/parsing.json)。其中 15 项的标准错误流带有计数文件未指定编码的警告，另 2 项依赖驱动尚未转发的 Rebot。计数文件显式采用 UTF-8，并将 Rebot 转发到 RF 原入口后，同一批 297 项全部通过。两次修复均限于测试驱动。
+
 ## 限制和后续建议
 
 - 对普通文件，模型来源取自打开时的路径。若文件在读取后被其他进程删除、移动或改链，上游稍后判断来源可能不同。该竞争条件未验证。默认英语表在适配器导入时准备，导入后动态修改 RF 英语类不在保证范围。
-- Windows GNU 和 CPython 3.12 x64 已实测。MSVC、Linux、macOS、其他解释器、完整上游 utest 和 atest、远程 CI 尚未验证。该项目使用 RF 私有实现，建议逐版复测。
+- Windows GNU 和 CPython 3.12 x64 已实测。MSVC、Linux、macOS、其他解释器、上游其他验收目录、浏览器端测试和远程 CI 尚未验证。该项目使用 RF 私有实现，建议逐版复测。
 - 具备独立实验包的使用价值。建议以[基准与回归样本](UPSTREAM_PR.md)作为上游首个小型 PR 的候选范围。句柄优化需要先明确上游对并发路径变化的要求。新增原生依赖还需要平台发行与维护方案。
 - 更低成本的选择包括单独采用 Python 的语言表复用、文件变更检测和调用方控制的缓存。可变 AST 的共享需确保修改隔离。下一阶段优先在真实工具中验证增量文件选择与有界批量读取，评估平台差异和实际内存预算。
 - [安装说明](../README.zh-CN.md)、[wheel 校验](BUILD.md)、[实验复现](../benchmarks/README.md)、[已知问题](../KNOWN_ISSUES.md)。所有提交与构建仅保留在本地，未推送、发布或向上游发送信息。

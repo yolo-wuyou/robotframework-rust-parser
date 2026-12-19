@@ -1,6 +1,8 @@
 # 后续交接
 
-最新结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。优先验证完整上游测试和真实工作区增量读取的收益。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
+最新结果见[0.3.0 万文件验收](docs/SMALL_FILES.zh-CN.md)。四组主负载交错实验达到了基础速度目标，独立进程的小文件结果未稳定达到 1.5 倍，仅压力文件峰值下降 20% 以上。下一步关注真实工作区的有界批量处理和增量选择。复核全部历史图表及当前结果用 `python -B scripts/check_results.py`。
+
+[上游集成](tests/integration/README.md)已覆盖完整 Python 单元测试和解析验收。使用 `--label sections` 或全新安装的 `--installation .local/suites-install`。结果使用新文件名。原版两次复测出现 `test_timeouts.TestTimer.test_time_left` 失败，保留非零状态。复现用 `python -B benchmarks/clock_resolution.py .local/new-clock.json`。本机集成驱动与锁定依赖位于 tests/integration，解压的工作副本及包含机器路径的日志仅在 .local 下。
 
 当前候选为 **0.3.0**，本地 wheel 位于 dist/sections，开发脚本优先选择 .local/install-sections。上一版保留在 .local/install-stream。请使用全新输出目录复测。新增跨节测试为 tests/section_matrix.py，分段数据和补充检查位于 results/small。
 
@@ -46,4 +48,4 @@ python -B tests/preloaded.py .local/recheck-texts
 python -B benchmarks/report.py results .local/recheck-report
 ```
 
-不要将原生计数指标和完整建模混用。完整上游测试和跨平台验证待补。提交 Issue、PR、推送和发布均未授权。
+不要将原生计数指标和完整建模混用。其他上游验收目录、浏览器端测试和跨平台验证待补。提交 Issue、PR、推送和发布均未授权。

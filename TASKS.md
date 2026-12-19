@@ -21,5 +21,6 @@
 - [x] 交错复核所有历史实现，单独验证 Spryker 原始 Token 回退
 - [x] 以完整逻辑语句为单位分批返回原始 Token，覆盖字节与码点、注释、续行和 data_only 的恢复位置
 - [ ] 评估可选的低分配只读接口的实际用户需求
-- [ ] 用可写的隔离副本跑完整上游 utest 和 atest，验证非 Windows 平台、MSVC 及 Python 版本矩阵
+- [x] 用可写的隔离副本跑上游 Python utest 全集及 atest/robot/parsing，核对调用和时钟失败
+- [ ] 覆盖其余上游验收目录、浏览器端测试、非 Windows 平台、MSVC 及 Python 版本矩阵
 - [ ] 如获授权，再向维护者提出最小的基准和 Python 优化变更

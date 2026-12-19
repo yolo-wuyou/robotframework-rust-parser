@@ -58,6 +58,8 @@ The corpus command downloads the exact public revisions in refs.json, without ru
 
 ## Project status
 
+The 0.3.0 wheel matched 320,372 differential checks and passed all 297 upstream parsing acceptance tests on Windows x64. Full upstream Python unit runs passed 2,463 tests with one version-dependent skip on the candidate. Two Python control runs failed the same clock assertion. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/SMALL_FILES.zh-CN.md).
+
 The prototype uses RF private APIs. The first release candidate needs cross-platform and broader integration testing. See [architecture](docs/ARCHITECTURE.md), [research](docs/RESEARCH.md) and the [local upstream proposal](docs/UPSTREAM_PR.md).
 
 [Apache-2.0](LICENSE) · [Notices](NOTICE) · [Third parties](THIRD_PARTY.md). This project is independent of the Robot Framework Foundation.

@@ -45,6 +45,59 @@ def validation():
         assert hashlib.sha256(wheel.read_bytes()).hexdigest() == evidence["sha256"]
 
 
+def upstream_suites():
+    folder = RESULTS / "small/upstream"
+    env = read(RESULTS / "next/sections/release/environment.json")
+    runner = ROOT / "tests/integration/rf_suite_runner.py"
+    expected_skip = ["_test_typealiasresolver.TestTypeAliasResolver.test_param_defaults"]
+    # Preserve failed attempts as evidence, including the reference-only
+    # clock assertion. Live test runs still return failure on every mismatch.
+    setup = read(folder / "setup-attempt.json")
+    assert setup["parser_calls"] == 0 and not setup["candidate_started"]
+    assert len(setup["failures"]) == setup["total"] == 297
+    clock = read(folder / "clock.json")
+    assert len(clock["rows"]) == 100 and clock["monotonic"]["resolution"] == 0.015625
+    assert sum(row["after"] == 1 for row in clock["rows"]) == 34
+    assert min(row["slept_ns"] for row in clock["rows"]) >= 10_000_000
+    repeat = read(folder / "units-verified.json")
+    assert repeat == read(folder / "units-serial.json")
+    print("Both full unit repeats exited 1 on the Python reference clock test. Probe failures: 34/100.")
+    for name, suite, count, skipped in (
+        ("units", "utest", 2464, expected_skip), ("parsing", "parsing", 297, []),
+    ):
+        first = read(folder / f"{name}.json")
+        data = first if name == "units" else read(folder / "parsing-verified.json")
+        assert data["suite"] == suite and data["revision"] == env["revisions"]["upstream"][1]
+        latest = repeat if name == "units" else data
+        assert latest["runner_sha256"] == hashlib.sha256(runner.read_bytes()).hexdigest()
+        assert latest["extension"] == {k: env["extension"][k] for k in ("sha256", "adapter_sha256")}
+        assert first["extension"] == env["extension"]
+        assert first["dependencies"] == latest["dependencies"]
+        lock = ROOT / f"tests/integration/requirements-{'utest' if name == 'units' else 'atest'}.txt"
+        lines = lock.read_text(encoding="utf8").splitlines()
+        assert dict(line.split("==") for line in lines if line and not line.startswith("#")) == data["dependencies"]
+        assert data["runs"]["python"] == data["runs"]["rust"]
+        result = data["runs"]["rust"]
+        for backend in ("python", "rust"):
+            assert first["runs"][backend]["id_sha256"] == result["id_sha256"]
+        assert result["total"] == count and result["skipped"] == skipped
+        assert not any(result[k] for k in ("errors", "failures", "exit_code",
+                                           "expected_failures", "unexpected_successes"))
+        assert result["calls"]["get_model"] and result["calls"]["get_resource_model"]
+        assert result["calls"]["get_init_model"] and result["processes"] >= 1
+        if name == "units":
+            assert repeat["runs"]["rust"] == result
+            assert repeat["runs"]["python"] == dict(
+                result, exit_code=1, failures=["test_timeouts.TestTimer.test_time_left"]
+            )
+            print("First full unit run:", count - len(skipped), "passed on both, one upstream skip.")
+        else:
+            assert result["processes"] > 1
+            assert first["runs"]["python"]["failures"] == first["runs"]["rust"]["failures"]
+            assert len(first["runs"]["python"]["failures"]) == 17
+            print("Parsing acceptance after runner fixes:", count, "passed on both backends.")
+
+
 def tables():
     for folder in ("criterion", "criterion-v2", "criterion-repeat"):
         for case in ("space", "pipes", "continued"):
@@ -69,7 +122,7 @@ def tables():
 
 def links():
     for path in (*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
-                 ROOT / "benchmarks/README.md"):
+                 ROOT / "benchmarks/README.md", ROOT / "tests/integration/README.md"):
         text = path.read_text(encoding="utf8")
         for url in re.findall(r"\]\(([^)]+)\)", text):
             if not url.startswith(("https://", "http://", "#")):
@@ -99,5 +152,6 @@ if __name__ == "__main__":
     iterations("stream", "stream")
     iterations("small")
     iterations("workers")
+    upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

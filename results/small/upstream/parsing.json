@@ -1,0 +1,97 @@
+{
+  "revision": "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d",
+  "python": "3.12.10",
+  "suite": "parsing",
+  "dependencies": {
+    "Markdown": "3.11.4",
+    "PyYAML": "6.0.5",
+    "Pygments": "2.21.0",
+    "attrs": "26.1.0",
+    "docutils": "0.23.2",
+    "elementpath": "5.1.4",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "lxml": "6.2.1",
+    "pillow": "13.0.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0",
+    "xmlschema": "4.3.2"
+  },
+  "extension": {
+    "release": true,
+    "sha256": "9d7acf30deb9655136c1afe2beaee9d107c0fe7885219040e4f358fbc00288dd",
+    "adapter_sha256": "12effad80adaaf82d08c9e35a1d22bbd3c128a011d1d5326f2205ee20e7bce34",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  },
+  "runs": {
+    "python": {
+      "skipped": [],
+      "failures": [
+        "Parsing.Custom Parsers.Directory with init when parser does not support inits",
+        "Parsing.Custom Parsers.Incompatible parser",
+        "Parsing.Custom Parsers.Failing parser",
+        "Parsing.Custom Parsers.Bad return value",
+        "Parsing.Invalid.Directory Containing No Test Cases",
+        "Parsing.Invalid.File Containing No Test Cases",
+        "Parsing.Invalid.Empty File",
+        "Parsing.Invalid.Multisource Containing Empty File",
+        "Parsing.Invalid.Multisource With Empty Directory",
+        "Parsing.Invalid.Multisource Containing Empty File With Non-standard Extension",
+        "Parsing.Invalid.File With Invalid Encoding",
+        "Parsing.Invalid.Directory Containing File With Invalid Encoding",
+        "Parsing.Invalid.Multisource Containing File With Invalid Encoding",
+        "Parsing.Non Ascii Paths.Creating logs and reports should succeed",
+        "Parsing.Test Metadata.Metadata is preserved by Rebot",
+        "Parsing.Test Metadata.Metadata is included in JSON",
+        "Parsing.Translations.Invalid"
+      ],
+      "errors": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 297,
+      "id_sha256": "f526d791f79c2a02d4f45273c65d5228e92fdf534485530519ef98e6d1c40a40",
+      "exit_code": 17,
+      "processes": 70,
+      "calls": {
+        "get_init_model": 8,
+        "get_model": 112,
+        "get_resource_model": 42
+      }
+    },
+    "rust": {
+      "skipped": [],
+      "failures": [
+        "Parsing.Custom Parsers.Directory with init when parser does not support inits",
+        "Parsing.Custom Parsers.Incompatible parser",
+        "Parsing.Custom Parsers.Failing parser",
+        "Parsing.Custom Parsers.Bad return value",
+        "Parsing.Invalid.Directory Containing No Test Cases",
+        "Parsing.Invalid.File Containing No Test Cases",
+        "Parsing.Invalid.Empty File",
+        "Parsing.Invalid.Multisource Containing Empty File",
+        "Parsing.Invalid.Multisource With Empty Directory",
+        "Parsing.Invalid.Multisource Containing Empty File With Non-standard Extension",
+        "Parsing.Invalid.File With Invalid Encoding",
+        "Parsing.Invalid.Directory Containing File With Invalid Encoding",
+        "Parsing.Invalid.Multisource Containing File With Invalid Encoding",
+        "Parsing.Non Ascii Paths.Creating logs and reports should succeed",
+        "Parsing.Test Metadata.Metadata is preserved by Rebot",
+        "Parsing.Test Metadata.Metadata is included in JSON",
+        "Parsing.Translations.Invalid"
+      ],
+      "errors": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 297,
+      "id_sha256": "f526d791f79c2a02d4f45273c65d5228e92fdf534485530519ef98e6d1c40a40",
+      "exit_code": 17,
+      "processes": 70,
+      "calls": {
+        "get_init_model": 8,
+        "get_model": 112,
+        "get_resource_model": 42
+      }
+    }
+  }
+}
