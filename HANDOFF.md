@@ -1,5 +1,7 @@
 # 后续交接
 
+万文件基线可通过 `python -B benchmarks/small_files.py .local/new-small stream --profile --probes` 复测。首次采集将两个 profile 放在 results/small/before，10 轮耗时放在 results/small/stream。
+
 当前结论见 [0.2.1 验收报告](docs/STREAM.zh-CN.md)。建议下一步在固定的小文件工作负载中拆分读取、上下文创建和模型验证，或准备上游独立基准补丁。0.2.1 最终交错结果和图表用 `python -B benchmarks/iterations.py .local/fresh-stream-report stream` 复算，输出路径应为空闲目录。
 
 当前候选是 dist/stream 里的 0.2.1，scripts/dev.ps1 默认选择 .local/install-stream。0.2.0 数据继续保留。原始迭代器的按需转换见 src/tokenizer.rs 的 positioned、src/python.rs 的 raw_chunk 和 tests/test_reuse.py。脚本按运行名构建独立 wheel，修改源码后不要直接用旧安装验收。

@@ -1,5 +1,9 @@
 # Changelog
 
+## Small-file investigation
+
+- Added stage timing for actual suite contexts, source metadata, model assembly and validation, plus a paired file metadata experiment.
+
 ## 0.2.1 local candidate
 
 - Materialized raw tokens in bounded groups without changing process-wide GC settings. Preserved caller-owned token lists and whole continuation chains. Added resume-position property tests and dedicated regression measurements.
