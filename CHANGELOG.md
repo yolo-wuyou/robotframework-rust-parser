@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Opened the [public source repository](https://github.com/yolo-wuyou/robotframework-rust-parser) for the experimental parser. See the [build and usage instructions](README.md).
+
 - Recorded the planned repository under the maintainer’s personal GitHub account.
 
 - Credited yolo-wuyou as maintainer and added a private reporting address to [Security](SECURITY.md).

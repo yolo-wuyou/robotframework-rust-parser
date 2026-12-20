@@ -1,14 +1,16 @@
 # 后续交接
 
-阶段 34 已确定使用个人账号 `yolo-wuyou`，预定仓库路径为 `yolo-wuyou/robotframework-rust-parser`。本地源码包标识为 `0.8.1-public-r3-source`。尚未配置远端。
+阶段 35 在个人账号下创建公开仓库 [yolo-wuyou/robotframework-rust-parser](https://github.com/yolo-wuyou/robotframework-rust-parser)。远端为 `origin`，主分支为 `main`。首次开源范围为已审查的 main 源码及其历史。包发布和上游 PR 仍需分别决定。查看 [GitHub Actions](https://github.com/yolo-wuyou/robotframework-rust-parser/actions) 获取实时 CI 结果。
+
+阶段 34 已确定使用个人账号 `yolo-wuyou`，预定仓库路径为 `yolo-wuyou/robotframework-rust-parser`。本地源码包标识为 `0.8.1-public-r3-source`。当时尚未配置远端。
 
 已完成阶段 32 开源前整理，仍为 0.8.1 实验版。查看[公开前清单](docs/OPEN_SOURCE.zh-CN.md)、[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。安装候选 wheel 后可运行 `python -B tests/readme_examples.py`。源码包从 Git 已跟踪内容导出，无需分发本机 dist、虚拟环境、外部语料或工具链。保留旧归档，整理后的源码另用 `0.8.1-public-source` 标识。
 
-阶段 33 已更新维护者署名为 yolo-wuyou。安全报告邮箱仅列在 [SECURITY.md](SECURITY.md)。本地新提交使用该署名，沿用原有项目占位邮箱，未改写旧提交。含署名的源码包标识为 `0.8.1-public-r2-source`。尚未授权创建远端、推送、发布或提交上游 PR。
+阶段 33 已更新维护者署名为 yolo-wuyou。安全报告邮箱仅列在 [SECURITY.md](SECURITY.md)。本地新提交使用该署名，沿用原有项目占位邮箱，未改写旧提交。含署名的源码包标识为 `0.8.1-public-r2-source`。当时仅做本地整理。
 
 最新本地候选为 **0.8.1**，实验标签 `windows`。先读[验收报告](docs/WINDOWS.zh-CN.md)和[复现说明](benchmarks/README.md)。PowerShell 在本仓库点入 `. .\scripts\dev.ps1`，指向 `.local/install-windows` 和固定上游。wheel 在 `dist/windows`。使用 `python -B scripts/check_results.py` 审计所有归档。下一轮必须使用新的构建标签和结果路径。
 
-[新版本](results/next/windows)含 12 项输入哈希、Release 构建、两套 RF 共 624,155 项差分及性能原始数据。[本轮实验](results/windows)含基线、交错扫描、工作集、真实导入图脚本回放和上游集成。完整单测首测两端各有一项时钟失败，后两次完整复测通过，所有记录都要保留。默认建议保持完整索引。无真实 IDE 遥测，未验证其他平台。没有对外发布或提交 PR 的授权。
+[新版本](results/next/windows)含 12 项输入哈希、Release 构建、两套 RF 共 624,155 项差分及性能原始数据。[本轮实验](results/windows)含基线、交错扫描、工作集、真实导入图脚本回放和上游集成。完整单测首测两端各有一项时钟失败，后两次完整复测通过，所有记录都要保留。默认建议保持完整索引。无真实 IDE 遥测，未验证其他平台。未发布二进制包或提交上游 PR。
 
 ## 0.8.0 历史记录
 
@@ -84,7 +86,7 @@
 
 ## 当前状态
 
-已完成六阶段原型和截至 0.4.0 的后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。Git 未配置远端，本地提交使用 Parser Development 的占位身份。
+已完成六阶段原型和截至 0.4.0 的后续优化。早期构建仅供对照，dist/semantics 与 dist/reuse 都含有 0.2.0 实验包。源码版和 wheel 的使用方式见 README.zh-CN.md。当时 Git 未配置远端，本地提交使用 Parser Development 的占位身份。
 
 原始数据和上游验证记录均纳入版本库。results/baseline 对应首次基线，results/python-controls 对应 Python 优化及缓存，results/rust-v1 和 results/rust-v2 为两次实现，results/paired 为交错复核。请始终向新目录写入复测。图表脚本只从归档读取，命令见 benchmarks/README.md。
 

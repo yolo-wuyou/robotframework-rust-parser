@@ -1,5 +1,9 @@
 # 开发进度
 
+## 35 公开源码
+
+已在个人账号下创建 [GitHub 公开仓库](https://github.com/yolo-wuyou/robotframework-rust-parser)。首次开源保留 main 分支的开发历史，不包含开发环境、私有工具链、外部项目检出或二进制发行物。公开前已核对源码输入哈希、归档、文档链接和示例。平台覆盖以[工作流记录](https://github.com/yolo-wuyou/robotframework-rust-parser/actions)为准。
+
 ## 34 仓库归属
 
 已在[公开前清单](docs/OPEN_SOURCE.zh-CN.md)记录个人账号 `yolo-wuyou`。本轮仅更新本地文档与源码包，未创建远端或推送。
