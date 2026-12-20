@@ -84,6 +84,15 @@ def upstream_suites():
         assert compact == dict(latest, extension=hashes)
         print("0.6.0", name, "archived status by backend:",
               {backend: result["exit_code"] for backend, result in compact["runs"].items()})
+        for label, version in (("budget", "0.7.0"), ("leaves", "0.7.1")):
+            current = read(RESULTS / label / f"{name}.json")
+            build = read(RESULTS / "next" / label / "release/environment.json")
+            hashes = {k: v for k, v in build["extension"].items() if k.endswith("sha256")}
+            passed = latest["runs"]["rust"]
+            expected = {"python": passed, "rust": passed}
+            assert current == dict(latest, extension=hashes, runs=expected)
+            print(version, name, "archived status by backend:",
+                  {backend: result["exit_code"] for backend, result in current["runs"].items()})
         assert latest["extension"] == {k: env["extension"][k] for k in ("sha256", "adapter_sha256")}
         assert first["extension"] == env["extension"]
         assert first["dependencies"] == latest["dependencies"]
@@ -149,7 +158,8 @@ def iterations(name, *runs):
         out = Path(work) / name
         report = {"small": "small_report.py", "workers": "worker_report.py",
                   "batches": "batch_report.py", "refresh": "refresh_report.py",
-                  "compact": "compact_report.py"}.get(name, "iterations.py")
+                  "compact": "compact_report.py", "budget": "budget_report.py",
+                  "leaves": "leaves_report.py"}.get(name, "iterations.py")
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
@@ -171,6 +181,8 @@ if __name__ == "__main__":
     iterations("batches")
     iterations("refresh")
     iterations("compact")
+    iterations("budget")
+    iterations("leaves")
     upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

@@ -2,11 +2,11 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
-[0.6.0 report in Chinese](docs/COMPACT.zh-CN.md) · [Index memory](docs/performance/compact/memory.csv) · [Complete models](docs/performance/compact/paired.csv) · [Batch memory](docs/BATCHES.zh-CN.md)
+[0.7.1 report in Chinese](docs/BUDGET.zh-CN.md) · [Cache limits](docs/performance/leaves/cache.csv) · [AST costs](docs/performance/leaves/ast.csv) · [Complete models](docs/performance/leaves/paired.csv)
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
-Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, canonical section headers, assignment targets, candidate keyword calls, VAR options and RETURN prediction. RF checks context, handles templates and nested control flow, parses blocks and provides validation rules. Batch iterators can parallelize scanning. The optional project index can parallelize file reads and exact comparisons.
+Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, canonical section headers, assignment targets, candidate keyword calls, VAR options and RETURN prediction. The adapter builds flat RF containers. RF checks context, handles templates, parses nested blocks and provides validation rules. Batch iterators can parallelize scanning. The optional project index can parallelize file reads and exact comparisons.
 
 ## Install from source
 
@@ -21,11 +21,11 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.6.0
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.7.1
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/compact in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/leaves in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens
@@ -57,7 +57,7 @@ from contextlib import closing
 from pathlib import Path
 from robotframework_rust_parser import ProjectIndex
 
-index = ProjectIndex(threads=4)
+index = ProjectIndex(threads=4, max_cache_bytes=64 * 1024**2)
 
 def refresh(directory, previous):
     paths = sorted(p for p in Path(directory).rglob("*")
@@ -73,12 +73,14 @@ def refresh(directory, previous):
 
 outline = refresh("suites", {})
 outline = refresh("suites", outline)
-print(len(index), index.cached_bytes, index.stored_bytes)
+print(len(index), index.cached_bytes, index.stored_bytes, index.evicted_files)
 ```
 
 Pass resolved dependencies as `dependencies={suite: [resource]}` on every update if your derived data depends on other files. The index follows those edges transitively. Import resolution, directory discovery and notifications belong to the caller. The index reads every listed file on every refresh. It does not retain mutable models or provide an on-disk cache. Use iter_models for one-time streaming.
 
-Version 0.6.0 stores dependency numbers and selectively compresses sources using lossless LZ4. The index still compares exact bytes, even for changes with the same length and timestamp. The read-only cached_bytes property measures the original byte length. The stored_bytes property measures the encoded payloads. Both exclude graph storage, paths, temporary buffers and allocator overhead. There is no fixed memory limit.
+By default the index retains every source payload and compares exact bytes. The example limits committed encoded payloads to 64 MiB. Change `index.max_cache_bytes` between updates to trim immediately or set it to None to allow refilling on the next scan. The index favors shared dependencies and then smaller payloads. Evicted files keep their identity. An evicted file of the same length produces an `invalidated` event even if unchanged. Consumers are invalidated transitively. A different length confirms a modification.
+
+`cached_bytes` counts original bytes across the entire manifest. `stored_bytes` counts retained payloads after optional LZ4 compression. `evicted_files` counts files missing from the payload cache. Paths, dependencies, pending reads, ASTs and allocator overhead are outside the budget. A large scan can still create a high memory peak.
 
 ## Reproduce the verification
 
@@ -96,6 +98,7 @@ python -B tests/batch_parity.py .local/batches
 python -B tests/iter_parity.py .local/iter-check
 python -B tests/index_parity.py .local/index-check
 python -B tests/manifest_parity.py .local/manifest-check
+python -B tests/budget_parity.py .local/budget-check --threads 4
 cargo bench --locked --bench tokenizer
 ```
 
@@ -103,9 +106,11 @@ The corpus command downloads the exact public revisions in refs.json, without ru
 
 ## Project status
 
-The 0.6.0 wheel matched 509,224 differential checks and 4,516 additional manifest checks. It passed all 297 upstream parsing acceptance tests on Windows x64. The full upstream Python unit run passed 2,463 tests with one version-dependent skip on the candidate. The Python control failed a 10 ms timer assertion, so that comparison returned a nonzero exit code. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/COMPACT.zh-CN.md).
+The 0.7.0 and 0.7.1 Release wheels each matched 518,900 differential checks across RF 7.5.1 and the pinned development version. The runs cover default and budgeted indexes. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/BUDGET.zh-CN.md).
 
-In the 12-round comparison, building 10,000 full models without the index took 2,554 ms with RF and 1,379 ms with 0.6.0. After 100 edits, a four-reader index refreshed the outline in 162 ms. A Python byte filter with the same parser took 674 ms. In a separate experiment with 79,936 dependency edges, peak process memory decreased from 86.91 MiB on 0.5.0 to 59.28 MiB. [Measurements](docs/performance/compact/refresh.csv) include first scans and unchanged refreshes.
+In 12 interleaved trials, parsing and validating 10,000 files took 2,210 ms with RF, 1,222 ms with 0.6.0 and 1,123 ms with 0.7.1. The 0.7.1 wheel passed 297 upstream parsing acceptance tests and 2,463 upstream Python unit tests with one version-specific skip. The original implementation had the same results. [Model measurements](docs/performance/leaves/paired.csv) include both public projects and the stress case.
+
+Use a cache limit when keeping source payloads between updates is costly. With a 4 MiB cap on a low-compression 16 MiB workload, additional resident memory fell from 17.94 to 4.40 MiB. Peak process memory was almost unchanged. On Spryker, halving the encoded payload limit forced 227 reparses per unchanged scan. The median refresh rose from 16.18 to 492.88 ms. [Resize trials](docs/performance/leaves/resize.csv) include recovery after raising the limit.
 
 The prototype uses RF private APIs. The first release candidate needs cross-platform and broader integration testing. See [architecture](docs/ARCHITECTURE.md), [research](docs/RESEARCH.md) and the [local upstream proposal](docs/UPSTREAM_PR.md).
 

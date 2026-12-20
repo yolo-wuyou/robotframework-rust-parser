@@ -1,0 +1,7 @@
+dataset,label,visits,abc_checks,abc_self_ms
+n10000,budget,106000,210000,38.9445
+n10000,leaves,106000,104000,17.2343
+helsinki,budget,8948,25995,3.4031
+helsinki,leaves,8948,17047,2.1462
+spryker,budget,128342,334683,52.184
+spryker,leaves,128342,206341,28.0829

@@ -1,6 +1,6 @@
 # RF integration checks
 
-The local 0.6.0 installation uses `--label compact`. Open the [0.6.0 report](../../docs/COMPACT.zh-CN.md) for the recorded integration outcomes. Project index event tests are a separate differential harness in tests/manifest_parity.py. It creates only temporary input copies in the local workspace and never executes the fixture suites.
+Use `--label leaves` for the local 0.7.1 installation and `--label budget` for 0.7.0. See the [report](../../docs/BUDGET.zh-CN.md) for the recorded outcomes. Project index event tests run separately in tests/manifest_parity.py and tests/budget_parity.py. They create temporary inputs in the local workspace without executing fixture suites.
 
 These commands execute the pinned upstream Python unit suite and the parsing directory of its acceptance suite. They run code from that checkout in separate working directories. Use a trusted revision and a dedicated development environment. The test-only packages below are pinned to the versions measured on Windows x64 with CPython 3.12.10.
 

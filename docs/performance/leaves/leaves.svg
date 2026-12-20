@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" role="img">
+<title>Complete models and independent validation measurements</title>
+<rect width="1120" height="590" fill="#f4f7fa"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#17334b">
+<text x="32" y="46" font-size="27" font-weight="bold">Robot Framework   /   Complete models and validation</text>
+<text x="32" y="76" font-size="16">Windows x64   ·   CPython 3.12.10   ·   Release   ·   12 interleaved trials per implementation</text>
+<rect x="22" y="98" width="528" height="414" rx="12" fill="white"/>
+<text x="46" y="134" font-size="21" font-weight="bold">Full model speedup</text>
+<text x="46" y="159" font-size="15">0.6.0 and 0.7.1 vs RF, including file reads</text>
+<text x="46" y="192" font-size="15">Helsinki</text>
+<rect x="46" y="200" width="284.782" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="212" text-anchor="end" font-size="15">2.05×</text>
+<rect x="46" y="220" width="296.373" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="232" text-anchor="end" font-size="15">2.13×</text>
+<text x="46" y="271" font-size="15">Spryker</text>
+<rect x="46" y="279" width="326.826" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="291" text-anchor="end" font-size="15">2.35×</text>
+<rect x="46" y="299" width="349.026" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="311" text-anchor="end" font-size="15">2.51×</text>
+<text x="46" y="350" font-size="15">10,000 suites</text>
+<rect x="46" y="358" width="251.907" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="370" text-anchor="end" font-size="15">1.81×</text>
+<rect x="46" y="378" width="273.952" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="390" text-anchor="end" font-size="15">1.97×</text>
+<text x="46" y="429" font-size="15">30,000 calls</text>
+<rect x="46" y="437" width="385.319" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="449" text-anchor="end" font-size="15">2.77×</text>
+<rect x="46" y="457" width="398.000" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="469" text-anchor="end" font-size="15">2.86×</text>
+<rect x="570" y="98" width="528" height="414" rx="12" fill="white"/>
+<text x="594" y="134" font-size="21" font-weight="bold">Validation time</text>
+<text x="594" y="159" font-size="15">0.7.0 and 0.7.1 in ms, fresh models</text>
+<text x="594" y="192" font-size="15">Helsinki</text>
+<rect x="594" y="200" width="38.059" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="212" text-anchor="end" font-size="15">15.07</text>
+<rect x="594" y="220" width="37.054" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="232" text-anchor="end" font-size="15">14.67</text>
+<text x="594" y="271" font-size="15">Spryker</text>
+<rect x="594" y="279" width="398.000" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="291" text-anchor="end" font-size="15">157.59</text>
+<rect x="594" y="299" width="315.062" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="311" text-anchor="end" font-size="15">124.75</text>
+<text x="594" y="350" font-size="15">1,000 suites</text>
+<rect x="594" y="358" width="23.261" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="370" text-anchor="end" font-size="15">9.21</text>
+<rect x="594" y="378" width="19.719" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="390" text-anchor="end" font-size="15">7.81</text>
+<text x="594" y="429" font-size="15">30,000 calls</text>
+<rect x="594" y="437" width="67.148" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="449" text-anchor="end" font-size="15">26.59</text>
+<rect x="594" y="457" width="52.695" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="469" text-anchor="end" font-size="15">20.87</text>
+<text x="32" y="549" font-size="16">Gray shows the comparison version in each panel. Green shows 0.7.1. Higher speedup and lower validation time are better.</text>
+</g></svg>

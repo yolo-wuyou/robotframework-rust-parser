@@ -218,7 +218,9 @@ class _ModelValidator(ModelValidator):
     """Use RF validation rules and context, specializing only field traversal."""
 
     def visit(self, node):
-        if isinstance(node, Statement):
+        # RF 7.5 statements are leaves. All its containers have fields.
+        # Keep class-based dispatch off the hot path for individual statements.
+        if not node._fields:
             node.validate(self.ctx)
         elif type(node) is File:
             self.visit_File(node)

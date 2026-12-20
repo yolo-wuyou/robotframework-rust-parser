@@ -1,0 +1,61 @@
+{
+  "revision": "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d",
+  "python": "3.12.10",
+  "suite": "parsing",
+  "runner_sha256": "d9e50395b358977202344a6e93ca6348837b17092ef16645fb654d0023500d3a",
+  "dependencies": {
+    "Markdown": "3.11.4",
+    "PyYAML": "6.0.5",
+    "Pygments": "2.21.0",
+    "attrs": "26.1.0",
+    "docutils": "0.23.2",
+    "elementpath": "5.1.4",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "lxml": "6.2.1",
+    "pillow": "13.0.0",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0",
+    "xmlschema": "4.3.2"
+  },
+  "extension": {
+    "sha256": "154df6fb31fe2151f447feeb195f225f3c6f1e6b3ac35414197fe6c8fd31a8eb",
+    "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+    "project_sha256": "2e6b3f4140151c93f8ba40a3807b356a84e6edb93c3503993d10c1c3b81f734b"
+  },
+  "runs": {
+    "python": {
+      "skipped": [],
+      "failures": [],
+      "errors": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 297,
+      "id_sha256": "f526d791f79c2a02d4f45273c65d5228e92fdf534485530519ef98e6d1c40a40",
+      "exit_code": 0,
+      "processes": 74,
+      "calls": {
+        "get_init_model": 8,
+        "get_model": 113,
+        "get_resource_model": 42
+      }
+    },
+    "rust": {
+      "skipped": [],
+      "failures": [],
+      "errors": [],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 297,
+      "id_sha256": "f526d791f79c2a02d4f45273c65d5228e92fdf534485530519ef98e6d1c40a40",
+      "exit_code": 0,
+      "processes": 74,
+      "calls": {
+        "get_init_model": 8,
+        "get_model": 113,
+        "get_resource_model": 42
+      }
+    }
+  }
+}

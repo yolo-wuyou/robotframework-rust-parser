@@ -3,6 +3,7 @@ import pytest
 
 from differential import evaluate, reference
 import robotframework_rust_parser as rf
+from robot.parsing.model import Block, File, Statement
 from robot.parsing.parser.blockparsers import KeywordParser, TestCaseParser as CaseParser
 from robot.parsing.parser.fileparser import FileParser
 
@@ -15,6 +16,21 @@ def test_parser_tables_follow_rf():
         active = parser(section.body[0])
         assert active.parsers.keys() == rf._NESTED
         assert active.unhandled_tokens == rf.Token.HEADER_TOKENS | rf._NAMES
+
+
+def test_only_rf_statements_are_leaves():
+    # Cover abstract and unregistered classes as well as token handlers.
+    def subclasses(root):
+        yield root
+        for child in root.__subclasses__():
+            if child.__module__.startswith("robot.parsing.model."):
+                yield from subclasses(child)
+
+    statements = set(subclasses(Statement))
+    assert set(Statement.statement_handlers.values()) <= statements
+    assert all(cls._fields == () for cls in statements)
+    assert File._fields == ("sections",)
+    assert all(cls._fields[:2] == ("header", "body") for cls in subclasses(Block))
 
 
 def test_context_restored_after_nested_exception(monkeypatch):

@@ -1,0 +1,36 @@
+   Compiling robotframework-rust-parser v0.7.1 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.18s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/a8840a01cf4d7bc4\out\tokenizer-a8840a01cf4d7bc4.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0219 s (15k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [108.57 µs 109.12 µs 109.70 µs]
+                        thrpt:  [252.10 MiB/s 253.46 MiB/s 254.73 MiB/s]
+                 change:
+                        time:   [−38.741% −36.572% −34.421%] (p = 0.00 < 0.05)
+                        thrpt:  [+52.487% +57.660% +63.242%]
+                        Performance has improved.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) low mild
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0242 s (15k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [131.28 µs 131.56 µs 131.95 µs]
+                        thrpt:  [224.06 MiB/s 224.71 MiB/s 225.20 MiB/s]
+                 change:
+                        time:   [−38.021% −36.370% −34.679%] (p = 0.00 < 0.05)
+                        thrpt:  [+53.090% +57.157% +61.346%]
+                        Performance has improved.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0197 s (15k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [135.74 µs 136.18 µs 136.87 µs]
+                        thrpt:  [236.90 MiB/s 238.10 MiB/s 238.87 MiB/s]
+                 change:
+                        time:   [−37.633% −34.256% −30.569%] (p = 0.00 < 0.05)
+                        thrpt:  [+44.028% +52.105% +60.341%]
+                        Performance has improved.
+

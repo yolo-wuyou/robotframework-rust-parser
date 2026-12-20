@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 local candidate
+
+- Dispatch leaf validation using RF node fields. Keep all validate calls and verify the assumed schema on both RF versions.
+- Repeat the differential and Release runs independently of 0.7.0, checking visitor counts against the change in abstract base class checks.
+
 ## 0.7.0 local candidate
 
 - Added optional ProjectIndex.max_cache_bytes, live resizing, evicted_files and Rust Snapshot.trim. Evicted entries keep their identities and force a safe reparse on the next scan.

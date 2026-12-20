@@ -22,9 +22,9 @@ Rust Entry 保留路径、原文长度和可选的共享载荷。未设置预算
 
 共享的 Arc 只释放当前快照的引用。生成器耗尽前，旧快照仍完整可用，待提交数据用来构造新模型，不重复读文件。成功后再释放未选中的内容，因此上限只适用于已提交编码载荷。显式调整预算和清空索引共用更新锁。[接口约定](API.md) 给出了淘汰、统计和回滚语义。
 
-Python 层从上游 FileParser 取得节对应的模型类型，直接构造平铺区段、测试和关键字。识别到 FOR、WHILE、IF、行内 IF、TRY 或 GROUP 时，创建上游块解析器，交给 RF 处理嵌套、分支和 END。遇到名称或新节时重置栈。Rust 标注的单行输入在模板转换后读取首个数据单元的最终类型；多个赋值等不能直接确定类型的语句使用原始 Statement.from_tokens。
+Python 层从上游 FileParser 取得节对应的模型类型，直接构造平铺区段、测试和关键字。识别到 FOR、WHILE、IF、行内 IF、TRY 或 GROUP 时，创建上游块解析器，交给 RF 处理嵌套、分支和 END。遇到名称或新节时重置栈。Rust 标注的单行输入在模板转换后读取首个数据单元的最终类型。多个赋值等不能直接确定类型的语句使用原始 Statement.from_tokens。
 
-校验仍使用上游 ValidationContext 和每个节点的 validate。进入块后先压栈，再校验块和访问子节点，最后在 finally 弹栈。普通块和含 end 的块按字段顺序遍历，IF 与 TRY 通过通用访问器遍历分支。测试对照每个节点及其祖先，另验证校验抛出异常时所有块均已出栈。
+0.7.1 在校验分派时利用 RF 7.5 的节点结构。语句的字段元组为空，File 包含 sections，块至少包含 header 和 body。两套 RF 上的测试会检查这些假设。校验仍使用上游 ValidationContext 和每个节点的 validate。进入块后先压栈，再校验块和访问子节点，最后在 finally 弹栈。普通块和含 end 的块按字段顺序遍历，IF 与 TRY 通过通用访问器遍历分支。测试对照每个节点及其祖先，另验证校验抛出异常时所有块均已出栈。
 
 ## 0.6 内存与小文件路径
 
@@ -72,7 +72,7 @@ flowchart TD
 1. Python 继续通过 RF FileReader 判断输入是文本、路径还是流，并复用它的 UTF-8 解码、BOM 和 CRLF 规则。读取普通文件时从已打开句柄取得文件类型。构造模型时把原路径写入 File.source，省去 FileParser 为此目的进行的第二次路径查询。无法取得元数据、调用方提供流或自定义 Path 时仍沿用 RF 判定。上游在稍后查询路径，外部并发修改文件名时两者存在时间差。
 2. 仅在 lang=None 时复制当前解释器导入时构建的 RF 英语配置。语言实例、翻译表、布尔值集合与正则状态隔离到每次调用。调用方显式提供的语言设置交由 RF 处理。
 3. Rust 的 section_header 只匹配单数据单元的六种标准英文标题。内部负整数提示以按位取反编码下标，0 代表 RF 处理，正数代表缩进体内候选。Python 使用当前语言映射和文件类型复核。仅在 suite 且映射保持标准含义时直接创建对应 RF 节分析器，省去对候选节逐个重试。原始 Token 分词不启用预测。
-4. 模型仍由 RF 语法栈构造。校验器继承 ModelValidator，只针对 File 的 sections 和只含 header、body 字段的普通块按原字段顺序遍历。保留 ctx.block、node.validate 和每个子节点的访问。含 end、orelse 或 next 的块继续由 RF 遍历。附加测试逐节点核对原版与新遍历的类型顺序和祖先块栈。
+4. 在 0.3 版本，模型由 RF 语法栈构造。校验器继承 ModelValidator，只针对 File 的 sections 和只含 header、body 字段的普通块按原字段顺序遍历。保留 ctx.block、node.validate 和每个子节点的访问。含 end、orelse 或 next 的块继续由 RF 遍历。附加测试逐节点核对原版与新遍历的类型顺序和祖先块栈。
 
 [固定源码](https://github.com/robotframework/robotframework/tree/29ebd9accbaa8cf637c7dd250eb0c1f11b61270d/src/robot/parsing)。下图分开目录发现与文件内解析。连线表示数据或服务依赖，省略标准库。
 

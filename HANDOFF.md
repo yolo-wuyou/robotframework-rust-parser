@@ -1,8 +1,16 @@
 # 后续交接
 
-阶段 26 已核对第一轮 0.7.0。wheel 在 dist/budget，安装在 .local/install-budget。源码为 88d2907。results/budget 和 results/next/budget 保持只读。复核使用 python -B benchmarks/budget_report.py 加一个新输出目录。补充分派实验正在全新标签 leaves 下独立进行，请勿覆盖任何已有记录。
+当前本地候选为 **0.7.1**，标签 leaves。执行 `. .\scripts\dev.ps1` 选择 .local/install-leaves 及固定 RF 源码。wheel 在 dist/leaves。先读[中文验收](docs/BUDGET.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
 
-上一候选为 **0.6.0**，本地标签 compact。见[验收](docs/COMPACT.zh-CN.md)、[使用说明](README.zh-CN.md)、[内存与延迟复测](benchmarks/README.md)。旧版安装在 .local/install-compact。wheel 在 dist/compact。用 `python -B scripts/check_results.py` 复核归档。重新构建和实测使用 scripts/round.py 的全新英文标签，不能覆盖 compact 和历史实验。
+0.7.0 的实现为 88d2907，对照归档为 b819ffb，第一轮基线为 7f3e794。0.7.0、0.7.1 的构建与差分分别在 results/next/budget、results/next/leaves。附加实验在 results/budget、results/leaves。均保留原记录。两个版本各完成 518,900 项比较，未发现差异。上游解析验收和完整单测两端均返回 0，每端有一项单测需要 Python 3.13。保留历史时钟失败。CI 仅本地检查配置。
+
+复测须使用全新的标签与目录。scripts/round.py 会依次构建 Release、运行双版本完整差分、验证上游解析单测并采集独立进程和原生数据。上游集成另见 tests/integration/README.md。发布或推送均未授权。
+
+后续优先回放实际使用者工作区，再决定是否引入按重建开销保留文件或调整暂存方式。上限只限制提交后的编码载荷。不要依赖时间戳或仅凭长度跳过重建，也不要为了减小峰值在交付事件时重读已扫描的输入。
+
+## 0.6.0 历史记录
+
+该阶段候选为 **0.6.0**，本地标签 compact。见[验收](docs/COMPACT.zh-CN.md)、[使用说明](README.zh-CN.md)、[内存与延迟复测](benchmarks/README.md)。旧版安装在 .local/install-compact。wheel 在 dist/compact。用 `python -B scripts/check_results.py` 复核归档。重新构建和实测使用 scripts/round.py 的全新英文标签，不能覆盖 compact 和历史实验。
 
 原始数据分别在 results/next/compact 和 results/compact。常规差分为 509,224 项，补充的连续变更对照为 4,516 项。本轮补充测试另存 results/compact/manifest-pinned 与 manifest-released，后续构建驱动已将它们纳入标准流程。完整单测原版仍因 test_time_left 失败而返回 1，切勿用归档复核代替实时测试。CI 仅本地检查配置。
 

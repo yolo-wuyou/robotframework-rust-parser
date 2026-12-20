@@ -1,5 +1,15 @@
 # 性能实验
 
+## 0.7.1 模型校验与预算复核
+
+[完整建模](docs/performance/leaves/paired.csv) 使用同进程 12 轮均衡轮换。Helsinki、Spryker 和万文件相对原版分别加速 2.13、2.51 和 1.97 倍，万文件耗时从 2,210.06 降至 1,123.35 ms。万文件预读文本在[相邻版本对照](docs/performance/leaves/preloaded.csv)中从 447.63 降至 430.15 ms。单独的[校验分段](docs/performance/leaves/ast.csv)中，Spryker 从 157.60 降至 124.75 ms，12 轮均快于 0.7.0。[访问计数](docs/performance/leaves/profiles.csv)显示访问次数不变。
+
+[独立进程](docs/performance/leaves/iterations.csv)中，压力文件建模峰值降低 22.15%，其他六组均未达到 20% 目标。16 MiB 低压缩率数据在 4 MiB 上限下，索引新增工作集减少 75.47%，峰值基本不变。[预算对照](docs/performance/leaves/cache.csv)和[调额复测](docs/performance/leaves/resize.csv)同时记录额外的重建代价。完整边界和未达标项见[验收报告](docs/BUDGET.zh-CN.md)。
+
+[相邻版本完整建模](docs/performance/leaves/dispatch.csv)中，Spryker 首测 0.7.1 为 1,190.00 ms，0.7.0 为 1,003.95 ms。24 轮复测分别为 1,129.83 和 1,172.96 ms。方向不稳定，不能承诺该项目相对 0.7.0 的端到端收益。
+
+![完整解析和校验](docs/performance/leaves/leaves.svg)
+
 ## 0.7.0 载荷预算、回放与模型构造
 
 [交错对照](docs/performance/budget/paired.csv) 中的万文件完整解析耗时从原版 2,472.62 ms 降至 1,395.37 ms。上版 0.6.0 为 1,485.60 ms。[独立进程](docs/performance/budget/iterations.csv) 的 0.7.0 为 1,579.35 ms，上版为 1,510.09 ms。独立进程对比使用不同时间的历史实测，12 轮交错对比采用相同进程中的均衡轮换，二者均保留。预读文本的万文件完整建模仍比 0.6.0 多用 48.40 ms。10、100、1,000 个文件和 Helsinki 的路径建模另测 24 轮，相对上版加速 1.04、1.08、1.05 和 1.07 倍。

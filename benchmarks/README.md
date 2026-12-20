@@ -1,5 +1,60 @@
 # Reproducing the measurements
 
+## 0.7.1 validation follow-up
+
+Use `python -B benchmarks/leaves_report.py .local/new-validation-tables` to rebuild the comparison from captured results. The second candidate label is leaves. It changes the statement dispatch in the validator and the package version. The Rust and project index sources are identical to 0.7.0. Use a fresh label for a new build and new output paths. The commands below assume the earlier two verified installations are present.
+
+```powershell
+python -B scripts/round.py newvalidation
+python -B scripts/check_next.py newvalidation
+python -B benchmarks/ast_cost.py .local/validation-cost budget newvalidation
+python -B benchmarks/small_files.py .local/validation-small newvalidation --profile
+python -B benchmarks/steps.py .local/validation-model compact newvalidation --all-sizes
+python -B benchmarks/steps.py .local/validation-dispatch budget newvalidation --all-sizes
+python -B benchmarks/steps.py .local/validation-repeat budget newvalidation --repeat-cases spryker n1000
+python -B benchmarks/steps.py .local/validation-core compact newvalidation --core --all-sizes
+python -B benchmarks/steps.py .local/validation-focus compact newvalidation --focused
+python -B benchmarks/steps.py .local/validation-text budget newvalidation --memory
+python -B benchmarks/cache_budget.py .local/validation-cache newvalidation --bounded
+python -B benchmarks/budget_real.py .local/validation-resize newvalidation
+python -B tests/upstream_suites.py .local/validation-parsing.json parsing --label newvalidation
+python -B tests/upstream_suites.py .local/validation-units.json utest --label newvalidation
+```
+
+The AST comparison uses 0.7.0 and 0.7.1. Two interleaved experiments compare RF and 0.7.1 with 0.6.0 and 0.7.0 respectively. Profile counts compare visits with abstract base class checks in the same workload. Timing values come from separate trials without profiling. A separate 24-round run repeats Spryker and 1,000 paths after mixed adjacent-version results. All 12 initial rounds stay in their own files.
+
+## 0.7.0 committed payload budgets and model assembly
+
+Run `python -B benchmarks/budget_report.py .local/new-budget-tables` for offline verification from tracked records. Run `python -B scripts/check_results.py` for the whole archive. Use fresh paths for new measurements. Install the two matching Release wheels under .local/install-compact and .local/install-budget for the paired commands. The source archive includes the evidence and code. Live historical builds require the corresponding Git history and development inputs described below.
+
+```powershell
+python -B benchmarks/small_files.py .local/prior-small compact --profile
+python -B benchmarks/ast_cost.py .local/prior-ast compact
+python -B benchmarks/cache_budget.py .local/prior-cache compact
+python -B scripts/round.py newrun
+python -B scripts/check_next.py newrun
+python -B benchmarks/ast_cost.py .local/paired-ast compact newrun
+python -B benchmarks/cache_budget.py .local/new-cache newrun --bounded
+python -B benchmarks/budget_real.py .local/real-resize newrun
+python -B benchmarks/index_memory.py .local/default-index newrun
+python -B benchmarks/refresh.py .local/new-refresh newrun --modes one four filter
+python -B benchmarks/small_files.py .local/current-small newrun --profile
+python -B benchmarks/steps.py .local/models compact newrun --all-sizes
+python -B benchmarks/steps.py .local/core compact newrun --core --all-sizes
+python -B benchmarks/steps.py .local/focused compact newrun --focused
+python -B benchmarks/steps.py .local/short-repeat compact newrun --repeat-cases n10 n100 n1000 helsinki
+python -B benchmarks/steps.py .local/preloaded compact newrun --memory
+python -B benchmarks/steps.py .local/core-repeat compact newrun --core --repeat-cases n10 n100 n1000 n10000
+```
+
+Here newrun is an unused label for the candidate. The archived run used budget. Both RF versions run through the existing differential suites plus 100 bounded updates per version. For upstream acceptance and unit runs see [integration](../tests/integration/README.md).
+
+The AST experiment loads source text once and alternates the two adapters over twelve trials. Every call creates new tokens, statements and containers. The timed intervals cover statement materialization, block assembly including source assignment, and validation. Configuration runs separately. The total is the median of per-trial sums. No validated object is reused. The process-level checks for complete models and tokens use the same protocol as the prior release.
+
+The cache experiment uses 64 equal-size 256 KiB suites with long deterministic hexadecimal comments, a total of 16 MiB. Every suite except the last depends directly on the last. The script checks the exact event list and names. Twelve processes each run the original default and the three candidate limits. The candidate order rotates. Each worker starts once, scans twice, then clears the index. The first and clean scan both include model construction for every delivered event. Measure peak separately from post-refresh working set. This is a synthetic low-compression stress case. The default memory measurement still uses the unlimited setting. For the resize experiment, ten new workers per project build an index on unchanged Helsinki, Spryker and generated files. Each trims to half its actual encoded size after an unbounded refresh. The next update operates within the limit. The last two updates refill and then verify a clean cache. All outline digests must match the full Python parse. RSS includes those caller-owned outlines.
+
+The before data is under results/budget/before. The default index control comes from results/compact/after/memory. Paired data and integration runs are under results/budget. The extension, differential, Criterion and standalone measurements are under results/next/budget.
+
 ## 0.6.0 memory and complete models
 
 To verify the recorded trials and reconstruct the tables, run `python -B benchmarks/compact_report.py .local/new-compact-tables`. The original data lives under results/compact and results/next/compact. The report also checks the 0.5.0 inputs, hashes, paired positions, output counts and outline digests. For a full archive check use scripts/check_results.py. The report requires only the tracked records and Python standard library.

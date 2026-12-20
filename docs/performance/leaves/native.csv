@@ -1,0 +1,13 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+compact,space,232.982,228.202,213.558,1.0686
+compact,pipes,423.816,439.927,294.725,1.4927
+compact,continued,388.663,394.973,249.091,1.5857
+compact,long_chain,842.117,814.944,493.185,1.6524
+budget,space,207.146,204.073,174.36,1.1704
+budget,pipes,294.413,311.543,239.391,1.3014
+budget,continued,385.704,366.007,236.094,1.5503
+budget,long_chain,844.465,838.562,528.204,1.5876
+leaves,space,145.045,144.516,124.707,1.1588
+leaves,pipes,180.77,192.861,150.338,1.2828
+leaves,continued,221.372,223.376,140.723,1.5873
+leaves,long_chain,506.627,519.402,331.188,1.5683
