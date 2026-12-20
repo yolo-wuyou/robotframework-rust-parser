@@ -4,7 +4,7 @@ This independent project is experimental. Reports about the current development 
 
 ## Report privately
 
-Use the repository's private vulnerability reporting channel if one is available. If there is no private channel, request one from the repository owner using only a neutral message such as “Please provide a private contact for a security report.” Wait for a private route before sharing details. No public security email is designated in this source snapshot.
+Email **yolo-wuyou** at <0725yolo@gmail.com> with the subject `[Security] robotframework-rust-parser`. Keep sensitive details out of the subject line.
 
 **Keep sensitive details out of public issues, pull requests, discussions and CI logs.** Do not send real credentials, private suites or customer data. Use a synthetic example and redact usernames and local paths.
 
@@ -19,6 +19,6 @@ In a private report, include the affected version or commit, operating system, P
 
 ## 中文报告方式
 
-如仓库提供私密漏洞报告入口，请通过该入口联系维护者。若入口尚未开通，先向仓库所有者请求私密联系方式，公开消息只需说明“希望获取安全问题的私密报告渠道”。确认私密渠道后再提交详情。当前源码未指定公开安全邮箱。
+请将安全问题通过邮件私下报告给维护者 **yolo-wuyou**，地址为 <0725yolo@gmail.com>。建议使用邮件主题 `[Security] robotframework-rust-parser`，敏感细节请勿写入主题。
 
 请勿在公开 Issue、PR、讨论或 CI 日志中放入漏洞细节、真实凭证、内部路径或客户套件。私下提供版本、环境、受影响接口、影响范围和脱敏的最小复现即可。启用暂存时，请选择由自己控制的私有目录。缓存预算只限制已提交的输入载荷，不是进程内存上限。

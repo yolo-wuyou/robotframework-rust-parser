@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Credited yolo-wuyou as maintainer and added a private reporting address to [Security](SECURITY.md).
+
 - Revised both READMEs around a source build, a two-file example and measured workspace refresh times. CI now checks the examples against the installed wheel.
 - Added contribution and security guidance, bug and pull request templates, and a checklist for publishing source. Parser code, dependencies and the 0.8.1 benchmark inputs are unchanged.
 

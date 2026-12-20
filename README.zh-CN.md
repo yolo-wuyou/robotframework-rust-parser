@@ -6,6 +6,8 @@
 
 **0.8.1 · 实验版 · 从源码构建**
 
+维护者为 **yolo-wuyou**。如需私下报告漏洞，请参阅[安全政策](SECURITY.md)。
+
 本地验证环境为 Windows x64、CPython 3.12.10、Rust 1.100.1 GNU，分别测试了 Robot Framework 7.5.1 和 7.5.2.dev1。适配层依赖 RF 私有接口，目前面向 7.5.x。Linux、macOS、Windows MSVC 和其他 Python 版本尚未实机验证。
 
 ## 从源码安装并试用

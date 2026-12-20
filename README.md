@@ -6,6 +6,8 @@ An experimental Rust parser for Python tools that read Robot Framework suites, r
 
 **0.8.1 · Experimental · Build from source**
 
+Maintained by **yolo-wuyou**. See [Security](SECURITY.md) to report a vulnerability privately.
+
 Tested on Windows x64 with CPython 3.12.10, Rust 1.100.1 GNU and Robot Framework 7.5.1 and 7.5.2.dev1. Linux, macOS, Windows MSVC and other Python versions are unverified. The adapter uses private RF APIs and targets RF 7.5.x.
 
 ## Build and try it
