@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 30 已封存 `python -B benchmarks/windows.py results/windows/before-staging staging`，后续使用不同输出目录与 `staging`、新版本两个参数交错对照。
+
 当前本地候选为 **0.8.0**，标签 `staging`。执行 `. .\scripts\dev.ps1` 选择 `.local/install-staging` 及固定 RF 源码。wheel 在 `dist/staging`。先读[0.8.0 中文验收](docs/STAGING.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
 
 0.8.0 构建与全量差分在 `results/next/staging`，工作集与成本策略实测在 `results/staging/after-staging`（对照基线 `results/staging/before-leaves` 保留未改）。两套 RF 合计 524,222 项差分（含新增 `tests/staging_parity.py` 的 5,322 项），零差异；Rust 23 项、两套 pytest 各 267 项、327 项上游解析单测、上游解析验收两端 297 项和完整单测两端 2,463 项（各 1 项 Python 3.13 跳过）均退出 0。发布或推送均未授权。

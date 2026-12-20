@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a matched Release probe for staged and memory-only scans with full and zero quotas.
+
 ## 0.8.0 local candidate
 
 - Added opt-in `staging_dir` scratch storage (`src/index/staging.rs`) and bounded scan windows for `ProjectIndex`, cutting 64 MiB manifest first-event RSS growth by 86.3% and peak RSS by 47.0% while preserving single-read frozen payloads, zero-leak handle cleanup and rollback on errors or early close.
