@@ -1,5 +1,9 @@
 # 后续交接
 
+已完成阶段 32 开源前整理，仍为 0.8.1 实验版。查看[公开前清单](docs/OPEN_SOURCE.zh-CN.md)、[贡献指南](CONTRIBUTING.md)和[安全政策](SECURITY.md)。安装候选 wheel 后可运行 `python -B tests/readme_examples.py`。源码包从 Git 已跟踪内容导出，无需分发本机 dist、虚拟环境、外部语料或工具链。保留旧归档，整理后的源码另用 `0.8.1-public-source` 标识。
+
+按用户选择暂时保留项目署名，公开前再确定个人身份。尚未指定私密报告联系方式。当前没有授权创建远端、推送、发布、变更历史或提交上游 PR。
+
 最新本地候选为 **0.8.1**，实验标签 `windows`。先读[验收报告](docs/WINDOWS.zh-CN.md)和[复现说明](benchmarks/README.md)。PowerShell 在本仓库点入 `. .\scripts\dev.ps1`，指向 `.local/install-windows` 和固定上游。wheel 在 `dist/windows`。使用 `python -B scripts/check_results.py` 审计所有归档。下一轮必须使用新的构建标签和结果路径。
 
 [新版本](results/next/windows)含 12 项输入哈希、Release 构建、两套 RF 共 624,155 项差分及性能原始数据。[本轮实验](results/windows)含基线、交错扫描、工作集、真实导入图脚本回放和上游集成。完整单测首测两端各有一项时钟失败，后两次完整复测通过，所有记录都要保留。默认建议保持完整索引。无真实 IDE 遥测，未验证其他平台。没有对外发布或提交 PR 的授权。

@@ -1,71 +1,67 @@
 # robotframework-rust-parser
 
-[中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
+[简体中文](README.zh-CN.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 
-[0.8.1 evaluation in Chinese](docs/WINDOWS.zh-CN.md) · [Scan timings](docs/performance/windows/scan.csv) · [Import edit replay](docs/performance/windows/edits.csv)
+An experimental Rust parser for Python tools that read Robot Framework suites, resources and initialization files. It returns Robot Framework's mutable `Token` and `File` objects. Import it where you parse files. Existing `robot` commands and imports keep their normal behavior.
 
-[0.8.0 report in Chinese](docs/STAGING.zh-CN.md) · [Staging memory](docs/performance/staging/heavy.csv) · [Cost admission](docs/performance/staging/projects.csv) · [0.7.1 report](docs/BUDGET.zh-CN.md)
+**0.8.1 · Experimental · Build from source**
 
-An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
+Tested on Windows x64 with CPython 3.12.10, Rust 1.100.1 GNU and Robot Framework 7.5.1 and 7.5.2.dev1. Linux, macOS, Windows MSVC and other Python versions are unverified. The adapter uses private RF APIs and targets RF 7.5.x.
 
-Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, canonical section headers, assignment targets, candidate keyword calls, VAR options and RETURN prediction. The adapter builds flat RF containers. RF checks context, handles templates, parses nested blocks and provides validation rules. Batch iterators can parallelize scanning. The optional project index can parallelize file reads and exact comparisons.
+## Build and try it
 
-## Install from source
-
-Use CPython 3.12 and Rust stable with a working native linker. Tests here used Windows x64, GNU Rust 1.100.1 and MinGW binutils 2.47. Linux, macOS, other interpreters and Windows MSVC have not been tested locally.
+Start in the source directory with Rust stable, Cargo, CPython 3.12 and a native linker. Windows GNU builds need MinGW tools including `as` and `dlltool`. Create a virtual environment with `python -m venv .venv`, then activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activate` in a POSIX shell.
 
 ```sh
-python -m venv .venv
-```
-
-Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activate` on POSIX. From this directory run
-
-```sh
-python -m pip install -r requirements-dev.txt
+python -m pip install "maturin==1.16.0" "robotframework==7.5.1"
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.8.1
-python -m pip install "robotframework>=7.5,<7.6"
+python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.1
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/windows in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
-
-```python
-from robotframework_rust_parser import get_model, get_tokens
-
-text = "*** Test Cases ***\nExample\n    Log    hello\n"
-model = get_model(text)
-assert model.sections[0].body[0].name == "Example"
-print([(t.type, t.value, t.lineno, t.col_offset) for t in get_tokens(text)])
-```
-
-Use get_resource_model / get_resource_tokens for resources and get_init_model / get_init_tokens for initialization files. Use get_models when you need a list of suites. Use tokenize_many for raw statements. count_many returns only counts.
-
-To consume a directory without retaining every model, pass an iterable of suite sources to iter_models. With the default one thread it reads exactly one input per result. Parallel scanning reads up to batch_size files before building the next model. A read error stops the iterator and discards the pending batch. See the [API contract](docs/API.md) for ownership and error handling.
+This builds an optimized wheel locally. Use a fresh output directory on each build. The two [example files](examples) are included in the source tree. Run the following from its root.
 
 ```python
 from pathlib import Path
-from robotframework_rust_parser import iter_models
+from robotframework_rust_parser import get_model, get_tokens
 
-for suite in iter_models(Path("suites").glob("*.robot"), threads=4, batch_size=32):
-    print(suite.source, len(suite.sections))
+suite = Path("examples/greeting.robot")
+model = get_model(suite)
+test = model.sections[1].body[0]
+assert test.name == "Greet the team"
+print(test.name, test.lineno)
+print([(t.value, t.lineno, t.col_offset) for t in get_tokens(suite) if t.value == "世界"])
 ```
 
-## Refresh a workspace
+The example prints `Greet the team 5` and `[('世界', 6, 13)]`. Columns count Unicode code points from zero. Lines start at one.
 
-Pass the **complete** set of local file paths each time. Missing entries produce removal events. The index compares exact bytes, retains source contents in memory and builds fresh models for changed inputs. Each update commits only on exhaustion. Keep derived results separate and stage their changes before replacing the last successful view.
+| Task | Python entry points |
+|---|---|
+| Parse a suite | `get_tokens`, `get_model` |
+| Parse a resource | `get_resource_tokens`, `get_resource_model` |
+| Parse an initialization file | `get_init_tokens`, `get_init_model` |
+| Iterate over suites in order | `iter_models(sources, threads=4, batch_size=32)` |
+| Build a list of suite models | `get_models` |
+| Split text into raw statements or count tokens | `Tokenizer`, `tokenize_many`, `count_many` |
+| Update a workspace | `ProjectIndex` |
+
+Rust scans and groups input and recognizes common statement patterns. RF handles language context, templates, nested blocks and validation. Use `iter_models` for a single pass over a large suite collection. Parallel scanning preserves result order. See the [API reference in Chinese](docs/API.md) and [implementation notes](docs/ARCHITECTURE.md).
+
+## Refresh only affected models
+
+Supply the **complete file list** and any resolved dependency edges on each update. The index reads every listed source once on a successful scan, compares retained bytes, and rebuilds affected models. A change to the shared resource also invalidates its consumers.
 
 ```python
 from contextlib import closing
 from pathlib import Path
 from robotframework_rust_parser import ProjectIndex
 
-index = ProjectIndex(threads=4, max_cache_bytes=64 * 1024**2)
+index = ProjectIndex(threads=4)
+suite = Path("examples/greeting.robot")
+resource = Path("examples/shared.resource")
 
-def refresh(directory, previous):
-    paths = sorted(p for p in Path(directory).rglob("*")
-                   if p.is_file() and p.suffix.lower() in {".robot", ".resource"})
+def refresh(previous):
     pending = previous.copy()
-    with closing(index.update(paths)) as changes:
+    with closing(index.update([suite, resource], dependencies={suite: [resource]})) as changes:
         for change in changes:
             if change.kind == "removed":
                 pending.pop(change.path, None)
@@ -73,49 +69,40 @@ def refresh(directory, previous):
                 pending[change.path] = len(change.model.sections)
     return pending
 
-outline = refresh("suites", {})
-outline = refresh("suites", outline)
-print(len(index), index.cached_bytes, index.stored_bytes, index.evicted_files)
+outline = refresh({})
+assert len(outline) == 2
+assert refresh(outline) == outline
 ```
 
-Pass resolved dependencies as `dependencies={suite: [resource]}` on every update if your derived data depends on other files. The index follows those edges transitively. Import resolution, directory discovery and notifications belong to the caller. The index reads every listed file on every refresh. It does not retain mutable models or provide an on-disk cache. Use iter_models for one-time streaming.
+A missing manifest entry yields a removal event. The index commits when the iterator is exhausted. A failed or closed update preserves the previous snapshot. Publish your own derived results only after the loop completes.
 
-By default the index retains every source payload and compares exact bytes. The example limits committed encoded payloads to 64 MiB. Change `index.max_cache_bytes` between updates to trim immediately or set it to None to allow refilling on the next scan. The index favors shared dependencies and then smaller payloads. Evicted files keep their identity. An evicted file of the same length produces an `invalidated` event even if unchanged. Consumers are invalidated transitively. A different length confirms a modification.
+Start with the default unlimited cache. The index retains source bytes, optionally compressed, and releases its models to the caller. `max_cache_bytes` limits committed encoded payloads only. Evictions may force reparsing unchanged files. Under memory pressure, `staging_dir` allows temporary files during a bounded update. With `cache_policy="cost"`, entries with equal direct reference counts compete on measured model rebuild time per encoded byte.
 
-`cached_bytes` counts original bytes across the entire manifest. `stored_bytes` counts retained payloads after optional LZ4 compression. `evicted_files` counts files missing from the payload cache. Paths, dependencies, pending reads, ASTs and allocator overhead are outside the budget. A large scan can still create a high memory peak.
+## What changes in a real project?
 
-## Reproduce the verification
+In a scripted edit to Spryker's 1,064-file project, a shared resource affected 967 files. Rebuilding their models and updating the outline took **732 ms** with the four-reader Rust index and **1,934 ms** with a single-threaded Python byte cache.
 
-```sh
-python -B benchmarks/corpus.py
-python -B scripts/check_results.py
-cargo fmt --check
-cargo test --release --locked
-cargo clippy --locked --release --all-targets --all-features -- -D warnings
-python -B -m pytest -q
-python -B tests/upstream.py python .local/reference.json
-python -B tests/upstream.py rust .local/candidate.json
-python -B tests/differential.py .local/comparison
-python -B tests/batch_parity.py .local/batches
-python -B tests/iter_parity.py .local/iter-check
-python -B tests/index_parity.py .local/index-check
-python -B tests/manifest_parity.py .local/manifest-check
-python -B tests/budget_parity.py .local/budget-check --threads 4
-cargo bench --locked --bench tokenizer
-```
+| Project and change | Models rebuilt | Python cache | Rust index | Speedup |
+|---|---:|---:|---:|---:|
+| Helsinki · one suite | 1 | 14.44 ms | 12.06 ms | 1.20× |
+| Helsinki · shared resource | 40 | 97.55 ms | 48.09 ms | 2.03× |
+| Spryker · one suite | 1 | 57.95 ms | 19.47 ms | 2.98× |
+| Spryker · shared resource | 967 | 1,933.92 ms | 732.05 ms | 2.64× |
 
-The corpus command downloads the exact public revisions in refs.json, without running their Robot suites. Validation uses the RF checkout by default. For a separate installation test, set RF_TEST_INSTALLED_VERSION to the installed RF version and run tests/differential.py without the checkout on PYTHONPATH. The original parser is the oracle. Output directories must be new. [Benchmark instructions](benchmarks/README.md) explain the cache and output boundaries. See [known issues](KNOWN_ISSUES.md) before adoption. These are opt-in parser functions, with no CLI interception.
+Medians of 12 interleaved Release trials on Windows x64. Both implementations retained all inputs and used the same public import graphs. Timings include reads, invalidation, model building and outline updates. The edits were scripted. These measurements do not predict test execution speed.
 
-## Project status
+**Memory trade-off.** With an 8 MiB budget on a separate 64 MiB workload, scratch staging cut peak process memory from 116.92 to 61.50 MiB. An unchanged refresh took 143.16 ms with staging and 124.42 ms in memory. Full-model peak memory did not improve consistently across projects.
 
-0.8.1 passed 624,155 comparisons including zero-budget staging on both RF versions. In 12 paired trials the four-worker native scan of 1,000 small suites with all payloads staged fell from 32.59 ms to 16.48 ms. These timings exclude model construction. [Results and limits](docs/WINDOWS.zh-CN.md) include the model and edit measurements.
+[Timing chart](docs/performance/windows/windows.svg) · [Edit samples](docs/performance/windows/edits.csv) · [Memory data](docs/performance/windows/heavy.csv) · [Full report in Chinese](docs/WINDOWS.zh-CN.md)
 
-The 0.7.0 and 0.7.1 Release wheels each matched 518,900 differential checks across RF 7.5.1 and the pinned development version. The runs cover default and budgeted indexes. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/BUDGET.zh-CN.md).
+## Compatibility and development
 
-In 12 interleaved trials, parsing and validating 10,000 files took 2,210 ms with RF, 1,222 ms with 0.6.0 and 1,123 ms with 0.7.1. The 0.7.1 wheel passed 297 upstream parsing acceptance tests and 2,463 upstream Python unit tests with one version-specific skip. The original implementation had the same results. [Model measurements](docs/performance/leaves/paired.csv) include both public projects and the stress case.
+The two tested RF versions matched on all [624,155 comparisons](docs/performance/windows/parity.csv). Both backends passed 297 upstream parsing acceptance tests. An upstream clock assertion failed on both during the first full unit run. Two complete repeats passed with one Python-version skip per backend. See [known issues](KNOWN_ISSUES.md) and [integration checks](tests/integration/README.md).
 
-Use a cache limit when keeping source payloads between updates is costly. With a 4 MiB cap on a low-compression 16 MiB workload, additional resident memory fell from 17.94 to 4.40 MiB. Peak process memory was almost unchanged. On Spryker, halving the encoded payload limit forced 227 reparses per unchanged scan. The median refresh rose from 16.18 to 492.88 ms. [Resize trials](docs/performance/leaves/resize.csv) include recovery after raising the limit.
+Run `python -B scripts/check_results.py` from the source root for an offline audit of the archived measurements and charts. See [Contributing](CONTRIBUTING.md) to run the parser tests or submit a change.
 
-The prototype uses RF private APIs. The first release candidate needs cross-platform and broader integration testing. See [architecture](docs/ARCHITECTURE.md), [research](docs/RESEARCH.md) and the [local upstream proposal](docs/UPSTREAM_PR.md).
+## License
 
-[Apache-2.0](LICENSE) · [Notices](NOTICE) · [Third parties](THIRD_PARTY.md). This project is independent of the Robot Framework Foundation.
+[Apache-2.0](LICENSE) · [Notices](NOTICE) · [Third-party components](THIRD_PARTY.md)
+
+Robot Framework is a trademark of the Robot Framework Foundation. This independent project has no official affiliation or endorsement.

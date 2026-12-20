@@ -1,54 +1,67 @@
 # robotframework-rust-parser
 
-[English](README.md) · [0.8.1 验收报告](docs/WINDOWS.zh-CN.md) · [0.8.0 验收报告](docs/STAGING.zh-CN.md) · [0.7.1 验收报告](docs/BUDGET.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
+[English](README.md) · [API](docs/API.md) · [性能报告](docs/WINDOWS.zh-CN.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [更新记录](CHANGELOG.md)
 
-这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
+面向 Python 工具的 Robot Framework 解析器。适合在编辑器、静态检查工具和批量分析脚本中读取套件、资源与初始化文件。返回可修改的原生 RF `Token` 和 `File` 对象。只在需要的地方显式导入，现有 `robot` 命令和其他模块保持原有行为。
 
-## 在 Windows 使用
+**0.8.1 · 实验版 · 从源码构建**
 
-本机验证环境为 CPython 3.12 x64。0.8.1 的交付 wheel 位于 dist/windows。Rust 负责分词、标准节标题、赋值目标识别、VAR 选项、RETURN 候选、文件内容比较与压缩、有界临时文件暂存、按重建成本或体积的预算淘汰与依赖失效传播。RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
+本地验证环境为 Windows x64、CPython 3.12.10、Rust 1.100.1 GNU，分别测试了 Robot Framework 7.5.1 和 7.5.2.dev1。适配层依赖 RF 私有接口，目前面向 7.5.x。Linux、macOS、Windows MSVC 和其他 Python 版本尚未实机验证。
 
-```powershell
-python -m venv .local\demo
-.\.local\demo\Scripts\python.exe -m pip install .\dist\windows\robotframework_rust_parser-0.8.1-cp312-cp312-win_amd64.whl
-.\.local\demo\Scripts\python.exe -c "from robotframework_rust_parser import get_model; print(get_model('*** Test Cases ***\nDemo\n    No Operation\n').sections[0].body[0].name)"
+## 从源码安装并试用
+
+需要 Rust Stable、Cargo、CPython 3.12 和可用的本机链接器。Windows GNU 环境需要同一套 MinGW 提供 `as` 与 `dlltool`。在仓库根目录执行 `python -m venv .venv`。PowerShell 使用 `.\.venv\Scripts\Activate.ps1` 激活环境，POSIX 终端使用 `. .venv/bin/activate`。
+
+```sh
+python -m pip install "maturin==1.16.0" "robotframework==7.5.1"
+python scripts/build_wheel.py --out dist/local
+python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.1
 ```
 
-在当前开发工作区已有 .venv 和 .local 时，可直接执行 `. .\scripts\dev.ps1` 在当前 PowerShell 中选择虚拟环境、私有 Rust 工具链和固定的 RF 源码。该脚本不改系统设置。全新源码检出不含二进制产物，可按下节重建。
-
-```python
-from robotframework_rust_parser import get_tokens, get_model, get_models
-
-source = "*** Test Cases ***\n示例\n    Log    你好 🦀\n"
-print([(t.type, t.value, t.lineno, t.col_offset) for t in get_tokens(source)])
-assert get_model(source).sections[0].body[0].name == "示例"
-assert len(get_models([source, source], threads=2)) == 2
-```
-
-可按顺序消费大量测试套件。默认单线程每次读取一个输入。多线程模式按批读取并复用 Rayon 线程池，读入错误会中止当前批次。内存收益取决于调用方是否及时释放已返回的模型。详见[接口说明](docs/API.md)。
+上述命令在本地构建 Release wheel。每次重建请更换输出目录。[构建说明](docs/BUILD.md)列出了工具版本和包校验方法。[示例文件](examples)已随源码提供，在仓库根目录运行以下代码即可。
 
 ```python
 from pathlib import Path
-from robotframework_rust_parser import iter_models
+from robotframework_rust_parser import get_model, get_tokens
 
-for suite in iter_models(Path("suites").glob("*.robot"), threads=4, batch_size=32):
-    print(suite.source, len(suite.sections))
+suite = Path("examples/greeting.robot")
+model = get_model(suite)
+test = model.sections[1].body[0]
+assert test.name == "Greet the team"
+print(test.name, test.lineno)
+print([(t.value, t.lineno, t.col_offset) for t in get_tokens(suite) if t.value == "世界"])
 ```
 
-## 刷新工作区
+预期输出为 `Greet the team 5` 和 `[('世界', 6, 13)]`。行号从 1 开始，列号按 Unicode 码点从 0 开始。
 
-需要反复刷新同一批文件时，可在进程内保存一个 ProjectIndex。每次传入**当前完整路径集合**，缺席的路径会产生删除事件。首次运行会解析全部输入，之后仍读取所有文件并按字节比较，仅重建变动或失效的文件。
+| 任务 | Python 入口 |
+|---|---|
+| 解析套件 | `get_tokens`、`get_model` |
+| 解析资源文件 | `get_resource_tokens`、`get_resource_model` |
+| 解析初始化文件 | `get_init_tokens`、`get_init_model` |
+| 按顺序逐个读取套件 | `iter_models(sources, threads=4, batch_size=32)` |
+| 一次取得全部套件模型 | `get_models` |
+| 原始分词、批量切分或计数 | `Tokenizer`、`tokenize_many`、`count_many` |
+| 增量刷新工作区 | `ProjectIndex` |
+
+Rust 负责扫描、分组和常见语句的候选分类。RF 负责语言上下文、模板、嵌套控制流和校验。只遍历一次大量套件时，推荐 `iter_models`，开启并行扫描仍按输入顺序返回。详见[解析架构](docs/ARCHITECTURE.md)和[兼容边界](docs/COMPATIBILITY.md)。
+
+## 只重建受影响的模型
+
+每次更新传入**完整文件清单**，并提供已解析的依赖关系。成功扫描时，每个源文件只读取一次。索引按字节比较内容，并沿依赖关系传播失效。修改这个例子里的共享资源时，引用它的套件也会重建。
 
 ```python
 from contextlib import closing
 from pathlib import Path
 from robotframework_rust_parser import ProjectIndex
 
-index = ProjectIndex(threads=4, max_cache_bytes=64 * 1024**2)
+index = ProjectIndex(threads=4)
+suite = Path("examples/greeting.robot")
+resource = Path("examples/shared.resource")
 
-def refresh(paths, previous):
+def refresh(previous):
     pending = previous.copy()
-    with closing(index.update(paths)) as changes:
+    with closing(index.update([suite, resource], dependencies={suite: [resource]})) as changes:
         for change in changes:
             if change.kind == "removed":
                 pending.pop(change.path, None)
@@ -56,60 +69,40 @@ def refresh(paths, previous):
                 pending[change.path] = len(change.model.sections)
     return pending
 
-paths = sorted(Path("suites").glob("*.robot"))
-outline = refresh(paths, {})
-outline = refresh(paths, outline)
-print(len(index), index.cached_bytes, index.stored_bytes, index.evicted_files)
+outline = refresh({})
+assert len(outline) == 2
+assert refresh(outline) == outline
 ```
 
-将生成器读到结束才会提交快照。已知资源依赖时，每次提供 `dependencies={suite: [resource]}`，清单中同时包含两者。依赖解析和目录枚举由调用方完成。索引选择性地无损压缩原文，不共享可变模型。
+清单中缺失的旧路径会触发移除事件。迭代器耗尽后才会提交索引。中途关闭或发生错误，原快照保持不变。示例先在副本中更新大纲，全部完成后再返回。
 
-默认保留全部载荷。示例把提交后的载荷限制为 64 MiB。两轮更新之间可修改 `index.max_cache_bytes`，降低上限会立即释放超额载荷，恢复 None 可在下次更新时重新填充。优先保留直接使用者多的文件，其次是小文件。已淘汰的文件仍在清单中，等长时即使未变也会触发 invalidated 事件并沿依赖传播，长度变化时报告 modified。
+建议先保留默认的无限额缓存。索引保存可选压缩的输入，模型交由调用者持有。`max_cache_bytes` 只限制提交后的编码载荷。淘汰可能导致未修改文件也需要重建。有内存压力时，在设置预算后可指定 `staging_dir` 进行临时文件暂存。选择 `cache_policy="cost"` 后，直接引用次数相同的文件会按实测建模耗时与编码字节数之比排序。
 
-`cached_bytes` 是全清单原文长度，`stored_bytes` 是仍保留的编码载荷，`evicted_files` 是已淘汰载荷的文件数。预算不包含路径、依赖图、待提交输入或模型。峰值和刷新成本见[本轮验收](docs/BUDGET.zh-CN.md)。
+## 真实项目中的刷新耗时
 
-## 从源码重建并验证
+在 Spryker 的 1,064 个文件中，修改一个共享资源会影响 967 个文件。重建模型并更新大纲，四线程 Rust 索引用时 **732 毫秒**，单线程 Python 字节缓存用时 **1,934 毫秒**。
 
-需要 Git、CPython 和 Rust Stable。本机 Rust 1.100.1 的 GNU 目标配合完整 MinGW binutils，确保 as 和 dlltool 在同一工具目录。其他平台和 MSVC 构建未在本机验证。
+| 项目与修改 | 重建模型数 | Python 缓存 | Rust 索引 | 加速 |
+|---|---:|---:|---:|---:|
+| Helsinki · 单个套件 | 1 | 14.44 ms | 12.06 ms | 1.20 倍 |
+| Helsinki · 共享资源 | 40 | 97.55 ms | 48.09 ms | 2.03 倍 |
+| Spryker · 单个套件 | 1 | 57.95 ms | 19.47 ms | 2.98 倍 |
+| Spryker · 共享资源 | 967 | 1,933.92 ms | 732.05 ms | 2.64 倍 |
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev.txt
-python -B benchmarks/corpus.py
-python -B scripts/check_results.py
-maturin build --release --locked -i python
-python -m pip install --no-index --no-deps --find-links target/wheels robotframework-rust-parser
-. .\scripts\dev.ps1
-cargo test --locked --release
-cargo fmt --check
-cargo clippy --locked --release --all-targets --all-features -- -D warnings
-python -B -m pytest -q
-python -B tests/upstream.py python .local/original.json
-python -B tests/upstream.py rust .local/rust.json
-python -B tests/differential.py .local/compare
-python -B tests/batch_parity.py .local/batches
-python -B tests/iter_parity.py .local/iter-check
-python -B tests/index_parity.py .local/index-check
-python -B tests/manifest_parity.py .local/manifest-check
-python -B tests/budget_parity.py .local/budget-check --threads 4
-```
+以上为 Windows x64 上 12 轮交错 Release 实验的中位数。两端都保留所有输入，用公开项目的相同导入图和脚本生成的编辑动作。计时包含读取、依赖失效、建模与更新大纲，不能据此推算测试用例执行速度。
 
-测试读取 refs.json 固定的源码。目录和结果文件须使用新名字，避免覆盖历史结果。详见[基准复现](benchmarks/README.md)。Linux 和 macOS 可参照英文 README，CI 配置尚未通过远端执行。
+**内存取舍**　在独立的 64 MiB 压测中，缓存预算为 8 MiB，开启暂存后进程峰值从 116.92 降至 61.50 MiB，无编辑刷新耗时则从 124.42 增至 143.16 ms。完整建模的峰值内存未在各项目普遍降低。
 
-## 选择使用方式
+[对比图](docs/performance/windows/windows.svg) · [编辑回放](docs/performance/windows/edits.csv) · [峰值内存](docs/performance/windows/heavy.csv) · [复现实验](benchmarks/README.md)
 
-0.8.1 双版本 624,155 项比较零差异。1,000 个小文件全部暂存时，四线程扫描耗时从 32.59 降到 16.48 ms。此项不含建模。[验收报告](docs/WINDOWS.zh-CN.md)另列完整建模和导入编辑实验。
+## 验证与贡献
 
-0.7.0 和 0.7.1 两轮 Release 各完成 518,900 项差分，涵盖两版 RF、默认增量清单和预算淘汰，差异为零。见[实测报告](docs/BUDGET.zh-CN.md)及[集成测试方法](tests/integration/README.md)。
+两套 RF 合计 [624,155 项差分](docs/performance/windows/parity.csv)，差异为零。上游解析验收两端各通过 297 项。完整单测首轮两端各有一项时钟断言失败，随后两次完整复测均通过，两端各跳过一项需要 Python 3.13 的测试。详见[已知问题](KNOWN_ISSUES.md)与[上游集成记录](tests/integration/README.md)。
 
-在 12 轮交错对照中，万文件完整解析和校验从原版 2,210 毫秒降到 0.7.1 的 1,123 毫秒。0.6.0 为 1,222 毫秒。0.7.1 与原版各通过 297 项解析验收和 2,463 项上游单测，各跳过 1 项需要 Python 3.13 的测试。详见[速度对照](docs/performance/leaves/paired.csv)。
+在仓库根目录执行 `python -B scripts/check_results.py` 可以离线复算归档数据与图表。运行解析测试和提交改动请参阅[贡献指南](CONTRIBUTING.md)。
 
-16 MiB 低压缩率数据使用 4 MiB 上限后，索引新增工作集从 17.94 降至 4.40 MiB，进程峰值基本不变。Spryker 的预算减半后，每次无编辑刷新仍重建 227 份文件，耗时由 16.18 增至 492.88 毫秒。高频工具建议先保留默认不限额设置。详见[调额对照](docs/performance/leaves/resize.csv)。
+## 许可
 
-- 已有 Python 工具需要读写 RF 模型时，显式替换导入。资源与初始化文件请选各自入口。
-- 扫描海量文本时，先评估是否需要生成完整 AST。原生批量计数只返回数字，不能用于要求语义模型的工作。
-- 需要修改返回对象时，不应共享同一缓存对象。项目没有默认开启缓存或持久化。
-- [兼容性](docs/COMPATIBILITY.md)、[已知限制](KNOWN_ISSUES.md)、[技术决策](DECISIONS.md) 和 [PR 草稿](docs/UPSTREAM_PR.md) 均随仓库维护。
+[Apache-2.0](LICENSE) · [权利声明](NOTICE) · [第三方组件](THIRD_PARTY.md)
 
-适用 [Apache-2.0](LICENSE)。[第三方声明](THIRD_PARTY.md) 和 [NOTICE](NOTICE) 保留权利人信息。项目未经官方背书。
+Robot Framework 是 Robot Framework Foundation 的商标。本项目独立开发，未经官方背书。

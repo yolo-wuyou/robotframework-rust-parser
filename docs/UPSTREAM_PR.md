@@ -16,6 +16,12 @@
 
 ## Evidence from the external prototype
 
+The [0.8.1 report](WINDOWS.zh-CN.md) records [624,155 comparisons](performance/windows/parity.csv) across RF 7.5.1 and the pinned development tree, with no observed differences. This total includes repeated inputs, multiple entry points and cache behavior. The latest [integration checks](../tests/integration/README.md) passed all 297 parsing acceptance cases on each backend. A timer assertion failed on both in the initial full unit run. Two complete repeats passed with one version-specific skip on each backend.
+
+The [public project replay](performance/windows/edits.csv) compares a Python byte cache with a four-reader native index on identical static dependency graphs. It measures the combined tool workflow. The proposed upstream benchmark should separate this workload from single-model parsing and avoid requiring the external index.
+
+### Earlier experiments
+
 The 0.7.1 [validation comparison](performance/leaves/ast.csv) uses the same RF validation rules and all original object types. On Spryker, 128,342 visitor calls were preserved and the measured validation median went from 157.60 ms to 124.75 ms. Full path-to-model timings on this project changed direction across two runs. The measured saving applies to the validation stage. This change relies on the RF 7.5 schema. Consider measuring it separately in the upstream Python visitor with a schema regression test before proposing a public interface change.
 
 The [0.7.0 experiment](BUDGET.zh-CN.md) isolates statement construction, flat block assembly and validation with new objects on every iteration. Its regression tests compare visitor order and ancestor context and exercise validation failures inside nested branches. The bounded workspace cache belongs to the external tool. It can produce additional invalidations when prior source bytes have been evicted.
@@ -33,7 +39,7 @@ On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, t
 
 Version 0.2.0 additionally recognizes assignment targets and selected VAR and RETURN statements. The Python package creates the original RF objects and reuses RF grammar and validation. Pure native token counts are excluded from these numbers. Performance varies by file size and trial order. Memory savings have not reached 20% across the workloads.
 
-## Verification and risks
+## Historical verification and remaining risks
 
 The external 0.4.0 experiment adds an opt-in iterator over complete models. It reuses one local Rayon pool across bounded windows when requested. This is useful for tools that release each model after inspection. The [batch report](BATCHES.zh-CN.md) includes the cost of a plain Python loop and hand-written chunking. Savings compared with retaining a full list do not establish a general memory advantage over the upstream API. The iterator and its Rust dependency are outside the proposed benchmark patch.
 
@@ -43,7 +49,7 @@ The earlier 0.2.1 run used bounded conversion in the public raw tokenizer. In a 
 
 The [0.2.0 external measurements](performance/iterations/paired-iterations.csv) include 12 interleaved trials per implementation. Median path-to-model time changed from 121 to 65 ms on Helsinki and from 2,349 to 977 ms on Spryker, comparing unmodified Python with the prototype. The generated 10,000-file input improved by only 1.21×. The six-way trials report only equal-output token or model workloads. Native count-only figures remain in the independent benchmark archive.
 
-The external prototype passed 327 parsing tests. It matched 99,926 comparisons on 12,491 source files for each of two RF versions, including 20 matching exceptions per version. Batch, multi-section and preloaded-model checks bring the total to 320,372 comparisons. The upstream unit tests use a separate process to redirect imports only in the test runner. The differential runner imports both implementations together. Independent experiments and detailed data are available in this working tree. No claim is made about the full upstream acceptance suite.
+The earlier prototype passed 327 parsing tests. It matched 99,926 comparisons on 12,491 source files for each of two RF versions, including 20 matching exceptions per version. Batch, multi-section and preloaded-model checks bring the total to 320,372 comparisons. The upstream unit tests use a separate process to redirect imports only in the test runner. The differential runner imports both implementations together. Independent experiments and detailed data are available in this working tree. No claim is made about the full upstream acceptance suite.
 
 The [integration runner](../tests/integration/README.md) exercised the full Python unit suite and the parsing acceptance directory in isolated archives. Both backends passed all 297 parsing acceptance tests. The wheel passed 2,463 unit tests with one Python-version skip in each of three runs. The Python control passed initially, then failed TestTimer.test_time_left twice. A separate 100-trial probe reproduced the reference timeout discrepancy after 10 ms sleeps on Windows. These results cover the test adapter. There is no package-level CLI interception.
 

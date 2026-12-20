@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Revised both READMEs around a source build, a two-file example and measured workspace refresh times. CI now checks the examples against the installed wheel.
+- Added contribution and security guidance, bug and pull request templates, and a checklist for publishing source. Parser code, dependencies and the 0.8.1 benchmark inputs are unchanged.
+
 ## 0.8.1 local candidate
 
 - Batched staged parallel reads by actual input length with a bounded prefix per worker. Restored manifest order before handling errors or allocating the staging budget.

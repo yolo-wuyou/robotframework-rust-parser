@@ -9,28 +9,34 @@
 
 ## 复核与打包
 
+首次安装按[中文首页](../README.zh-CN.md)从源码构建，并在仓库根目录运行 `python -B tests/readme_examples.py`。下列命令用于开发复核，假定已激活项目虚拟环境。全新检出没有本机专用的私有安装目录。若刚按首页构建过，请使用不同的输出目录。
+
 ```powershell
-. .\scripts\dev.ps1
+python -m pip install -r requirements-dev.txt
+python -m pip install robotframework==7.5.1
+python -B benchmarks/corpus.py
 rustc -Vv
 cargo fetch --locked
 cargo fmt --check
 cargo clippy --locked --release --all-targets --all-features -- -D warnings
 cargo test --release --locked
-python scripts/notices.py
-python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.8.1
+python scripts/build_wheel.py --out dist/review
+python -m pip install --force-reinstall --no-index --no-deps --find-links dist/review robotframework-rust-parser==0.8.1
+python -B tests/readme_examples.py
 python -B -m pytest -q
 ```
 
 scripts/notices.py 读取 Cargo 元数据生成依赖声明，更新依赖后需检查授权文本。验证发行物时应在新环境安装具体 wheel 及兼容的已发布 RF，确保没有 checkout 的 PYTHONPATH，再运行下列命令并使用未占用的结果名。
 
 ```powershell
-python scripts/verify_wheel.py .\dist\local\robotframework_rust_parser-0.8.1-cp312-cp312-win_amd64.whl .local/package-check.json
+python scripts/verify_wheel.py .\dist\review\robotframework_rust_parser-0.8.1-cp312-cp312-win_amd64.whl .local/package-check.json
 ```
 
 离线构建须事先取得缓存。此机 Cargo 的官方静态下载地址 TLS 握手失败，已按官方索引锁文件逐包校验镜像下载。未在版本库中设置镜像或关闭 TLS。开发时仅本地 Git 提交，未发布制品。
 
-## 交付版校验
+## 本地候选包与历史校验
+
+以下 dist 路径均指构建者本地的交付物。源码检出和公开源码包不包含这些二进制文件。
 
 原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
 

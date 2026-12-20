@@ -1,6 +1,6 @@
 # 0.2.1 中文验收报告
 
-本文保留 0.2.1 的实测结果。后续万文件改造与当前交付请见 [0.3.0 验收](SMALL_FILES.zh-CN.md)。
+本文保留 0.2.1 的实测结果。后续万文件改造见 [0.3.0 验收](SMALL_FILES.zh-CN.md)。当前候选见 [0.8.1 验收](WINDOWS.zh-CN.md)。
 
 **验收结论为兼容性通过，性能目标部分达成。** 两个真实项目在完整模型和原始分词上均达成基础目标。万文件完整建模与多数场景的峰值内存仍有差距。建议先独立开源，另向上游提议小型基准与回归用例。
 
@@ -60,7 +60,7 @@
 
 五轮分别完成 288,772 项比较，每轮零差异。上述覆盖范围内通过率 100%，没有失败用例。每个 RF 版本的 20 个同类同消息异常包含 14 个 VariableError 和 6 个 DataError。一个非 UTF-8 输入无法调用原始 Unicode 入口，保留了所有文件 API 的错误比较。全量差分同时检查位置、类型、错误、对象结构和写回等。原始 differences.jsonl 均保留。固定语料未用于执行 Robot 测试内容。
 
-当前候选为 [0.2.1 的本地未签名 wheel](../results/next/stream/wheel.json)，使用方式见[中文 README](../README.zh-CN.md)和[构建说明](BUILD.md)。仅在 Windows GNU、CPython 3.12 x64 验证。完整上游 utest 与 atest、MSVC、其他 Python 版本、Linux、macOS 和远程 CI 仍未验证。上游生产代码未被修改。
+当时的候选为 [0.2.1 的本地未签名 wheel](../results/next/stream/wheel.json)，使用方式见[中文 README](../README.zh-CN.md)和[构建说明](BUILD.md)。仅在 Windows GNU、CPython 3.12 x64 验证。完整上游 utest 与 atest、MSVC、其他 Python 版本、Linux、macOS 和远程 CI 仍未验证。上游生产代码未被修改。
 
 ## 5. 独立开源还是提交 PR
 

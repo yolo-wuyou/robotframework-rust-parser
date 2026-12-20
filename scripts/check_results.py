@@ -168,6 +168,7 @@ def tables():
 
 def links():
     for path in (*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
+                 *(ROOT / ".github").rglob("*.md"),
                  ROOT / "benchmarks/README.md", ROOT / "tests/integration/README.md"):
         text = path.read_text(encoding="utf8")
         for url in re.findall(r"\]\(([^)]+)\)", text):
