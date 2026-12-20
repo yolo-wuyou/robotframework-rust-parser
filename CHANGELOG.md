@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added fresh-statement AST timing and a reproducible, low-compression working-set benchmark with independent worker processes.
+
 ## 0.6.0 local candidate
 
 - Replaced per-edge path copies with snapshot-local dependency numbers and used compact event codes at the PyO3 boundary.

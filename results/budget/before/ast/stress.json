@@ -1,0 +1,166 @@
+{
+ "dataset": {
+  "files": 1,
+  "bytes": 1050025,
+  "lines": 30002,
+  "sha256": "1d0561bb2534f0256f99912343816a18e5ccb294f5eb131a884cb18956f588f2"
+ },
+ "rows": [
+  {
+   "label": "compact",
+   "trial": 1,
+   "position": 0,
+   "statements": 96248100,
+   "blocks": 7245400,
+   "validate": 30864900,
+   "total": 134358400,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 2,
+   "position": 0,
+   "statements": 91854700,
+   "blocks": 5042700,
+   "validate": 23643500,
+   "total": 120540900,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 3,
+   "position": 0,
+   "statements": 89353400,
+   "blocks": 7120500,
+   "validate": 35989400,
+   "total": 132463300,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 4,
+   "position": 0,
+   "statements": 70908500,
+   "blocks": 4708200,
+   "validate": 24192500,
+   "total": 99809200,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 5,
+   "position": 0,
+   "statements": 73015800,
+   "blocks": 8308700,
+   "validate": 35021300,
+   "total": 116345800,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 6,
+   "position": 0,
+   "statements": 61886100,
+   "blocks": 5288300,
+   "validate": 24614200,
+   "total": 91788600,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 7,
+   "position": 0,
+   "statements": 57228200,
+   "blocks": 4836600,
+   "validate": 27426300,
+   "total": 89491100,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 8,
+   "position": 0,
+   "statements": 78794800,
+   "blocks": 5695200,
+   "validate": 26448500,
+   "total": 110938500,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 9,
+   "position": 0,
+   "statements": 56239800,
+   "blocks": 4590300,
+   "validate": 21376600,
+   "total": 82206700,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 10,
+   "position": 0,
+   "statements": 69280500,
+   "blocks": 5138800,
+   "validate": 20485700,
+   "total": 94905000,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 11,
+   "position": 0,
+   "statements": 91374600,
+   "blocks": 5621800,
+   "validate": 30694200,
+   "total": 127690600,
+   "checksum": [
+    1,
+    30002
+   ]
+  },
+  {
+   "label": "compact",
+   "trial": 12,
+   "position": 0,
+   "statements": 60358800,
+   "blocks": 5141400,
+   "validate": 23104200,
+   "total": 88604400,
+   "checksum": [
+    1,
+    30002
+   ]
+  }
+ ]
+}

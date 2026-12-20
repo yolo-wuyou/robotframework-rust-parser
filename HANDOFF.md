@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 24 已保存 results/budget/before 下的模型与工作集基线。下一步在全新标签 budget 实现并测量 0.7.0。基线重现请使用新的输出路径，运行 benchmarks/small_files.py、ast_cost.py 和 cache_budget.py，参数依次为输出目录与 compact，前者另加 --profile。
+
 当前候选为 **0.6.0**，本地标签 compact。见[验收](docs/COMPACT.zh-CN.md)、[使用说明](README.zh-CN.md)、[内存与延迟复测](benchmarks/README.md)。执行 `. .\scripts\dev.ps1` 选择 .local/install-compact 及固定 RF 源码。wheel 在 dist/compact。用 `python -B scripts/check_results.py` 复核归档。重新构建和实测使用 scripts/round.py 的全新英文标签，不能覆盖 compact 和历史实验。
 
 原始数据分别在 results/next/compact 和 results/compact。常规差分为 509,224 项，补充的连续变更对照为 4,516 项。本轮补充测试另存 results/compact/manifest-pinned 与 manifest-released，后续构建驱动已将它们纳入标准流程。完整单测原版仍因 test_time_left 失败而返回 1，切勿用归档复核代替实时测试。CI 仅本地检查配置。
