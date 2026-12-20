@@ -30,6 +30,7 @@ from robot.utils import FileReader, get_error_message, Source
 
 from . import _native
 from ._native import count_many as count_many
+from .project import FileChange, ProjectIndex
 
 # Interpreter-local immutable references. Token instances are always fresh.
 _factory = _native.Factory(Token)
@@ -52,6 +53,7 @@ __all__ = [
     "get_tokens", "get_resource_tokens", "get_init_tokens",
     "get_model", "get_resource_model", "get_init_model", "get_models",
     "Token", "Tokenizer", "tokenize_many", "count_many", "iter_models",
+    "FileChange", "ProjectIndex",
 ]
 
 

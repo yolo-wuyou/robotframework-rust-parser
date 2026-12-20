@@ -70,6 +70,14 @@ def upstream_suites():
         assert data["suite"] == suite and data["revision"] == env["revisions"]["upstream"][1]
         latest = repeat if name == "units" else data
         assert latest["runner_sha256"] == hashlib.sha256(runner.read_bytes()).hexdigest()
+        # Both the candidate results and the reference timer failure recurred
+        # in the refresh run. Check the complete records, including exit codes.
+        refresh = read(RESULTS / "refresh" / f"{name}.json")
+        build = read(RESULTS / "next/refresh/release/environment.json")
+        hashes = {k: v for k, v in build["extension"].items() if k.endswith("sha256")}
+        assert refresh == dict(latest, extension=hashes)
+        print("0.5.0", name, "archived status by backend:",
+              {backend: result["exit_code"] for backend, result in refresh["runs"].items()})
         assert latest["extension"] == {k: env["extension"][k] for k in ("sha256", "adapter_sha256")}
         assert first["extension"] == env["extension"]
         assert first["dependencies"] == latest["dependencies"]
@@ -134,7 +142,7 @@ def iterations(name, *runs):
     with tempfile.TemporaryDirectory(dir=ROOT / ".local") as work:
         out = Path(work) / name
         report = {"small": "small_report.py", "workers": "worker_report.py",
-                  "batches": "batch_report.py"}.get(name, "iterations.py")
+                  "batches": "batch_report.py", "refresh": "refresh_report.py"}.get(name, "iterations.py")
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
@@ -154,6 +162,7 @@ if __name__ == "__main__":
     iterations("small")
     iterations("workers")
     iterations("batches")
+    iterations("refresh")
     upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

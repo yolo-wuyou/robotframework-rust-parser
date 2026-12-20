@@ -12,7 +12,7 @@ from statistics import median
 import sys
 from time import perf_counter_ns as clock, process_time_ns
 
-from corpus import ROOT, RF, paths, kind, check_ref
+from corpus import DATASETS, ROOT, RF, paths, kind, check_ref
 from measure import metadata, extension_hashes
 
 sys.path.insert(0, str(RF / "src"))
@@ -75,7 +75,7 @@ def measure(out, case, funcs, files, dataset, rounds):
                  for k in cases}, flush=True)
 
 
-def run(out, names, focused, core=False, memory=False):
+def run(out, names, focused, core=False, memory=False, all_sizes=False):
     check_ref("upstream")
     packages = {"python": reference, **{name: load(name) for name in names}}
     out.mkdir(parents=True, exist_ok=False)
@@ -87,7 +87,8 @@ def run(out, names, focused, core=False, memory=False):
     raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
     split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
     if not focused:
-        for ds in (("n10000",) if memory else ("helsinki", "spryker", "n10000", "stress")):
+        datasets = DATASETS if all_sizes else ("helsinki", "spryker", "n10000", "stress")
+        for ds in (("n10000",) if memory else datasets):
             if ds in ("helsinki", "spryker"):
                 check_ref(ds)
             files = paths(ds)
@@ -123,5 +124,8 @@ if __name__ == "__main__":
     group.add_argument("--focused", action="store_true")
     group.add_argument("--core", action="store_true")
     group.add_argument("--memory", action="store_true", help="Build 10,000 models from preloaded Unicode")
+    parser.add_argument("--all-sizes", action="store_true", help="Include 10, 100 and 1000 small files")
     args = parser.parse_args()
-    run(args.out, args.wheels, args.focused, args.core, args.memory)
+    if args.all_sizes and (args.focused or args.memory):
+        parser.error("--all-sizes requires path-to-model or --core measurements")
+    run(args.out, args.wheels, args.focused, args.core, args.memory, args.all_sizes)

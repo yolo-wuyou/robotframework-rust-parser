@@ -54,6 +54,44 @@ for model in iter_models(texts, threads=2, batch_size=32):
 - 读取出错会终止当前批次，之前批次交付的模型仍然有效。建模出错也会终止生成器，可能已经返回了同批次中更早的结果。需要全部成功才处理时请调用 get_models。调用方传入的流由调用方管理，读取会推进流的位置。
 - 如需提前停止，使用 `contextlib.closing(iter_models(...))` 或在 finally 中调用生成器的 close。持有全部返回值会保留对应 AST。显式传入可变 Languages 时保留 RF 跨文件语言状态，外部并发修改由调用者协调。
 
+## 文件级增量解析
+
+`ProjectIndex(*, threads=1, data_only=False, curdir=None, lang=None)` 创建一个进程内索引。配置在创建时确定。threads 为正整数，控制读取与字节比较的并行度。data_only 为布尔值，lang 为单个语言标识字符串或 None，curdir 为字符串或 None。更改配置时请创建新索引。原有单文件 API 仍允许传入 RF Languages 等对象。
+
+`index.update(paths, *, dependencies=None, invalidated=())` 返回一次性生成器。每次传入当前**完整清单**，包括仍未改动的文件。元素为本地普通文件的 Path 或字符串路径。迭代开始时按当前工作目录转为绝对路径，保持路径拼写，不做符号链接解析或大小写折叠。不要把同一个文件通过不同别名重复登记。约定 `__init__.robot` 走 init，扩展名 `.resource` 走 resource，其余走 suite，类型判断忽略大小写。
+
+| FileChange.kind | 触发条件 | FileChange.model |
+|---|---|---|
+| removed | 上次清单有，此次缺席 | None |
+| added | 首次出现，包括同内容的新路径 | 新建的 RF File |
+| modified | 原始字节变化，即使大小和修改时间不变 | 新建的 RF File |
+| invalidated | 依赖集合改变、被显式标记或受依赖变化影响 | 新建的 RF File |
+
+FileChange.path 总是绝对 Path。先按上次成功清单的顺序返回移除项，再按新清单顺序返回其余项。路径改名产生 removed 与 added。仅输入顺序改变时不返回事件，完整消费后会保存新顺序。新增、内容变化优先于失效标记。文件中只有 BOM 或换行改变也会引起重建。删除通知只反映传入清单，不执行磁盘操作。
+
+`dependencies` 是当前完整的“使用者路径到其直接依赖路径序列”映射。例如 A 使用 B，B 使用 C 时传入 `{a: [b], b: [c]}`。三者都要出现在 paths 中。C 改变会使 B 和 A 失效。删除 C 时同时移除 B 到 C 的边，B 的依赖集合变化会使 B 和 A 失效。循环和重复边合法。同一条边的顺序变化不产生事件。每次省略映射表示本次图为空。调用方负责解析导入、目录枚举、外部变量和其他跨文件依赖。对库、配置或不在清单中的依赖变化，可通过 `invalidated=[affected_suite]` 主动重建相关输入。
+
+```python
+from contextlib import closing
+from robotframework_rust_parser import ProjectIndex
+
+index = ProjectIndex(threads=4)
+
+def refresh(paths, graph, previous, invalidated=()):
+    pending = previous.copy()
+    with closing(index.update(paths, dependencies=graph, invalidated=invalidated)) as events:
+        for event in events:
+            if event.kind == "removed":
+                pending.pop(event.path, None)
+            else:
+                pending[event.path] = tuple(type(s).__name__ for s in event.model.sections)
+    return pending
+```
+
+只有消费至 StopIteration 才会提交。提前终止请显式 close 或使用上面的 closing。读取和解码失败、解析异常或提前关闭均保留上一次快照。之前交付的对象和外部副作用无法自动撤销，请暂存派生数据，成功后再替换。RF 模型中的普通语法诊断按原规则保留，不会自动中止。清单内缺失的文件会引发 DataError。重复路径、越界依赖或越界失效项会引发 ValueError。迭代进行期间同一个索引拒绝再次更新和 clear，抛出 RuntimeError。
+
+`len(index)` 和 `index.cached_bytes` 只统计已提交的文件数与原文总字节数，不含路径、依赖边和分配器开销。`index.clear()` 丢弃快照，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。持有的源码字节与工作区大小成正比，不设自动淘汰。若只做一次性解析或无法让整个目录的原文常驻内存，可使用 iter_models。
+
 ## Rust 库
 
 默认 cargo build --release 只构建原生库。rf_parser::statements(&str, bool) 迭代借用切片的逻辑语句，tokenize 收集为 Vec。Kind 包括 Data、Separator、Comment、Continuation、Eol。line 从 1 开始，column 从 0 开始，以 Unicode 码点计数。plain_call 是待上下文确认的候选索引，不能独立用作语义分类结果。ordered_map 保证输入顺序。BatchPool::new(threads) 创建私有 Rayon 池，可反复调用 map 处理独立输入切片。PyO3 通过 python feature 开启。

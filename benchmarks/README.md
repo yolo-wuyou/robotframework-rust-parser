@@ -1,5 +1,31 @@
 # Reproducing the measurements
 
+## 0.5.0 project refresh
+
+Regenerate the committed tables from archived JSON using `python -B benchmarks/refresh_report.py .local/new-refresh-tables`. To check the entire archive, use `python -B scripts/check_results.py`. These checks are independent of live timing and the three source checkouts.
+
+For fresh measurements, prepare the pinned corpora and the two Release installations. In the original development workspace the labels bounded and refresh select 0.4.0 and 0.5.0. Each resolves to .local/install-LABEL with matching extension hashes in results/next/LABEL/release/environment.json. On a new checkout build the corresponding revisions with distinct labels and prepared data. Use unique output basenames for each run. The original installations and local writable fixture copies are excluded from Git.
+
+```powershell
+python -B benchmarks/refresh.py .local/new-control bounded --modes python bounded filter notified
+python -B benchmarks/refresh.py .local/new-current refresh --modes one four filter
+python -B benchmarks/steps.py .local/new-core refresh --core --all-sizes
+python -B benchmarks/steps.py .local/new-focused refresh --focused
+python -B benchmarks/steps.py .local/new-model refresh --all-sizes
+```
+
+Each dataset and mode runs in its own process. We take ten samples of each state. The input is a complete ordered path list. Every hundredth file starting at zero is replaced by a private fixture with a fixed-width A or B test appended. Both variants have identical sizes and modification times. No upstream files are edited. Converting the model to an outline and copying the previous outline dictionary are timed. File enumeration, fixture mutation, explicit GC and final digest checks are outside the timer.
+
+- python and bounded rebuild the full outline with RF and 0.4.0 respectively. The notified control uses 0.4.0 and an externally supplied complete change set. Discovery costs are excluded for this control.
+- filter reads every file in Python, compares exact bytes and uses the selected wheel to rebuild only changed suites. one and four use ProjectIndex with that many readers. All return the same outline for a given variant.
+- cold starts with an empty application index. clean reads an unchanged project. edited processes the opposite variant. OS filesystem caches are uncontrolled. Each worker peak covers all its states and trials. Mode timings are independent and sensitive to scheduling. The driver does not simulate an actual IDE or resource graph.
+
+The committed report verifies all 510 digests and the parsed counts against the RF reference before comparing elapsed times. Preserve a fresh run separately and adjust the report inputs in a separate working copy if comparing new labels. Never overwrite reference archives.
+
+The three steps.py runs provide independent checks of full work without the index. Both implementations execute in the same process, each taking the first position six times in twelve rounds. The core comparison consumes Python Token objects from normalized strings. The model comparison reads files and counts validated sections. The focused tests repeat a single keyword-body pattern 1,000 times in a string. Per-run checksums supplement the full differential tests. Memory peaks come from separate processes in the original measurement driver.
+
+## Original baseline
+
 Use a fresh output directory per run. In the environment described by the root README, run from the repository root.
 
 ```sh

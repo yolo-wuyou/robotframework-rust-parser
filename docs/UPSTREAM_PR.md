@@ -16,6 +16,8 @@
 
 ## Evidence from the external prototype
 
+The separate 0.5.0 [workspace experiment](REFRESH.zh-CN.md) measured the cost of rebuilding an outline after fixed-size edits. For 100 edits among 10,000 generated suites, Python byte filtering with the same parser took 717 ms and a four-reader index took 161 ms. A control with externally known edits using 0.4.0 took 93 ms, excluding detection. These figures apply to repeated work with a prior outline. Keep file selection and caller-owned dependency tracking outside the proposed upstream patch. The external package matched 509,224 differential checks across two RF versions.
+
 On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, the original 0.1.0 ten-trial counterbalanced experiment measured these median path-to-model times. This run also measured the lower-cost Python alternative.
 
 |Corpus|Python|Python dispatch control|Optional native front end|

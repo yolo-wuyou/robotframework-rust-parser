@@ -94,7 +94,8 @@ def run(args, ds, mode):
         if not rust._native.release:
             raise RuntimeError("A Release wheel is required")
         expected = json.loads((args.out / "environment.json").read_text())["extension"]
-        if extension_hashes(rust) != {k: expected[k] for k in ("sha256", "adapter_sha256")}:
+        expected_hashes = {k: v for k, v in expected.items() if k == "sha256" or k.endswith("_sha256")}
+        if extension_hashes(rust) != expected_hashes:
             raise RuntimeError("Worker loaded a different extension or adapter")
         funcs = getters(rust)
         tokenizer = rust.Tokenizer()
@@ -181,8 +182,12 @@ def cold(out, package, repeat):
 
 
 def extension_hashes(rust):
-    return dict(sha256=hashlib.sha256(Path(rust._native.__file__).read_bytes()).hexdigest(),
-                adapter_sha256=hashlib.sha256(Path(rust.__file__).read_bytes()).hexdigest())
+    hashes = dict(sha256=hashlib.sha256(Path(rust._native.__file__).read_bytes()).hexdigest(),
+                  adapter_sha256=hashlib.sha256(Path(rust.__file__).read_bytes()).hexdigest())
+    project = Path(rust.__file__).with_name("project.py")
+    if project.exists():
+        hashes["project_sha256"] = hashlib.sha256(project.read_bytes()).hexdigest()
+    return hashes
 
 
 def main():

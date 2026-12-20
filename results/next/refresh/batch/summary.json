@@ -1,0 +1,17 @@
+{
+  "helsinki": {
+    "files": 51,
+    "comparisons": 408,
+    "mismatches": 0
+  },
+  "spryker": {
+    "files": 1064,
+    "comparisons": 8512,
+    "mismatches": 0
+  },
+  "n10000": {
+    "files": 10000,
+    "comparisons": 80000,
+    "mismatches": 0
+  }
+}

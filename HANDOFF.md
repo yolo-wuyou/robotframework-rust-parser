@@ -1,8 +1,16 @@
 # 后续交接
 
+当前候选为 **0.5.0**。详见[中文验收](docs/REFRESH.zh-CN.md)、[接口语义](docs/API.md)与[基准复现](benchmarks/README.md)。本机执行 `. .\scripts\dev.ps1` 选择 .local/install-refresh 和固定 RF 源码。wheel 在 dist/refresh。校验历史数据、图表和链接用 `python -B scripts/check_results.py`。如需新一轮构建、全量差分与正式测量，使用 `python -B scripts/round.py 新英文标签`，确认已准备本机开发依赖和完整 Git 历史。新标签应以小写英文字母开始。不要重用已有标签。
+
+本轮原始记录在 results/next/refresh 与 results/refresh。新增 99,924 项索引差分，两套 RF 合计 509,224 项。执行上游集成时使用 `--label refresh` 和新输出名。原版 test_time_left 失败导致完整单测对照进程非零，归档验证明确检查这项失败。首次常规测量的中断记录位于 results/next/refresh/release-attempt。
+
+下次优先用真实工具回放变动与依赖失效，评估记录源码字节的内存预算。每次 update 都须传完整清单与依赖图，完整迭代才提交。不能将刷新加速解释为所有路径逐个重建的加速。未验证平台见 KNOWN_ISSUES.md。暂无外发授权。
+
+## 0.4.0 与刷新基线
+
 阶段 20 刷新基线在 results/refresh/reference。复现命令为 `python -B benchmarks/refresh.py .local/refresh-control-new bounded --modes python bounded filter notified`。选择全新、唯一的目录名，私有测试副本放在 .local/refresh 下。前一尝试只留下 metadata。变体生成器不会改动任何上游路径。
 
-最新候选为 **0.4.0**，实测报告见 [批量验收](docs/BATCHES.zh-CN.md)。dist/bounded 是本地未签名 wheel，.local/install-bounded 是本机隔离安装，已由 scripts/dev.ps1 优先选择。新接口见 [API](docs/API.md)。上游集成复跑请改用 `--label bounded`。完整单测的原版计时失败仍会让对照命令非零退出，必须核查失败列表。切勿以归档重建通过替代运行实际测试。
+0.4.0 实测报告见 [批量验收](docs/BATCHES.zh-CN.md)。dist/bounded 是当时的本地未签名 wheel，.local/install-bounded 是本机隔离安装。接口见 [API](docs/API.md)。上游集成复跑该版本请改用 `--label bounded`。完整单测的原版计时失败仍会让对照命令非零退出，必须核查失败列表。切勿以归档重建通过替代运行实际测试。
 
 0.4.0 的 409,300 项差分可由常规轮次、两套跨节、预加载与两套迭代对照复现。新批量测量命令为 `python -B benchmarks/model_batches.py .local/after-new bounded`，复算归档用 `python -B benchmarks/batch_report.py .local/batch-summary-new`。不会覆盖既有目录。建议优先评估调用方增量筛选的正确性与真实收益，特别注意变动的依赖资源和可变模型的归属。
 

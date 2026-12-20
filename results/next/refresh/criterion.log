@@ -1,0 +1,36 @@
+   Compiling robotframework-rust-parser v0.5.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.87s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/b9003bc62a5b3fe5\out\tokenizer-b9003bc62a5b3fe5.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0256 s (12k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [129.86 µs 139.14 µs 153.59 µs]
+                        thrpt:  [180.06 MiB/s 198.77 MiB/s 212.98 MiB/s]
+                 change:
+                        time:   [+28.706% +38.241% +46.923%] (p = 0.00 < 0.05)
+                        thrpt:  [−31.937% −27.662% −22.304%]
+                        Performance has regressed.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0214 s (13k iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [151.89 µs 158.08 µs 166.03 µs]
+                        thrpt:  [178.06 MiB/s 187.01 MiB/s 194.64 MiB/s]
+                 change:
+                        time:   [−1.0747% +2.3050% +5.7156%] (p = 0.19 > 0.05)
+                        thrpt:  [−5.4066% −2.2531% +1.0864%]
+                        No change in performance detected.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high mild
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0293 s (12k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [189.31 µs 198.39 µs 209.78 µs]
+                        thrpt:  [154.56 MiB/s 163.44 MiB/s 171.28 MiB/s]
+                 change:
+                        time:   [+33.320% +39.354% +45.184%] (p = 0.00 < 0.05)
+                        thrpt:  [−31.122% −28.240% −24.993%]
+                        Performance has regressed.
+

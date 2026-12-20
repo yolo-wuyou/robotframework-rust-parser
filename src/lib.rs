@@ -1,6 +1,7 @@
 //! Robot Framework source text to groups of raw tokens.
 #![forbid(unsafe_code)]
 
+pub mod index;
 mod tokenizer;
 pub use tokenizer::{Kind, Statement, Token, plain_call, statements, tokenize};
 mod semantic;

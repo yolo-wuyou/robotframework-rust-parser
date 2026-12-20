@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 local candidate
+
+- Added ProjectIndex and FileChange for explicit workspace refreshes. Rust compares exact source bytes, supports ordered parallel reads, and follows caller-supplied dependencies through cycles.
+- Kept the last committed snapshot across read and decode errors or an early close. Changed inputs yield fresh RF models. The index stores source bytes and dependency information in memory.
+- Verified 509,224 differential comparisons, 510 outline results and 297 upstream parsing acceptance cases. The upstream unit control failed the Windows timer assertion. The candidate passed 2,463 unit tests and both runs skipped one Python-version-specific case.
+- Published measurements in the local archive for three working sets and seven full-parse workloads. Hash checks now cover the additional Python module.
+
 ## Workspace refresh baselines
 
 - Recorded ten rounds of full rebuilding, byte-based Python filtering and caller-supplied changes on three datasets. Verified matching outlines across same-size edits with identical modification times.

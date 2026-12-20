@@ -43,7 +43,10 @@ def main():
         assert z.read(next(n for n in names if n.endswith((".pyd", ".so")))) == Path(
             candidate._native.__file__).read_bytes()
         assert z.read("robotframework_rust_parser/__init__.py") == Path(candidate.__file__).read_bytes()
+        assert z.read("robotframework_rust_parser/project.py") == Path(candidate.__file__).with_name(
+            "project.py").read_bytes()
     assert candidate._native.release
+    assert not list(candidate.ProjectIndex().update([]))
     for prefix, source in [
         ("get_", "*** Test Cases ***\nExample\n    Log    🦀\n"),
         ("get_resource_", "*** Keywords ***\nNew Word\n    Log    hello\n"),

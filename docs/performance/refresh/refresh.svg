@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 688" role="img">
+<title>Workspace outline refresh after fixed-size edits</title>
+<rect width="1200" height="688" fill="#eff4f8"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#182d41">
+<text x="32" y="47" font-size="27" font-weight="bold">Refresh time after editing one file in every 100</text>
+<text x="32" y="79" font-size="17">Windows x64   /   CPython 3.12   /   Release   /   10 trials   /   Median milliseconds per workspace</text>
+<rect x="28" y="102" width="370" height="470" rx="12" fill="white"/>
+<text x="46" y="143" font-size="21" font-weight="bold">Helsinki</text>
+<text x="46" y="187" font-size="16">Full RF rebuild</text>
+<text x="376" y="187" font-size="16" text-anchor="end">146.27</text>
+<rect x="46" y="197" width="315.000" height="19" fill="#59677a" rx="2"/>
+<text x="46" y="253" font-size="16">Full 0.4.0 rebuild</text>
+<text x="376" y="253" font-size="16" text-anchor="end">84.10</text>
+<rect x="46" y="263" width="181.119" height="19" fill="#7c629f" rx="2"/>
+<text x="46" y="319" font-size="16">Python byte filter</text>
+<text x="376" y="319" font-size="16" text-anchor="end">4.42</text>
+<rect x="46" y="329" width="9.521" height="19" fill="#97592c" rx="2"/>
+<text x="46" y="385" font-size="16">Index, 1 reader</text>
+<text x="376" y="385" font-size="16" text-anchor="end">3.28</text>
+<rect x="46" y="395" width="7.072" height="19" fill="#026b64" rx="2"/>
+<text x="46" y="451" font-size="16">Index, 4 readers</text>
+<text x="376" y="451" font-size="16" text-anchor="end">2.16</text>
+<rect x="46" y="461" width="4.651" height="19" fill="#246098" rx="2"/>
+<text x="46" y="517" font-size="16">Known changes only</text>
+<text x="376" y="517" font-size="16" text-anchor="end">1.41</text>
+<rect x="46" y="527" width="3.039" height="19" fill="#727c3a" rx="2"/>
+<rect x="414" y="102" width="370" height="470" rx="12" fill="white"/>
+<text x="432" y="143" font-size="21" font-weight="bold">Spryker</text>
+<text x="432" y="187" font-size="16">Full RF rebuild</text>
+<text x="762" y="187" font-size="16" text-anchor="end">2,689.81</text>
+<rect x="432" y="197" width="315.000" height="19" fill="#59677a" rx="2"/>
+<text x="432" y="253" font-size="16">Full 0.4.0 rebuild</text>
+<text x="762" y="253" font-size="16" text-anchor="end">1,180.85</text>
+<rect x="432" y="263" width="138.288" height="19" fill="#7c629f" rx="2"/>
+<text x="432" y="319" font-size="16">Python byte filter</text>
+<text x="762" y="319" font-size="16" text-anchor="end">135.62</text>
+<rect x="432" y="329" width="15.882" height="19" fill="#97592c" rx="2"/>
+<text x="432" y="385" font-size="16">Index, 1 reader</text>
+<text x="762" y="385" font-size="16" text-anchor="end">104.32</text>
+<rect x="432" y="395" width="12.217" height="19" fill="#026b64" rx="2"/>
+<text x="432" y="451" font-size="16">Index, 4 readers</text>
+<text x="762" y="451" font-size="16" text-anchor="end">53.70</text>
+<rect x="432" y="461" width="6.289" height="19" fill="#246098" rx="2"/>
+<text x="432" y="517" font-size="16">Known changes only</text>
+<text x="762" y="517" font-size="16" text-anchor="end">73.84</text>
+<rect x="432" y="527" width="8.647" height="19" fill="#727c3a" rx="2"/>
+<rect x="800" y="102" width="370" height="470" rx="12" fill="white"/>
+<text x="818" y="143" font-size="21" font-weight="bold">10,000 small suites</text>
+<text x="818" y="187" font-size="16">Full RF rebuild</text>
+<text x="1148" y="187" font-size="16" text-anchor="end">3,040.43</text>
+<rect x="818" y="197" width="315.000" height="19" fill="#59677a" rx="2"/>
+<text x="818" y="253" font-size="16">Full 0.4.0 rebuild</text>
+<text x="1148" y="253" font-size="16" text-anchor="end">2,022.88</text>
+<rect x="818" y="263" width="209.578" height="19" fill="#7c629f" rx="2"/>
+<text x="818" y="319" font-size="16">Python byte filter</text>
+<text x="1148" y="319" font-size="16" text-anchor="end">716.63</text>
+<rect x="818" y="329" width="74.246" height="19" fill="#97592c" rx="2"/>
+<text x="818" y="385" font-size="16">Index, 1 reader</text>
+<text x="1148" y="385" font-size="16" text-anchor="end">458.59</text>
+<rect x="818" y="395" width="47.511" height="19" fill="#026b64" rx="2"/>
+<text x="818" y="451" font-size="16">Index, 4 readers</text>
+<text x="1148" y="451" font-size="16" text-anchor="end">161.27</text>
+<rect x="818" y="461" width="16.708" height="19" fill="#246098" rx="2"/>
+<text x="818" y="517" font-size="16">Known changes only</text>
+<text x="1148" y="517" font-size="16" text-anchor="end">93.25</text>
+<rect x="818" y="527" width="9.661" height="19" fill="#727c3a" rx="2"/>
+<text x="32" y="612" font-size="16">Each panel has its own time scale. All modes produce identical outlines. Workers run separately.</text>
+<text x="32" y="645" font-size="16">The index and Python filter read all inputs. Known changes only assumes a complete list of edits from the caller.</text>
+</g></svg>

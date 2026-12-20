@@ -1,10 +1,76 @@
+use crate::index::{Change, ScanError, Snapshot};
 use crate::{
     BatchPool, Kind, Role, Section, Statement, ordered_map, predict, section_header, statements,
     tokenize,
 };
-use pyo3::exceptions::PyValueError;
+use pyo3::exceptions::{PyException, PyIndexError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::{PyList, PyString};
+use pyo3::types::{PyBytes, PyList, PyString};
+use std::path::PathBuf;
+
+pyo3::create_exception!(_native, ReadFailure, PyException);
+
+#[pyclass(frozen)]
+struct SourceIndex(Snapshot);
+
+type Changes = (SourceIndex, Vec<PathBuf>, Vec<(usize, &'static str)>);
+
+#[pymethods]
+impl SourceIndex {
+    #[new]
+    fn new() -> Self {
+        Self(Snapshot::default())
+    }
+
+    fn __len__(&self) -> usize {
+        self.0.len()
+    }
+
+    #[getter]
+    fn cached_bytes(&self) -> usize {
+        self.0.byte_count()
+    }
+
+    fn content<'py>(&self, py: Python<'py>, index: usize) -> PyResult<Bound<'py, PyBytes>> {
+        let raw = self
+            .0
+            .bytes(index)
+            .ok_or_else(|| PyIndexError::new_err(index))?;
+        Ok(PyBytes::new(py, raw))
+    }
+
+    fn refresh(
+        &self,
+        py: Python<'_>,
+        paths: Vec<PathBuf>,
+        edges: Vec<(usize, usize)>,
+        forced: Vec<usize>,
+        threads: usize,
+    ) -> PyResult<Changes> {
+        let delta = py
+            .detach(|| self.0.scan(paths, &edges, &forced, threads))
+            .map_err(|err| match err {
+                ScanError::Read(i, cause) => ReadFailure::new_err((i, cause.to_string())),
+                ScanError::Invalid(msg) => PyValueError::new_err(msg),
+                ScanError::Pool(msg) => PyValueError::new_err(msg),
+            })?;
+        let events = delta
+            .changed
+            .into_iter()
+            .map(|(i, kind)| {
+                (
+                    i,
+                    match kind {
+                        Change::Added => "added",
+                        Change::Modified => "modified",
+                        Change::Invalidated => "invalidated",
+                    },
+                )
+            })
+            .collect();
+        Ok((Self(delta.next), delta.removed, events))
+    }
+}
 
 // Zero means ordinary RF dispatch. Positive offsets identify indented
 // statements. A negative hint encodes a section at the bitwise inverse offset.
@@ -264,6 +330,8 @@ fn count_many(
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_class::<SourceIndex>()?;
+    module.add("ReadFailure", module.py().get_type::<ReadFailure>())?;
     module.add_class::<Factory>()?;
     module.add_class::<WindowPool>()?;
     module.add_function(wrap_pyfunction!(count_many, module)?)?;

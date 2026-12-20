@@ -69,6 +69,10 @@ def check(run):
             [binary] = [p for p in archive.namelist() if p.endswith((".pyd", ".so"))]
             for member, field in ((binary, "sha256"), ("robotframework_rust_parser/__init__.py", "adapter_sha256")):
                 assert sha256(archive.read(member)).hexdigest() == env["extension"][field]
+            if "project_sha256" in env["extension"]:
+                assert sha256(archive.read("robotframework_rust_parser/project.py")).hexdigest() == (
+                    env["extension"]["project_sha256"]
+                )
     n = native(dest / "native")
     assert read(dest / "inputs.json")["src/tokenizer.rs"] in (dest / "native/sources.txt").read_text()
     for case in ("space", "pipes", "continued"):

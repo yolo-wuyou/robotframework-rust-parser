@@ -1,5 +1,15 @@
 # 性能实验
 
+## 0.5.0 文件级增量解析
+
+在三个工作区每 100 个路径中编辑首个文件。四线程索引与同版 Python 内容筛选均读取所有文件，仅重建变动的模型。Helsinki、Spryker 和合成万文件更新大纲的中位耗时分别由 4.42、135.62、716.63 ms 降至 2.16、53.70、161.27 ms。万文件的进程峰值由 57.86 升至 65.89 MiB。若调用方能可靠提供变化清单，0.4.0 只处理指定的 100 份输入耗时 93.25 ms，未计入变更发现成本。
+
+![三种工作区少量修改后的大纲刷新](docs/performance/refresh/refresh.svg)
+
+关闭索引执行完整建模，同进程交错 12 轮，Helsinki 与 Spryker 加速 1.88 倍与 2.29 倍，万文件为 1.46 倍。交错组分词 7/7、建模 4/7 达到基础目标。按原始 Python 基线另做十轮隔离测量，分词 4/7、建模 3/7 达标，峰值仅单个压力文件降幅超过 20%。两种测试的结果均保留。
+
+[中文验收](docs/REFRESH.zh-CN.md) · [十轮刷新](docs/performance/refresh/refresh.csv) · [交错复核](docs/performance/refresh/paired.csv) · [独立进程](docs/performance/refresh/iterations.csv) · [原生分词](docs/performance/refresh/native.csv) · [复现命令](benchmarks/README.md)
+
 ## 0.4.0 逐个消费模型
 
 [验收报告](docs/BATCHES.zh-CN.md)和[十轮实测 CSV](docs/performance/batches/batches.csv)对比逐文件 Python、完整列表、手动分批和两种迭代模式。Spryker 在单线程迭代时为 1,028.95 ms，相对原版 2.93 倍。万文件在 8 线程、每批 32 个输入时为 1,800.05 ms，相对原版 2.01 倍。峰值与完整列表相比下降 79.79% 和 62.54%，与原版逐文件相比分别变化 −1.01% 和 +4.16%。

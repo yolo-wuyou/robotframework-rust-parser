@@ -2,11 +2,11 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
-[0.4.0 report in Chinese](docs/BATCHES.zh-CN.md) · [Batch memory](docs/performance/batches/memory.svg) · [0.3.0 small-file comparison](docs/SMALL_FILES.zh-CN.md)
+[0.5.0 report in Chinese](docs/REFRESH.zh-CN.md) · [Refresh timings](docs/performance/refresh/refresh.csv) · [Batch memory](docs/BATCHES.zh-CN.md)
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
-Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, canonical section headers, assignment targets, candidate keyword calls, VAR options and RETURN prediction. RF checks context, handles templates and nested control flow, parses blocks and provides validation rules. The optional batch API parallelizes scanning only.
+Rust handles Unicode positions, space and pipe syntax, comments, continuations, logical grouping, canonical section headers, assignment targets, candidate keyword calls, VAR options and RETURN prediction. RF checks context, handles templates and nested control flow, parses blocks and provides validation rules. Batch iterators can parallelize scanning. The optional project index can parallelize file reads and exact comparisons.
 
 ## Install from source
 
@@ -21,11 +21,11 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.4.0
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.5.0
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/bounded in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/refresh in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens
@@ -48,6 +48,35 @@ for suite in iter_models(Path("suites").glob("*.robot"), threads=4, batch_size=3
     print(suite.source, len(suite.sections))
 ```
 
+## Refresh a workspace
+
+Pass the **complete** set of local file paths each time. Missing entries produce removal events. The index compares exact bytes, retains source contents in memory and builds fresh models for changed inputs. Each update commits only on exhaustion. Keep derived results separate and stage their changes before replacing the last successful view.
+
+```python
+from contextlib import closing
+from pathlib import Path
+from robotframework_rust_parser import ProjectIndex
+
+index = ProjectIndex(threads=4)
+
+def refresh(directory, previous):
+    paths = sorted(p for p in Path(directory).rglob("*")
+                   if p.is_file() and p.suffix.lower() in {".robot", ".resource"})
+    pending = previous.copy()
+    with closing(index.update(paths)) as changes:
+        for change in changes:
+            if change.kind == "removed":
+                pending.pop(change.path, None)
+            else:
+                pending[change.path] = len(change.model.sections)
+    return pending
+
+outline = refresh("suites", {})
+outline = refresh("suites", outline)
+```
+
+Pass resolved dependencies as `dependencies={suite: [resource]}` on every update if your derived data depends on other files. The index follows those edges transitively. Import resolution, directory discovery and notifications belong to the caller. The index reads every listed file on every refresh. It does not retain mutable models or provide an on-disk cache. Use iter_models for one-time streaming.
+
 ## Reproduce the verification
 
 ```sh
@@ -62,6 +91,7 @@ python -B tests/upstream.py rust .local/candidate.json
 python -B tests/differential.py .local/comparison
 python -B tests/batch_parity.py .local/batches
 python -B tests/iter_parity.py .local/iter-check
+python -B tests/index_parity.py .local/index-check
 cargo bench --locked --bench tokenizer
 ```
 
@@ -69,7 +99,9 @@ The corpus command downloads the exact public revisions in refs.json, without ru
 
 ## Project status
 
-The 0.4.0 wheel matched 409,300 differential checks and passed all 297 upstream parsing acceptance tests on Windows x64. The full upstream Python unit run passed 2,463 tests with one version-dependent skip on the candidate. The Python control failed a 10 ms timer assertion, so that comparison returned a nonzero exit code. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/BATCHES.zh-CN.md).
+The 0.5.0 wheel matched 509,224 differential checks and passed all 297 upstream parsing acceptance tests on Windows x64. The full upstream Python unit run passed 2,463 tests with one version-dependent skip on the candidate. The Python control failed a 10 ms timer assertion, so that comparison returned a nonzero exit code. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/REFRESH.zh-CN.md).
+
+After 100 edits among 10,000 generated suites, recomputing the outline with a four-reader index took a median 161 ms. A Python byte filter with the same parser took 717 ms. The index also increased peak process memory from 57.86 to 65.89 MiB compared with that filter. [Measurements](docs/performance/refresh/refresh.csv) include first scans and unchanged refreshes.
 
 The prototype uses RF private APIs. The first release candidate needs cross-platform and broader integration testing. See [architecture](docs/ARCHITECTURE.md), [research](docs/RESEARCH.md) and the [local upstream proposal](docs/UPSTREAM_PR.md).
 

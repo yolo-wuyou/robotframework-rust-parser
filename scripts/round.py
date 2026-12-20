@@ -52,7 +52,7 @@ def main(name):
     env["PYTHONPATH"] = os.pathsep.join(map(str, [package, ROOT / ".local/refs/upstream/src"]))
     released = dict(env, RF_TEST_INSTALLED_VERSION="7.5.1",
                     PYTHONPATH=os.pathsep.join(map(str, [package, ROOT / ".local/released"])))
-    inputs = [*Path("src").glob("*.rs"), Path("python/robotframework_rust_parser/__init__.py"),
+    inputs = [*Path("src").glob("*.rs"), *Path("python/robotframework_rust_parser").glob("*.py"),
               Path("Cargo.toml"), Path("Cargo.lock"), Path("pyproject.toml")]
     hashes = {p.as_posix(): sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)}
     (out / "inputs.json").write_text(json.dumps(hashes, indent=2) + "\n")
@@ -72,11 +72,26 @@ def main(name):
             pool.submit(run, [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], env, out / "pytest.log"),
             pool.submit(run, [*PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"], released, out / "pytest-released.log"),
         ]
+        for label, settings in (("pinned", env), ("released", released)):
+            for test, suite in (("iter_parity", "iter"), ("section_matrix", "matrix"),
+                                ("index_parity", "index")):
+                jobs.append(pool.submit(run, [*PY, f"tests/{test}.py", out / f"{suite}-{label}"],
+                                        settings))
+        jobs.append(pool.submit(run, [*PY, "tests/preloaded.py", out / "preloaded"], env))
         for job in jobs:
             job.result()
     for ref in ("pinned", "released"):
         verify(out / ref, (12491, 99926, 20, 0))
     verify(out / "batch", (11115, 88920, 0, 0))
+    for ref in ("pinned", "released"):
+        for name, expected in (("iter", (11116, 44464, 0, 0)),
+                               ("index", (12491, 49962, 2, 0))):
+            folder = out / f"{name}-{ref}"
+            rows = json.loads((folder / "summary.json").read_bytes())["results"].values()
+            totals = tuple(sum(r[key] for r in rows)
+                           for key in ("files", "comparisons", "matching_exceptions", "mismatches"))
+            if totals != expected or (folder / "differences.jsonl").stat().st_size:
+                raise RuntimeError((folder, totals, expected))
     upstream = json.loads((out / "upstream.json").read_text())
     if upstream.pop("total") != 327 or upstream.pop("backend") != "rust" or any(upstream.values()):
         raise RuntimeError(upstream)

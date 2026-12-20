@@ -101,6 +101,8 @@ def main(out, label, suite, installation):
     library = package / PACKAGE
     binary, = [p for p in library.glob("_native.*") if p.suffix in (".so", ".pyd")]
     artifacts = {"sha256": binary, "adapter_sha256": library / "__init__.py"}
+    if (library / "project.py").exists():
+        artifacts["project_sha256"] = library / "project.py"
     hashes = {key: sha256(p.read_bytes()).hexdigest() for key, p in artifacts.items()}
     if label:
         expected = read(ROOT / "results/next" / label / "release/environment.json")["extension"]
