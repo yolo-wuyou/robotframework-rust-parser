@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Recorded the planned repository under the maintainer’s personal GitHub account.
+
 - Credited yolo-wuyou as maintainer and added a private reporting address to [Security](SECURITY.md).
 
 - Revised both READMEs around a source build, a two-file example and measured workspace refresh times. CI now checks the examples against the installed wheel.

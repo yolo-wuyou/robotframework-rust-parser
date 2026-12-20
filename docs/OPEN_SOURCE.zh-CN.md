@@ -8,7 +8,7 @@
 
 - 已有 [Apache-2.0](../LICENSE)、[NOTICE](../NOTICE)、[第三方清单](../THIRD_PARTY.md)及第三方许可文本。示例为项目自带的最小套件。公开语料按 [refs.json](../refs.json) 在本地另行取得。
 - 维护者署名为 **yolo-wuyou**。私密漏洞报告邮箱见[安全政策](../SECURITY.md)。公开源码后，任何人都能看到该地址。普通问题请参阅[贡献指南](../CONTRIBUTING.md)。
-- 早期提交保留项目署名。仓库归属指 GitHub 路径中仓库名之前的个人账号或组织名。创建远端前确认归属、仓库名与要公开的历史。审查待推送分支、提交者信息、跟踪文件和压缩包内容。不要包含虚拟环境、外部项目、私有样本、凭证、临时目录或开发用 wheel。
+- 已选择个人账号 `yolo-wuyou`，预定仓库路径为 `yolo-wuyou/robotframework-rust-parser`。早期提交保留项目署名。对外发布前确认要公开的历史。审查待推送分支、提交者信息、跟踪文件和压缩包内容。不要包含虚拟环境、外部项目、私有样本、凭证、临时目录或开发用 wheel。
 - 运行 `python -B scripts/check_results.py` 复算归档。按首页在新目录构建 Release wheel 后，运行 `python -B tests/readme_examples.py` 验证两种语言的示例。原始性能数据保持不变。
 - 已实测 Windows GNU 和 CPython 3.12.10。其他平台和解释器仍是待验证项。首次远端 CI 完成后，按实际结果更新支持范围。公开源码、发布二进制包和向上游发起 PR 分别决定。
 
