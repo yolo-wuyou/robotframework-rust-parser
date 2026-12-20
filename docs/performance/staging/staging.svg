@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" role="img">
+<title>0.8.0 staging memory bounds and measured cost admission</title>
+<rect width="1120" height="590" fill="#f4f7fa"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#17334b">
+<text x="32" y="46" font-size="27" font-weight="bold">Robot Framework   /   Staging memory and cost admission</text>
+<text x="32" y="76" font-size="16">Windows x64   ·   CPython 3.12.10   ·   Release   ·   12 separate-process trials per mode (4 threads)</text>
+<rect x="22" y="98" width="528" height="414" rx="12" fill="white"/>
+<text x="46" y="134" font-size="21" font-weight="bold">64 MiB manifest, 8 MiB budget</text>
+<text x="46" y="159" font-size="15">Memory-only (gray) vs scratch staging (green), MiB</text>
+<text x="46" y="192" font-size="15">Process peak (clean)</text>
+<rect x="46" y="200" width="380.000" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="212" text-anchor="end" font-size="15">116.30 MiB</text>
+<rect x="46" y="220" width="201.384" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="232" text-anchor="end" font-size="15">61.64 MiB</text>
+<text x="46" y="271" font-size="15">First-event growth (edited)</text>
+<rect x="46" y="279" width="216.757" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="291" text-anchor="end" font-size="15">66.34 MiB</text>
+<rect x="46" y="299" width="29.795" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="311" text-anchor="end" font-size="15">9.12 MiB</text>
+<text x="46" y="350" font-size="15">Mid-scan growth (edited)</text>
+<rect x="46" y="358" width="217.332" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="370" text-anchor="end" font-size="15">66.52 MiB</text>
+<rect x="46" y="378" width="31.154" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="390" text-anchor="end" font-size="15">9.54 MiB</text>
+<text x="46" y="429" font-size="15">Cold peak RSS</text>
+<rect x="46" y="437" width="356.746" height="13" rx="2" fill="#69798e"/>
+<text x="522" y="449" text-anchor="end" font-size="15">109.19 MiB</text>
+<rect x="46" y="457" width="173.230" height="13" rx="2" fill="#00766b"/>
+<text x="522" y="469" text-anchor="end" font-size="15">53.02 MiB</text>
+<rect x="570" y="98" width="528" height="414" rx="12" fill="white"/>
+<text x="594" y="134" font-size="21" font-weight="bold">Half-budget clean refresh</text>
+<text x="594" y="159" font-size="15">Size (gray), cost (teal), cost+scratch (blue), ms</text>
+<text x="594" y="192" font-size="15">Spryker (half cap)</text>
+<rect x="594" y="200" width="380.000" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="212" text-anchor="end" font-size="15">583.86 ms</text>
+<rect x="594" y="220" width="192.732" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="232" text-anchor="end" font-size="15">296.13 ms</text>
+<rect x="594" y="240" width="187.177" height="13" rx="2" fill="#1e66b0"/>
+<text x="1070" y="252" text-anchor="end" font-size="15">287.59 ms</text>
+<text x="594" y="294" font-size="15">1,000 suites (half cap)</text>
+<rect x="594" y="302" width="49.387" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="314" text-anchor="end" font-size="15">75.88 ms</text>
+<rect x="594" y="322" width="46.257" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="334" text-anchor="end" font-size="15">71.07 ms</text>
+<rect x="594" y="342" width="63.377" height="13" rx="2" fill="#1e66b0"/>
+<text x="1070" y="354" text-anchor="end" font-size="15">97.38 ms</text>
+<text x="594" y="396" font-size="15">Helsinki (half cap)</text>
+<rect x="594" y="404" width="26.070" height="13" rx="2" fill="#69798e"/>
+<text x="1070" y="416" text-anchor="end" font-size="15">40.06 ms</text>
+<rect x="594" y="424" width="17.206" height="13" rx="2" fill="#00766b"/>
+<text x="1070" y="436" text-anchor="end" font-size="15">26.44 ms</text>
+<rect x="594" y="444" width="18.042" height="13" rx="2" fill="#1e66b0"/>
+<text x="1070" y="456" text-anchor="end" font-size="15">27.72 ms</text>
+<text x="32" y="549" font-size="16">Lower is better in both panels. Staging cuts heavy-manifest peaks; cost policy halves Spryker limited refreshes.</text>
+</g></svg>

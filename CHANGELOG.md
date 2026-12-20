@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 local candidate
 
+- Added opt-in `staging_dir` scratch storage (`src/index/staging.rs`) and bounded scan windows for `ProjectIndex`, cutting 64 MiB manifest first-event RSS growth by 86.3% and peak RSS by 47.0% while preserving single-read frozen payloads, zero-leak handle cleanup and rollback on errors or early close.
+- Added opt-in `cache_policy="cost"` with per-file model rebuild timing (`rebuild_ns`) and exact 128-bit `ns/byte` admission ranking, cutting Spryker half-budget clean refresh time by 49.3% and Helsinki by 34.0% while keeping default `"size"` untimed.
+- Added `tests/test_staging.py` and `tests/staging_parity.py` (100-cycle oracle replay on both RF versions, 5,322 comparisons, 0 mismatches; 524,222 total comparisons across both RF versions) plus `benchmarks/staging_report.py` and `docs/STAGING.zh-CN.md`.
 - Recorded in-flight working sets on a 64 MiB manifest and timed real RF model rebuilds per input before changing cache admission.
 
 ## 0.7.1 local candidate

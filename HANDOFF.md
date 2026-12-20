@@ -1,8 +1,18 @@
 # 后续交接
 
-阶段 28 以 leaves 为基线完成 benchmarks/working_set.py 的 --control 运行。请勿覆盖 results/staging/before-leaves。下一候选使用新标签 staging，重点检查临时文件的异常回收、冻结输入、预算统计和显式启用的实际成本策略。
+当前本地候选为 **0.8.0**，标签 `staging`。执行 `. .\scripts\dev.ps1` 选择 `.local/install-staging` 及固定 RF 源码。wheel 在 `dist/staging`。先读[0.8.0 中文验收](docs/STAGING.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
 
-当前本地候选为 **0.7.1**，标签 leaves。执行 `. .\scripts\dev.ps1` 选择 .local/install-leaves 及固定 RF 源码。wheel 在 dist/leaves。先读[中文验收](docs/BUDGET.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
+0.8.0 构建与全量差分在 `results/next/staging`，工作集与成本策略实测在 `results/staging/after-staging`（对照基线 `results/staging/before-leaves` 保留未改）。两套 RF 合计 524,222 项差分（含新增 `tests/staging_parity.py` 的 5,322 项），零差异；Rust 23 项、两套 pytest 各 267 项、327 项上游解析单测、上游解析验收两端 297 项和完整单测两端 2,463 项（各 1 项 Python 3.13 跳过）均退出 0。发布或推送均未授权。
+
+复测须使用全新的标签与目录。`scripts/round.py` 会依次构建 Release、运行双版本完整差分（含 `manifest`/`budget`/`staging`）、验证上游解析单测并采集独立进程和原生数据。`working_set.py` 复测请使用新输出目录。
+
+后续优先事项：在真实编辑器会话回放热点导入和编辑轨迹，评估多平台（Linux/macOS/Windows MSVC 与 Python 3.13+）与其余上游 `atest` 目录；若获授权再推进开源发布或上游最小 PR。
+
+## 0.7.1 历史记录
+
+阶段 28 以 leaves 为基线完成 benchmarks/working_set.py 的 --control 运行。请勿覆盖 results/staging/before-leaves。
+
+该阶段本地候选为 **0.7.1**，标签 leaves。wheel 在 dist/leaves。见[0.7.1 中文验收](docs/BUDGET.zh-CN.md)。
 
 0.7.0 的实现为 88d2907，对照归档为 b819ffb，第一轮基线为 7f3e794。0.7.0、0.7.1 的构建与差分分别在 results/next/budget、results/next/leaves。附加实验在 results/budget、results/leaves。均保留原记录。两个版本各完成 518,900 项比较，未发现差异。上游解析验收和完整单测两端均返回 0，每端有一项单测需要 Python 3.13。保留历史时钟失败。CI 仅本地检查配置。
 

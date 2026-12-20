@@ -47,13 +47,15 @@ for p in sorted(packages, key=lambda p: (p["name"], p["version"])):
     parent = Path(p["manifest_path"]).parent
     found = False
     for file in sorted(parent.iterdir()):
-        if file.is_file() and file.name.lower().startswith(("license", "copying", "notice")):
+        # The r-efi package includes the license texts in AUTHORS.
+        if file.is_file() and (file.name.lower().startswith(("license", "copying", "notice"))
+                               or (name == "r-efi" and file.name == "AUTHORS")):
             body = "\n".join(line.rstrip() for line in file.read_text(encoding="utf8").strip().splitlines())
             texts[body].append(f"{name} {version} / {file.name}")
             found = True
     if not found:
         print("Review missing text", name)
-Path("THIRD_PARTY.md").write_text(inventory, encoding="utf8")
-with Path("THIRD_PARTY_LICENSES.txt").open("w", encoding="utf8") as stream:
+Path("THIRD_PARTY.md").write_text(inventory, encoding="utf8", newline="\n")
+with Path("THIRD_PARTY_LICENSES.txt").open("w", encoding="utf8", newline="\n") as stream:
     for text, credits in texts.items():
         stream.write("="*75 + "\n" + "\n".join(credits) + "\n\n" + text + "\n")

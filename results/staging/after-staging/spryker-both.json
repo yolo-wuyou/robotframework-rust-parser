@@ -1,0 +1,871 @@
+{
+ "dataset": {
+  "files": 1064,
+  "bytes": 11332897,
+  "lines": 136411,
+  "sha256": "d94642ecedb551a3bea7f6803df5719ce4284615ec62f86c50a8ea9b13b0b89b"
+ },
+ "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2",
+ "threads": 4,
+ "label": "staging",
+ "mode": "both",
+ "extension": {
+  "sha256": "e3206f15837586b4cd285ce0b6e0c7c60a809d1d98944c1a3c3da29bfc40c05e",
+  "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+  "project_sha256": "0e5ad5807c98921f3fb6737c7a76b5aab3431f05b438dd9ee04640f0a26c6ac2"
+ },
+ "rows": [
+  {
+   "trial": 1,
+   "position": 2,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 916168200,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52011008,
+     "private": 40685568,
+     "peak": 52473856,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 319713200,
+     "parsed": 672,
+     "cap": 1152968,
+     "stored": 1152951,
+     "evicted": 634,
+     "staged": 2636,
+     "rss": 51646464,
+     "private": 40390656,
+     "peak": 52973568,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 302629800,
+     "parsed": 634,
+     "cap": 1152968,
+     "stored": 1152960,
+     "evicted": 642,
+     "staged": 2636,
+     "rss": 52752384,
+     "private": 40652800,
+     "peak": 53903360,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 279129100,
+     "parsed": 642,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54345728,
+     "private": 42151936,
+     "peak": 54452224,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 36713300,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54628352,
+     "private": 42262528,
+     "peak": 55312384,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 1,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1060156500,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52133888,
+     "private": 40460288,
+     "peak": 52396032,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 363223800,
+     "parsed": 662,
+     "cap": 1152968,
+     "stored": 1152941,
+     "evicted": 674,
+     "staged": 2636,
+     "rss": 51961856,
+     "private": 40439808,
+     "peak": 53551104,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 370037700,
+     "parsed": 674,
+     "cap": 1152968,
+     "stored": 1152888,
+     "evicted": 662,
+     "staged": 2636,
+     "rss": 52682752,
+     "private": 41144320,
+     "peak": 54181888,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 320198900,
+     "parsed": 662,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54870016,
+     "private": 42954752,
+     "peak": 55566336,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 42661100,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 55480320,
+     "private": 43253760,
+     "peak": 56205312,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 0,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 879508200,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52023296,
+     "private": 40112128,
+     "peak": 52543488,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 320230100,
+     "parsed": 662,
+     "cap": 1152968,
+     "stored": 1152923,
+     "evicted": 674,
+     "staged": 2636,
+     "rss": 51437568,
+     "private": 39084032,
+     "peak": 53329920,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 321631600,
+     "parsed": 674,
+     "cap": 1152968,
+     "stored": 1152967,
+     "evicted": 662,
+     "staged": 2636,
+     "rss": 52502528,
+     "private": 41328640,
+     "peak": 54067200,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 274781500,
+     "parsed": 662,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54341632,
+     "private": 42221568,
+     "peak": 54509568,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 36909600,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54718464,
+     "private": 42369024,
+     "peak": 55177216,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 2,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 886335900,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 51515392,
+     "private": 39591936,
+     "peak": 52441088,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 314528800,
+     "parsed": 653,
+     "cap": 1152968,
+     "stored": 1152881,
+     "evicted": 641,
+     "staged": 2636,
+     "rss": 51486720,
+     "private": 39698432,
+     "peak": 53682176,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 295230000,
+     "parsed": 641,
+     "cap": 1152968,
+     "stored": 1152945,
+     "evicted": 637,
+     "staged": 2636,
+     "rss": 52789248,
+     "private": 41697280,
+     "peak": 54267904,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 276234800,
+     "parsed": 637,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54165504,
+     "private": 42041344,
+     "peak": 54710272,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 37263100,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54571008,
+     "private": 42205184,
+     "peak": 55631872,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 1,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 920187100,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52592640,
+     "private": 40296448,
+     "peak": 52776960,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 318005700,
+     "parsed": 656,
+     "cap": 1152968,
+     "stored": 1152890,
+     "evicted": 658,
+     "staged": 2636,
+     "rss": 52330496,
+     "private": 40333312,
+     "peak": 53903360,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 309258800,
+     "parsed": 658,
+     "cap": 1152968,
+     "stored": 1152965,
+     "evicted": 646,
+     "staged": 2636,
+     "rss": 52764672,
+     "private": 41144320,
+     "peak": 54566912,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 276488000,
+     "parsed": 646,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 53153792,
+     "private": 40833024,
+     "peak": 54657024,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 36601600,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54976512,
+     "private": 42635264,
+     "peak": 55087104,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 0,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 899144000,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 51630080,
+     "private": 39641088,
+     "peak": 52436992,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 299339900,
+     "parsed": 676,
+     "cap": 1152968,
+     "stored": 1152957,
+     "evicted": 653,
+     "staged": 2636,
+     "rss": 52187136,
+     "private": 40050688,
+     "peak": 53239808,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 295321800,
+     "parsed": 653,
+     "cap": 1152968,
+     "stored": 1152917,
+     "evicted": 648,
+     "staged": 2636,
+     "rss": 52731904,
+     "private": 41144320,
+     "peak": 53944320,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 270942500,
+     "parsed": 648,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54116352,
+     "private": 42041344,
+     "peak": 54697984,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 38645300,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54517760,
+     "private": 42217472,
+     "peak": 55382016,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 2,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 774502400,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 51970048,
+     "private": 40009728,
+     "peak": 52236288,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 266623900,
+     "parsed": 678,
+     "cap": 1152968,
+     "stored": 1152935,
+     "evicted": 677,
+     "staged": 2636,
+     "rss": 51355648,
+     "private": 39034880,
+     "peak": 53420032,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 270648200,
+     "parsed": 677,
+     "cap": 1152968,
+     "stored": 1152899,
+     "evicted": 693,
+     "staged": 2636,
+     "rss": 52822016,
+     "private": 40771584,
+     "peak": 54071296,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 225696200,
+     "parsed": 693,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54030336,
+     "private": 42082304,
+     "peak": 54542336,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 32412200,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54665216,
+     "private": 42459136,
+     "peak": 55009280,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 1,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 790626200,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52039680,
+     "private": 39964672,
+     "peak": 52191232,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 273196500,
+     "parsed": 663,
+     "cap": 1152968,
+     "stored": 1152960,
+     "evicted": 678,
+     "staged": 2636,
+     "rss": 52379648,
+     "private": 40300544,
+     "peak": 53669888,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 270553600,
+     "parsed": 678,
+     "cap": 1152968,
+     "stored": 1152920,
+     "evicted": 682,
+     "staged": 2636,
+     "rss": 51441664,
+     "private": 39227392,
+     "peak": 54226944,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 236117100,
+     "parsed": 682,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54161408,
+     "private": 41840640,
+     "peak": 54226944,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 34066800,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54452224,
+     "private": 42131456,
+     "peak": 55193600,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 0,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 765115100,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52199424,
+     "private": 40292352,
+     "peak": 52727808,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 258228000,
+     "parsed": 676,
+     "cap": 1152968,
+     "stored": 1152924,
+     "evicted": 674,
+     "staged": 2636,
+     "rss": 51351552,
+     "private": 39104512,
+     "peak": 53239808,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 264378100,
+     "parsed": 674,
+     "cap": 1152968,
+     "stored": 1152938,
+     "evicted": 676,
+     "staged": 2636,
+     "rss": 52568064,
+     "private": 40726528,
+     "peak": 53952512,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 219748300,
+     "parsed": 676,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54124544,
+     "private": 42639360,
+     "peak": 54865920,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 29993700,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54530048,
+     "private": 42172416,
+     "peak": 54865920,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 2,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 801530500,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52400128,
+     "private": 40583168,
+     "peak": 52584448,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 269486400,
+     "parsed": 659,
+     "cap": 1152968,
+     "stored": 1152912,
+     "evicted": 657,
+     "staged": 2636,
+     "rss": 52580352,
+     "private": 40501248,
+     "peak": 53616640,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 274638200,
+     "parsed": 657,
+     "cap": 1152968,
+     "stored": 1152891,
+     "evicted": 646,
+     "staged": 2636,
+     "rss": 52969472,
+     "private": 40996864,
+     "peak": 54218752,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 279907800,
+     "parsed": 646,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54812672,
+     "private": 42672128,
+     "peak": 54812672,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 28586900,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54243328,
+     "private": 42016768,
+     "peak": 55844864,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 1,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 978038300,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52858880,
+     "private": 40804352,
+     "peak": 52989952,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 275848500,
+     "parsed": 677,
+     "cap": 1152968,
+     "stored": 1152916,
+     "evicted": 675,
+     "staged": 2636,
+     "rss": 52207616,
+     "private": 40882176,
+     "peak": 53723136,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 273737700,
+     "parsed": 675,
+     "cap": 1152968,
+     "stored": 1152966,
+     "evicted": 663,
+     "staged": 5956,
+     "rss": 52879360,
+     "private": 41103360,
+     "peak": 54390784,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 241183100,
+     "parsed": 663,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54689792,
+     "private": 42516480,
+     "peak": 54689792,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 30181400,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54341632,
+     "private": 42078208,
+     "peak": 55574528,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  },
+  {
+   "trial": 12,
+   "position": 0,
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 782960900,
+     "parsed": 1064,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 52248576,
+     "private": 40513536,
+     "peak": 52477952,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "limited",
+     "elapsed_ns": 272364000,
+     "parsed": 683,
+     "cap": 1152968,
+     "stored": 1152945,
+     "evicted": 677,
+     "staged": 2636,
+     "rss": 52170752,
+     "private": 40787968,
+     "peak": 53608448,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "again",
+     "elapsed_ns": 287175300,
+     "parsed": 677,
+     "cap": 1152968,
+     "stored": 1152963,
+     "evicted": 668,
+     "staged": 2636,
+     "rss": 52502528,
+     "private": 40194048,
+     "peak": 54833152,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "refill",
+     "elapsed_ns": 242856300,
+     "parsed": 668,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 54939648,
+     "private": 43020288,
+     "peak": 54939648,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    },
+    {
+     "state": "restored",
+     "elapsed_ns": 30323500,
+     "parsed": 0,
+     "cap": null,
+     "stored": 2305936,
+     "evicted": 0,
+     "staged": 0,
+     "rss": 55357440,
+     "private": 43204608,
+     "peak": 55463936,
+     "digest": "80c8eb00802e7ca931f65eb59e38a958ea31edbe5146e36974bfd7416b09e2c2"
+    }
+   ]
+  }
+ ]
+}

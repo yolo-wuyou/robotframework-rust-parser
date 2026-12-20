@@ -1,0 +1,9 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+leaves,space,145.045,144.516,124.707,1.1588
+leaves,pipes,180.77,192.861,150.338,1.2828
+leaves,continued,221.372,223.376,140.723,1.5873
+leaves,long_chain,506.627,519.402,331.188,1.5683
+staging,space,173.615,170.037,165.909,1.0249
+staging,pipes,196.69,214.786,164.571,1.3051
+staging,continued,248.18,245.96,161.034,1.5274
+staging,long_chain,564.981,568.215,343.431,1.6545

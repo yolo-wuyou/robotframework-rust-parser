@@ -52,7 +52,7 @@ def main(name):
     env["PYTHONPATH"] = os.pathsep.join(map(str, [package, ROOT / ".local/refs/upstream/src"]))
     released = dict(env, RF_TEST_INSTALLED_VERSION="7.5.1",
                     PYTHONPATH=os.pathsep.join(map(str, [package, ROOT / ".local/released"])))
-    inputs = [*Path("src").glob("*.rs"), *Path("python/robotframework_rust_parser").glob("*.py"),
+    inputs = [*Path("src").rglob("*.rs"), *Path("python/robotframework_rust_parser").glob("*.py"),
               Path("Cargo.toml"), Path("Cargo.lock"), Path("pyproject.toml")]
     hashes = {p.as_posix(): sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)}
     (out / "inputs.json").write_text(json.dumps(hashes, indent=2) + "\n")
@@ -77,7 +77,7 @@ def main(name):
                                 ("index_parity", "index")):
                 jobs.append(pool.submit(run, [*PY, f"tests/{test}.py", out / f"{suite}-{label}"],
                                         settings))
-            for suite in ("manifest", "budget"):
+            for suite in ("manifest", "budget", "staging"):
                 jobs.append(pool.submit(run, [*PY, f"tests/{suite}_parity.py", out / f"{suite}-{label}",
                                               "--threads", "1" if label == "pinned" else "4"], settings))
         jobs.append(pool.submit(run, [*PY, "tests/preloaded.py", out / "preloaded"], env))
@@ -87,7 +87,7 @@ def main(name):
         verify(out / ref, (12491, 99926, 20, 0))
     verify(out / "batch", (11115, 88920, 0, 0))
     for ref in ("pinned", "released"):
-        for kind in ("manifest", "budget"):
+        for kind in ("manifest", "budget", "staging"):
             manifest = out / f"{kind}-{ref}"
             summary = json.loads((manifest / "summary.json").read_bytes())
             if (summary["cycles"] != 100 or summary["mismatches"] or

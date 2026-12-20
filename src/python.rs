@@ -1,3 +1,4 @@
+use crate::index::staging::Stage;
 use crate::index::{Change, ScanError, Snapshot};
 use crate::{
     BatchPool, Kind, Role, Section, Statement, ordered_map, predict, section_header, statements,
@@ -10,49 +11,107 @@ use std::path::PathBuf;
 
 pyo3::create_exception!(_native, ReadFailure, PyException);
 
+impl From<ScanError> for PyErr {
+    fn from(err: ScanError) -> Self {
+        match err {
+            ScanError::Read(i, cause) => ReadFailure::new_err((i, cause.to_string())),
+            ScanError::Invalid(msg) => PyValueError::new_err(msg),
+            ScanError::Pool(msg) => PyValueError::new_err(msg),
+        }
+    }
+}
+
 #[pyclass]
-struct SourceIndex(Snapshot);
+struct SourceIndex {
+    snapshot: Snapshot,
+    stage: Option<Stage>,
+    staged_bytes: u64,
+}
 
 type Changes = (SourceIndex, Vec<PathBuf>, Vec<u8>);
 
 #[pymethods]
 impl SourceIndex {
     #[new]
-    fn new() -> Self {
-        Self(Snapshot::default())
+    #[pyo3(signature=(timed=false))]
+    fn new(timed: bool) -> Self {
+        Self {
+            snapshot: Snapshot::with_timing(timed),
+            stage: None,
+            staged_bytes: 0,
+        }
     }
 
     fn __len__(&self) -> usize {
-        self.0.len()
+        self.snapshot.len()
     }
 
     #[getter]
     fn cached_bytes(&self) -> usize {
-        self.0.byte_count()
+        self.snapshot.byte_count()
     }
 
     #[getter]
     fn stored_bytes(&self) -> usize {
-        self.0.stored_bytes()
+        self.snapshot.stored_bytes()
+    }
+
+    #[getter]
+    fn staged_bytes(&self) -> u64 {
+        self.staged_bytes
+    }
+
+    #[getter]
+    fn rebuild_ns(&self) -> Vec<u64> {
+        self.snapshot.measurements().to_vec()
+    }
+
+    fn record(&mut self, index: usize, ns: u64) -> PyResult<()> {
+        self.snapshot
+            .record(index, ns)
+            .ok_or_else(|| PyIndexError::new_err(index))
     }
 
     #[getter]
     fn evicted_files(&self) -> usize {
-        self.0.evicted_files()
+        self.snapshot.evicted_files()
     }
 
     fn trim(&mut self, max_bytes: usize) {
-        self.0.trim(max_bytes);
+        self.snapshot.trim(max_bytes);
     }
 
-    fn content<'py>(&self, py: Python<'py>, index: usize) -> PyResult<Bound<'py, PyBytes>> {
-        let raw = self
-            .0
-            .content(index)
+    fn finish(&mut self, py: Python<'_>, max_bytes: usize) -> PyResult<()> {
+        if let Some(stage) = self.stage.take() {
+            let size = stage.written();
+            py.detach(|| stage.finish(&mut self.snapshot, max_bytes))?;
+            self.staged_bytes = size;
+        } else {
+            self.snapshot.trim(max_bytes);
+        }
+        Ok(())
+    }
+
+    fn discard(&mut self) {
+        // Python exceptions can retain their traceback (including pending).
+        // Explicitly release the handle and buffers before propagating them.
+        self.stage = None;
+        self.snapshot = Snapshot::default();
+    }
+
+    fn content<'py>(&mut self, py: Python<'py>, index: usize) -> PyResult<Bound<'py, PyBytes>> {
+        if let Some(raw) = self.snapshot.content(index) {
+            return Ok(PyBytes::new(py, &raw));
+        }
+        let stage = self
+            .stage
+            .as_mut()
             .ok_or_else(|| PyIndexError::new_err(index))?;
+        let raw = py.detach(|| stage.replay(&self.snapshot, index))?;
         Ok(PyBytes::new(py, &raw))
     }
 
+    #[pyo3(signature=(paths, edges, forced, threads, staging=None))]
     fn refresh(
         &self,
         py: Python<'_>,
@@ -60,17 +119,25 @@ impl SourceIndex {
         edges: Vec<Vec<usize>>,
         forced: Vec<usize>,
         threads: usize,
+        staging: Option<(PathBuf, usize)>,
     ) -> PyResult<Changes> {
-        let delta = py
-            .detach(|| {
-                self.0
-                    .scan_graph(paths, edges, &forced, threads, |p| std::fs::read(p))
-            })
-            .map_err(|err| match err {
-                ScanError::Read(i, cause) => ReadFailure::new_err((i, cause.to_string())),
-                ScanError::Invalid(msg) => PyValueError::new_err(msg),
-                ScanError::Pool(msg) => PyValueError::new_err(msg),
-            })?;
+        let mut stage = staging.map(|(dir, cap)| Stage::new(dir, cap));
+        let delta = py.detach(|| {
+            let read = |p: &std::path::Path| std::fs::read(p);
+            match &mut stage {
+                Some(storage) => self.snapshot.scan_graph::<PyErr>(
+                    paths,
+                    edges,
+                    &forced,
+                    threads,
+                    read,
+                    Some(&mut |i, payload| Ok(storage.capture(i, payload)?)),
+                ),
+                None => self
+                    .snapshot
+                    .scan_graph::<PyErr>(paths, edges, &forced, threads, read, None),
+            }
+        })?;
         let mut events = if delta.changed.is_empty() {
             Vec::new()
         } else {
@@ -83,7 +150,15 @@ impl SourceIndex {
                 Change::Invalidated => 3,
             };
         }
-        Ok((Self(delta.next), delta.removed, events))
+        Ok((
+            Self {
+                snapshot: delta.next,
+                stage,
+                staged_bytes: 0,
+            },
+            delta.removed,
+            events,
+        ))
     }
 }
 

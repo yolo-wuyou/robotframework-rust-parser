@@ -56,7 +56,7 @@ for model in iter_models(texts, threads=2, batch_size=32):
 
 ## 文件级增量解析
 
-`ProjectIndex(*, threads=1, data_only=False, curdir=None, lang=None, max_cache_bytes=None)` 创建一个进程内索引。threads 为正整数，控制读取与字节比较的并行度。data_only 为布尔值，lang 为单个语言标识字符串或 None，curdir 为字符串或 None。预算可以随时在两次更新之间修改。更改其他配置时请创建新索引。原有单文件 API 仍允许传入 RF Languages 等对象。
+`ProjectIndex(*, threads=1, data_only=False, curdir=None, lang=None, max_cache_bytes=None, cache_policy="size", staging_dir=None)` 创建一个进程内索引。threads 为正整数，控制读取与字节比较的并行度。data_only 为布尔值，lang 为单个语言标识字符串或 None，curdir 为字符串或 None。`cache_policy` 接受 `"size"`（默认，不计时）或 `"cost"`（按实测重建耗时/编码字节择优）。`staging_dir` 接受显式目录路径或 `None`（默认纯内存）。预算可以随时在两次更新之间修改。更改其他配置时请创建新索引。原有单文件 API 仍允许传入 RF Languages 等对象。
 
 `index.update(paths, *, dependencies=None, invalidated=())` 返回一次性生成器。每次传入当前**完整清单**，包括仍未改动的文件。元素为本地普通文件的 Path 或字符串路径。迭代开始时按当前工作目录转为绝对路径，保持路径拼写，不做符号链接解析或大小写折叠。不要把同一个文件通过不同别名重复登记。约定 `__init__.robot` 走 init，扩展名 `.resource` 走 resource，其余走 suite，类型判断忽略大小写。
 
@@ -100,12 +100,16 @@ def refresh(paths, graph, previous, invalidated=()):
 | `index.cached_bytes` | 整份清单的原文总长度，包含被淘汰输入 |
 | `index.stored_bytes` | 实际保留的编码载荷长度，有预算时不超过上限 |
 | `index.evicted_files` | 当前没有可比原文的文件数，每次提交重算 |
+| `index.cache_policy` | 当前淘汰策略：`"size"` 或 `"cost"` |
+| `index.staging_dir` | 显式暂存目录的绝对 `Path`，或 `None` |
+| `index.staged_bytes` | 上一次已提交更新写入临时文件的编码字节数 |
+| `index.rebuild_ns` | 已提交清单顺序下的最近建模耗时（纳秒元组）；`"size"` 模式下为空元组 |
 
 只有 max_cache_bytes 可写。例如 `index.max_cache_bytes = 4 * 1024**2` 会立即缩减现有快照。调高上限或恢复 None 后，下次完整扫描可重新填充缓存。更新未结束时属性仍指向上一次提交，修改预算会抛出 RuntimeError。
 
-优先保留直接使用者多的文件，然后优先较短的编码载荷，再按清单顺序。跳过放不下的文件，继续尝试后面的输入。保留路径和依赖图。下次扫描时，已淘汰输入即使没有改动，也需要重建并使其使用者传递失效。请处理所有非 removed 事件。相同时间戳或相同长度均不足以判断命中。
+默认 `"size"` 策略优先保留直接使用者多的文件，然后优先较短的编码载荷，再按清单顺序。0.8.0 起显式设置 `cache_policy="cost"` 时，在直接使用者数量之后按实测建模耗时与编码字节之比（精确 128 位整数交叉乘积）降序排列，再按编码字节和清单顺序决胜；计时仅覆盖单文件建模，不含临时文件 I/O 和调用方消费耗时。跳过放不下的文件，继续尝试后面的输入。保留路径和依赖图。下次扫描时，已淘汰输入即使没有改动，也需要重建并使其使用者传递失效。请处理所有非 removed 事件。相同时间戳或相同长度均不足以判断命中。
 
-更新会暂存本轮完整输入，从而避免为生成事件再次打开文件。未提交的输入、路径、依赖边、解压缓冲、分配器和调用方持有的模型均不计入预算。实际峰值仍需测量。
+未设置 `staging_dir` 或预算为 `None` 时，更新会暂存本轮完整输入，从而避免为生成事件再次打开文件。0.8.0 起同时设置 `staging_dir` 与有限 `max_cache_bytes` 时，并发扫描窗口收缩为 `threads`，超出预算的新读编码载荷写入该目录下的匿名临时文件；事件交付仍基于本轮冻结载荷，不重开源文件，提交、提前关闭或异常时均立即关闭并回收临时文件。未提交的输入、路径、依赖边、解压缓冲、分配器和调用方持有的模型均不计入预算。实际峰值仍需测量。
 
 `index.clear()` 丢弃快照，保留预算设置，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。只需一次性解析时可使用 iter_models。
 

@@ -3,11 +3,13 @@
 use lz4_flex::block;
 use rayon::prelude::*;
 use std::borrow::Cow;
-use std::cmp::Reverse;
 use std::collections::{HashMap, VecDeque};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
+
+#[cfg(any(test, feature = "python"))]
+pub(crate) mod staging;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub enum Change {
@@ -28,7 +30,7 @@ const ABSENT: usize = usize::MAX;
 
 // Only bytes produced in this process are decompressed. No external frames
 // or sizes are accepted. Small or weakly compressible sources stay verbatim.
-struct Packed {
+pub(crate) struct Packed {
     data: Box<[u8]>,
     size: usize,
     // A Rust caller may ask for a borrowed slice with the snapshot lifetime.
@@ -42,7 +44,7 @@ impl Packed {
     }
 }
 
-enum Payload {
+pub(crate) enum Payload {
     Raw(Box<[u8]>),
     Compressed(Box<Packed>),
 }
@@ -98,6 +100,8 @@ impl Payload {
         }
     }
 }
+
+type Spill<'a, E> = dyn FnMut(usize, &Payload) -> Result<bool, E> + 'a;
 
 struct Entry {
     path: Box<Path>,
@@ -179,6 +183,7 @@ pub struct Snapshot {
     byte_count: usize,
     stored_bytes: usize,
     evicted_files: usize,
+    rebuild_ns: Option<Vec<u64>>,
     graph: Graph,
 }
 
@@ -189,6 +194,25 @@ pub struct Refresh {
 }
 
 impl Snapshot {
+    #[cfg(any(test, feature = "python"))]
+    pub(crate) fn with_timing(timed: bool) -> Self {
+        Self {
+            rebuild_ns: timed.then(Vec::new),
+            ..Self::default()
+        }
+    }
+
+    #[cfg(any(test, feature = "python"))]
+    pub(crate) fn measurements(&self) -> &[u64] {
+        self.rebuild_ns.as_deref().unwrap_or_default()
+    }
+
+    #[cfg(any(test, feature = "python"))]
+    pub(crate) fn record(&mut self, index: usize, ns: u64) -> Option<()> {
+        *self.rebuild_ns.as_mut()?.get_mut(index)? = ns.max(1);
+        Some(())
+    }
+
     pub fn len(&self) -> usize {
         self.entries.len()
     }
@@ -215,34 +239,63 @@ impl Snapshot {
     /// Apply after consuming Refresh events. The next scan will invalidate
     /// same-size misses, even for a byte-identical file. No disk spill.
     pub fn trim(&mut self, limit: usize) {
-        if self.stored_bytes <= limit {
-            return;
+        if self.stored_bytes > limit {
+            self.select(limit, |_| None);
         }
+    }
+
+    // Rank all available inputs, including those staged outside RAM. The
+    // empty payload is always a hit and does not participate in division.
+    fn select(&mut self, limit: usize, staged: impl Fn(usize) -> Option<usize>) -> Vec<bool> {
         let mut users = vec![0usize; self.len()];
         for row in &self.graph.0 {
             for &target in row {
                 users[target] += 1;
             }
         }
-        // Prefer shared dependencies, then smaller payloads. The final index
-        // also makes ties independent of Rayon scheduling and hash iteration.
-        let mut order: Vec<_> = self
-            .entries
-            .iter()
-            .enumerate()
-            .filter_map(|(i, entry)| Some((Reverse(users[i]), entry.bytes.as_ref()?.stored(), i)))
-            .collect();
-        order.sort_unstable();
+        let mut order = Vec::with_capacity(self.len());
+        let mut keep = vec![false; self.len()];
+        for (i, entry) in self.entries.iter().enumerate() {
+            let size = entry
+                .bytes
+                .as_ref()
+                .map(|p| p.stored())
+                .or_else(|| staged(i));
+            if let Some(bytes) = size {
+                if bytes == 0 {
+                    keep[i] = true;
+                } else if bytes <= limit {
+                    order.push((i, bytes));
+                }
+            }
+        }
+        // Compare measured ns/byte as exact integer cross-products. With no
+        // timings the order is identical to 0.7: fanout, size, position.
+        order.sort_unstable_by(|&(i, a), &(j, b)| {
+            users[j]
+                .cmp(&users[i])
+                .then_with(|| match &self.rebuild_ns {
+                    Some(t) => (u128::from(t[j]) * a as u128).cmp(&(u128::from(t[i]) * b as u128)),
+                    None => std::cmp::Ordering::Equal,
+                })
+                .then(a.cmp(&b))
+                .then(i.cmp(&j))
+        });
         let mut remaining = limit;
-        for (_, cost, i) in order {
+        for (i, cost) in order {
             if cost <= remaining {
                 remaining -= cost;
-            } else {
-                self.entries[i].bytes = None;
-                self.stored_bytes -= cost;
+                keep[i] = true;
+            }
+        }
+        // Drop all unselected residents first, before loading staged winners.
+        for (entry, &retain) in self.entries.iter_mut().zip(&keep) {
+            if !retain && let Some(payload) = entry.bytes.take() {
+                self.stored_bytes -= payload.stored();
                 self.evicted_files += 1;
             }
         }
+        keep
     }
 
     /// Access without retaining a second copy of a compressed file.
@@ -287,25 +340,26 @@ impl Snapshot {
             }
             rows[user].push(dependency);
         }
-        self.scan_graph(paths, rows, forced, threads, read)
+        self.scan_graph(paths, rows, forced, threads, read, None)
     }
 
-    pub(crate) fn scan_graph(
+    pub(crate) fn scan_graph<E: From<ScanError>>(
         &self,
         paths: Vec<PathBuf>,
         rows: Vec<Vec<usize>>,
         forced: &[usize],
         threads: usize,
         read: impl Fn(&Path) -> io::Result<Vec<u8>> + Sync,
-    ) -> Result<Refresh, ScanError> {
+        mut spill: Option<&mut Spill<'_, E>>,
+    ) -> Result<Refresh, E> {
         if threads == 0 {
-            return Err(ScanError::Invalid("threads must be positive"));
+            return Err(ScanError::Invalid("threads must be positive").into());
         }
         let n = paths.len();
         let mut current = HashMap::with_capacity(n);
         for (i, path) in paths.iter().enumerate() {
             if current.insert(path.as_path(), i).is_some() {
-                return Err(ScanError::Invalid("duplicate path in manifest"));
+                return Err(ScanError::Invalid("duplicate path in manifest").into());
             }
         }
         let mut removed = Vec::new();
@@ -322,7 +376,7 @@ impl Snapshot {
         let mut changes = vec![None; n];
         for &i in forced {
             if i >= n {
-                return Err(ScanError::Invalid("invalidation outside manifest"));
+                return Err(ScanError::Invalid("invalidation outside manifest").into());
             }
             changes[i] = Some(Change::Invalidated);
         }
@@ -331,10 +385,14 @@ impl Snapshot {
             let raw = read(&path)?;
             let size = raw.len();
             let old = self.entries.get(previous[i]);
-            let (bytes, change) = match old.and_then(|entry| entry.bytes.as_ref()) {
+            let (bytes, change, fresh) = match old.and_then(|entry| entry.bytes.as_ref()) {
                 Some(payload) if payload.matches(&raw) => {
                     let invalid = graph.changed(i, &self.graph, &previous);
-                    (Arc::clone(payload), invalid.then_some(Change::Invalidated))
+                    (
+                        Arc::clone(payload),
+                        invalid.then_some(Change::Invalidated),
+                        false,
+                    )
                 }
                 _ => {
                     let reason = match old {
@@ -344,42 +402,91 @@ impl Snapshot {
                         }
                         Some(_) => Change::Modified,
                     };
-                    (Arc::new(Payload::new(raw)), Some(reason))
+                    (Arc::new(Payload::new(raw)), Some(reason), true)
                 }
             };
-            let stored = bytes.stored();
-            Ok::<_, io::Error>((
-                Entry {
-                    path: path.into_boxed_path(),
-                    size,
-                    bytes: Some(bytes),
-                },
-                stored,
-                change,
-            ))
-        };
-        // Keep all errors in manifest order, regardless of I/O completion order.
-        let reads: Vec<_> = if threads == 1 || n < 2 {
-            paths.into_iter().enumerate().map(read_one).collect()
-        } else {
-            let pool = rayon::ThreadPoolBuilder::new()
-                .num_threads(threads.min(n))
-                .build()
-                .map_err(|e| ScanError::Pool(e.to_string()))?;
-            pool.install(|| paths.into_par_iter().enumerate().map(read_one).collect())
+            Ok::<_, io::Error>((path, size, bytes, change, fresh))
         };
         let mut entries = Vec::with_capacity(n);
         let mut byte_count = 0;
         let mut stored_bytes = 0;
-        for (i, result) in reads.into_iter().enumerate() {
-            let (entry, stored, kind) = result.map_err(|e| ScanError::Read(i, e))?;
+        let mut evicted_files = 0;
+        let staging = spill.is_some();
+        let mut accept = |result: io::Result<_>| -> Result<(), E> {
+            let i = entries.len();
+            let (path, size, bytes, kind, fresh): (
+                PathBuf,
+                usize,
+                Arc<Payload>,
+                Option<Change>,
+                bool,
+            ) = result.map_err(|err| ScanError::Read(i, err))?;
             if kind.is_some() {
                 changes[i] = kind;
             }
-            byte_count += entry.size;
-            stored_bytes += stored;
-            entries.push(entry);
+            byte_count += size;
+            // Reused Arc payloads belong to the previous committed budget. Never
+            // duplicate them in scratch storage, even on forced invalidation.
+            let staged = match spill.as_mut() {
+                Some(store) if fresh => store(i, &bytes)?,
+                _ => false,
+            };
+            let bytes = if staged {
+                evicted_files += 1;
+                None
+            } else {
+                stored_bytes += bytes.stored();
+                Some(bytes)
+            };
+            entries.push(Entry {
+                path: path.into_boxed_path(),
+                size,
+                bytes,
+            });
+            Ok(())
+        };
+        // Drain results in manifest order. A late I/O error still aborts before
+        // the first event. The serial path never buffers a second read result.
+        if threads == 1 || n < 2 {
+            for item in paths.into_iter().enumerate() {
+                accept(read_one(item))?;
+            }
+        } else {
+            let workers = threads.min(n);
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(workers)
+                .build()
+                .map_err(|e| ScanError::Pool(e.to_string()))?;
+            // Bound the in-flight payloads. Keep larger batches on the default
+            // memory-only path to amortize scheduling for tiny files.
+            let width = if staging {
+                workers
+            } else {
+                workers.max(512).min(n)
+            };
+            let mut items = paths.into_iter().enumerate();
+            let mut window = Vec::with_capacity(width);
+            let mut results = Vec::with_capacity(width);
+            while items.len() != 0 {
+                window.extend(items.by_ref().take(width));
+                pool.install(|| {
+                    window
+                        .par_drain(..)
+                        .map(read_one)
+                        .collect_into_vec(&mut results)
+                });
+                for result in results.drain(..) {
+                    accept(result)?;
+                }
+            }
         }
+        let rebuild_ns = self.rebuild_ns.as_ref().map(|costs| {
+            previous
+                .iter()
+                .map(|&i| costs.get(i).copied().unwrap_or(0))
+                .collect()
+        });
+        drop(previous);
         graph.propagate(&mut changes);
         let changed = changes
             .into_iter()
@@ -391,7 +498,8 @@ impl Snapshot {
                 entries,
                 byte_count,
                 stored_bytes,
-                evicted_files: 0,
+                evicted_files,
+                rebuild_ns,
                 graph,
             },
             removed,
@@ -559,6 +667,32 @@ mod tests {
         first.trim(0);
         assert_eq!(first.evicted_files(), 2);
         assert_eq!(first.bytes(2), Some(&[][..]));
+    }
+
+    #[test]
+    fn measured_density_uses_exact_ratios_and_survives_reordering() {
+        let read = |p: &Path| Ok(vec![0; if p == Path::new("1") { 30 } else { 20 }]);
+        let mut index = Snapshot::with_timing(true)
+            .scan_with(paths(3), &[], &[], 1, read)
+            .unwrap()
+            .next;
+        assert_eq!(index.measurements(), &[0, 0, 0]);
+        index.record(0, u64::MAX - 2).unwrap();
+        index.record(1, u64::MAX).unwrap();
+        index.record(2, u64::MAX - 1).unwrap();
+        assert!(index.record(3, 4).is_none());
+        let mut order = paths(3);
+        order.reverse();
+        let mut moved = index.scan_with(order, &[], &[], 1, read).unwrap().next;
+        assert_eq!(
+            moved.measurements(),
+            &[u64::MAX - 1, u64::MAX, u64::MAX - 2]
+        );
+        moved.trim(30);
+        assert!(moved.bytes(0).is_some());
+        assert_eq!(moved.evicted_files(), 2);
+        assert_eq!(moved.stored_bytes(), 20);
+        assert_eq!(index.stored_bytes(), 70);
     }
 
     proptest! {

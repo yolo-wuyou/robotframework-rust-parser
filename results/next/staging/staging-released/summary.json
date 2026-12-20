@@ -1,0 +1,24 @@
+{
+  "robot": "7.5.1",
+  "seed": 801715,
+  "cycles": 100,
+  "threads": 4,
+  "caps": [
+    0,
+    400,
+    1500,
+    300,
+    null,
+    1700,
+    75,
+    750,
+    null,
+    0
+  ],
+  "comparisons": 2660,
+  "added": 356,
+  "removed": 335,
+  "invalidated": 1246,
+  "modified": 323,
+  "mismatches": 0
+}

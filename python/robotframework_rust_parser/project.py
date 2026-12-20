@@ -7,6 +7,7 @@ from operator import index
 from pathlib import Path
 from sys import maxsize
 from threading import Lock
+from time import perf_counter_ns as _clock
 from typing import Literal, NamedTuple
 
 from robot.errors import DataError
@@ -76,7 +77,9 @@ class ProjectIndex:
 
     def __init__(self, *, threads: int = 1, data_only: bool = False,
                  curdir: str | None = None, lang: str | None = None,
-                 max_cache_bytes: int | None = None):
+                 max_cache_bytes: int | None = None,
+                 cache_policy: Literal["size", "cost"] = "size",
+                 staging_dir: SourcePath | None = None):
         self._threads = index(threads)
         if self._threads <= 0:
             raise ValueError("threads must be positive")
@@ -88,7 +91,11 @@ class ProjectIndex:
         self._lang = lang
         self._curdir = curdir
         self._max_cache_bytes = _budget(max_cache_bytes)
-        self._committed = _native.SourceIndex()
+        if cache_policy not in ("size", "cost"):
+            raise ValueError("cache_policy must be 'size' or 'cost'")
+        self._cache_policy = cache_policy
+        self._staging_dir = None if staging_dir is None else _absolute(staging_dir)
+        self._committed = _native.SourceIndex(cache_policy == "cost")
         self._lock = Lock()
 
     def __len__(self) -> int:
@@ -108,6 +115,26 @@ class ProjectIndex:
     def evicted_files(self) -> int:
         """Count of current files whose source payload is no longer resident."""
         return self._committed.evicted_files
+
+    @property
+    def cache_policy(self) -> str:
+        """Prefer small payloads or measured rebuild time per encoded byte."""
+        return self._cache_policy
+
+    @property
+    def staging_dir(self) -> Path | None:
+        """Explicit scratch directory for bounded scans, or None for memory only."""
+        return self._staging_dir
+
+    @property
+    def staged_bytes(self) -> int:
+        """Encoded bytes written to scratch in the last committed update."""
+        return self._committed.staged_bytes
+
+    @property
+    def rebuild_ns(self) -> tuple[int, ...]:
+        """Latest model times in committed manifest order, empty in size mode."""
+        return tuple(self._committed.rebuild_ns)
 
     @property
     def max_cache_bytes(self) -> int | None:
@@ -131,7 +158,7 @@ class ProjectIndex:
         if not self._lock.acquire(blocking=False):
             raise RuntimeError("an update is already active")
         try:
-            self._committed = _native.SourceIndex()
+            self._committed = _native.SourceIndex(self._cache_policy == "cost")
         finally:
             self._lock.release()
 
@@ -165,9 +192,12 @@ class ProjectIndex:
         try:
             files = _paths(paths)
             edges, forced = _links(files, dependencies, invalidated)
+            limit = self._max_cache_bytes
+            staging = ((self._staging_dir, limit)
+                       if self._staging_dir is not None and limit is not None else None)
             try:
                 pending, removed, changes = self._committed.refresh(
-                    files, edges, forced, self._threads
+                    files, edges, forced, self._threads, staging
                 )
             except _native.ReadFailure as failure:
                 i, reason = failure.args
@@ -180,19 +210,33 @@ class ProjectIndex:
                     raise DataError(get_error_message()) from None
                 raise DataError(f"Reading '{files[i]}' failed: {reason}") from failure
             del edges, forced
-            for path in removed:
-                yield FileChange("removed", Path(path), None)
-            # One byte per input avoids a Python tuple, integer and string for
-            # every newly indexed file. A clean refresh returns an empty buffer.
-            kinds = (None, "added", "modified", "invalidated")
-            for i, code in enumerate(changes):
-                if code:
-                    path = files[i]
-                    yield FileChange(kinds[code], path, self._model(path, pending.content(i)))
-            # All event models must use the very same bytes we scanned. Trim
-            # only the successful candidate, leaving rollback state untouched.
-            if self._max_cache_bytes is not None:
-                pending.trim(self._max_cache_bytes)
+            try:
+                for path in removed:
+                    yield FileChange("removed", Path(path), None)
+                kinds = (None, "added", "modified", "invalidated")
+                timed = self._cache_policy == "cost"
+                for i, code in enumerate(changes):
+                    if code:
+                        path = files[i]
+                        if timed:
+                            # No scratch I/O or consumer time in model cost.
+                            raw = pending.content(i)
+                            start = _clock()
+                            model = self._model(path, raw)
+                            elapsed = _clock() - start
+                            del raw
+                            pending.record(i, elapsed)
+                            yield FileChange(kinds[code], path, model)
+                            del model
+                        else:
+                            yield FileChange(kinds[code], path, self._model(path, pending.content(i)))
+                if limit is not None:
+                    pending.finish(limit)
+            except BaseException:
+                # Includes GeneratorExit. A retained traceback must not hold
+                # the pending transaction's scratch handle open.
+                pending.discard()
+                raise
             self._committed = pending
         finally:
             self._lock.release()
