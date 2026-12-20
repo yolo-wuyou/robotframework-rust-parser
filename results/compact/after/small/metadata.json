@@ -1,0 +1,16 @@
+{
+ "dataset": {
+  "files": 10000,
+  "bytes": 1223118,
+  "lines": 64000,
+  "sha256": "ce0661b5381714591b813197521a1c23d4eb2eea38b45454048093d0ad9e71e2"
+ },
+ "wheel": "compact",
+ "extension": {
+  "sha256": "6625e4cdfb26888135eea40dd0141fa51a3ddbb3f74fe8b712962daf88bca685",
+  "adapter_sha256": "165f1cd17e44e6b024d7feb6afd24b975e56a13d37d3a6a2fd4e5e3b9a8eb464",
+  "project_sha256": "cf724f84012d23f1d9a6e5c3107c14f818ea3da909e93d51ffcf948b0bffc859"
+ },
+ "trials": 10,
+ "probe_files": 1000
+}

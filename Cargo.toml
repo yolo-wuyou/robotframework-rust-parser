@@ -1,6 +1,6 @@
 [package]
 name = "robotframework-rust-parser"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "Borrowed, Unicode-aware Robot Framework tokenizer with optional PyO3 bindings"
@@ -14,6 +14,7 @@ crate-type = ["rlib", "cdylib"]
 python = ["dep:pyo3"]
 
 [dependencies]
+lz4_flex = { version = "0.14.2", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
 rayon = "1.11"
 pyo3 = { version = "0.27.2", optional = true, features = ["generate-import-lib"] }
 

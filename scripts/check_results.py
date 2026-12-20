@@ -78,6 +78,12 @@ def upstream_suites():
         assert refresh == dict(latest, extension=hashes)
         print("0.5.0", name, "archived status by backend:",
               {backend: result["exit_code"] for backend, result in refresh["runs"].items()})
+        compact = read(RESULTS / "compact" / f"{name}.json")
+        build = read(RESULTS / "next/compact/release/environment.json")
+        hashes = {k: v for k, v in build["extension"].items() if k.endswith("sha256")}
+        assert compact == dict(latest, extension=hashes)
+        print("0.6.0", name, "archived status by backend:",
+              {backend: result["exit_code"] for backend, result in compact["runs"].items()})
         assert latest["extension"] == {k: env["extension"][k] for k in ("sha256", "adapter_sha256")}
         assert first["extension"] == env["extension"]
         assert first["dependencies"] == latest["dependencies"]
@@ -142,7 +148,8 @@ def iterations(name, *runs):
     with tempfile.TemporaryDirectory(dir=ROOT / ".local") as work:
         out = Path(work) / name
         report = {"small": "small_report.py", "workers": "worker_report.py",
-                  "batches": "batch_report.py", "refresh": "refresh_report.py"}.get(name, "iterations.py")
+                  "batches": "batch_report.py", "refresh": "refresh_report.py",
+                  "compact": "compact_report.py"}.get(name, "iterations.py")
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
@@ -163,6 +170,7 @@ if __name__ == "__main__":
     iterations("workers")
     iterations("batches")
     iterations("refresh")
+    iterations("compact")
     upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

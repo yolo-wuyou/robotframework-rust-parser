@@ -1,0 +1,12 @@
+{
+  "refresh": {
+    "sha256": "23184400c9d10cabd8e263f9938aecbf6f0e20625f5b21d3430b982187df7d73",
+    "adapter_sha256": "e84e94c4489d1dc383782c3cb8fc4a23ffb98cb6943ed7f2563de14f67b65ec4",
+    "project_sha256": "103512a686023d852cf02f075c0730d19c7f90f76484985e293a29987486ea38"
+  },
+  "compact": {
+    "sha256": "6625e4cdfb26888135eea40dd0141fa51a3ddbb3f74fe8b712962daf88bca685",
+    "adapter_sha256": "165f1cd17e44e6b024d7feb6afd24b975e56a13d37d3a6a2fd4e5e3b9a8eb464",
+    "project_sha256": "cf724f84012d23f1d9a6e5c3107c14f818ea3da909e93d51ffcf948b0bffc859"
+  }
+}

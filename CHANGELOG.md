@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 local candidate
+
+- Replaced per-edge path copies with snapshot-local dependency numbers and used compact event codes at the PyO3 boundary.
+- Added selective lossless LZ4 storage. ProjectIndex.stored_bytes reports payload size while cached_bytes continues to report original length. Snapshot.content offers a temporary decoded view alongside the existing borrowing API.
+- Reduced file handling overhead for concrete pathlib paths and avoided unnecessary lexer probes for settings, names and plain nested calls. Kept RF validation and diagnostics.
+- Added boundary, stale size, short read, compressed edit, rollback and dependency reorder tests. Reran 509,224 differential checks and 60 independent index workers.
+- Replayed 100 manifest changes with each RF version. All 4,516 additional comparisons against a separate Python dependency closure matched.
+
 ## Index memory and small file baseline
 
 - Recorded independent 0.5.0 workers for flat and dependency-heavy manifests and Spryker. Added path read probes and profiled the complete model API on 10,000 suites.

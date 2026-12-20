@@ -16,22 +16,24 @@ RUNS = [
 ]
 
 
-def verify_release():
-    check("refresh")
-    assert read(BUILD / "wheel.json")["package"] == "0.5.0"
-    assert "14 passed" in (BUILD / "rust.log").read_text(encoding="utf8")
+def verify_release(label="refresh", package="0.5.0", rust_tests=14, tests=204):
+    check(label)
+    build = NEXT / label
+    assert read(build / "wheel.json")["package"] == package
+    assert f" {rust_tests} passed" in (build / "rust.log").read_text(encoding="utf8")
     for name in ("pytest.log", "pytest-released.log"):
-        assert "204 passed" in (BUILD / name).read_text(encoding="utf8")
-    env = read(BUILD / "release/environment.json")
-    assert env["extension"]["project_sha256"] == read(BUILD / "inputs.json")[
-        "python/robotframework_rust_parser/project.py"]
+        assert (build / name).read_text(encoding="utf8").strip().splitlines()[-1].startswith(f"{tests} passed in ")
+    env = read(build / "release/environment.json")
+    inputs = read(build / "inputs.json")
+    for field, filename in (("project_sha256", "project.py"), ("adapter_sha256", "__init__.py")):
+        assert env["extension"][field] == inputs["python/robotframework_rust_parser/" + filename]
     for ref, version in (("pinned", "7.5.2.dev1"), ("released", "7.5.1")):
-        matrix = BUILD / ("matrix-" + ref)
+        matrix = build / ("matrix-" + ref)
         assert read(matrix / "summary.json") == dict(
             robot=version, seed=5616, cases=600, comparisons=10800, matching_exceptions=0, mismatches=0)
         assert not (matrix / "differences.jsonl").read_bytes()
         for name in ("index", "iter"):
-            directory = BUILD / f"{name}-{ref}"
+            directory = build / f"{name}-{ref}"
             summary = read(directory / "summary.json")
             assert not (directory / "differences.jsonl").read_bytes()
             assert summary["robot"] == version
@@ -47,16 +49,17 @@ def verify_release():
                 if name == "index":
                     expected.update(clean_files=2*valid, removed_files=2*valid)
                 assert summary["results"][dataset] == expected
-    assert read(BUILD / "preloaded/summary.json") == dict(
+    assert read(build / "preloaded/summary.json") == dict(
         robot=env["robot"], comparisons=10000, matching_exceptions=0, mismatches=0)
-    assert not (BUILD / "preloaded/differences.jsonl").read_bytes()
+    assert not (build / "preloaded/differences.jsonl").read_bytes()
 
 
-def verify_runs():
+def verify_runs(extra=()):
     datasets = read(BASE / "environment.json")["datasets"]
     result = {}
-    for folder, label, modes in RUNS:
-        meta = read(DATA / folder / "metadata.json")
+    archives = [(DATA / folder, folder, label, modes) for folder, label, modes in RUNS]
+    for directory, folder, label, modes in [*archives, *extra]:
+        meta = read(directory / "metadata.json")
         assert meta["label"] == label and meta["modes"] == modes
         assert meta["repeat"] == 10 and meta["stride"] == 100
         assert meta["stamp"] == 1_700_000_000_000_000_000
@@ -64,14 +67,14 @@ def verify_runs():
         env = read(NEXT / label / "release/environment.json")
         assert meta["robot"] == env["robot"]
         hashes = {"sha256", "adapter_sha256"}
-        if label == "refresh":
+        if label != "bounded":
             hashes.add("project_sha256")
         assert meta["extension"] == {k: env["extension"][k] for k in hashes}
         for ds in DATASETS:
             n = datasets[ds]["files"]
             edited = (n + 99) // 100
             for mode in modes:
-                run = read(DATA / folder / f"{ds}-{mode}.json")
+                run = read(directory / f"{ds}-{mode}.json")
                 assert run["dataset"] == ds and run["edited"] == edited
                 assert run["robot"] == meta["robot"] and run["mode"] == mode
                 assert run["label"] == (None if mode == "python" else label)

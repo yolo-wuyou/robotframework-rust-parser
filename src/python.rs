@@ -13,7 +13,7 @@ pyo3::create_exception!(_native, ReadFailure, PyException);
 #[pyclass(frozen)]
 struct SourceIndex(Snapshot);
 
-type Changes = (SourceIndex, Vec<PathBuf>, Vec<(usize, &'static str)>);
+type Changes = (SourceIndex, Vec<PathBuf>, Vec<u8>);
 
 #[pymethods]
 impl SourceIndex {
@@ -31,43 +31,49 @@ impl SourceIndex {
         self.0.byte_count()
     }
 
+    #[getter]
+    fn stored_bytes(&self) -> usize {
+        self.0.stored_bytes()
+    }
+
     fn content<'py>(&self, py: Python<'py>, index: usize) -> PyResult<Bound<'py, PyBytes>> {
         let raw = self
             .0
-            .bytes(index)
+            .content(index)
             .ok_or_else(|| PyIndexError::new_err(index))?;
-        Ok(PyBytes::new(py, raw))
+        Ok(PyBytes::new(py, &raw))
     }
 
     fn refresh(
         &self,
         py: Python<'_>,
         paths: Vec<PathBuf>,
-        edges: Vec<(usize, usize)>,
+        edges: Vec<Vec<usize>>,
         forced: Vec<usize>,
         threads: usize,
     ) -> PyResult<Changes> {
         let delta = py
-            .detach(|| self.0.scan(paths, &edges, &forced, threads))
+            .detach(|| {
+                self.0
+                    .scan_graph(paths, edges, &forced, threads, |p| std::fs::read(p))
+            })
             .map_err(|err| match err {
                 ScanError::Read(i, cause) => ReadFailure::new_err((i, cause.to_string())),
                 ScanError::Invalid(msg) => PyValueError::new_err(msg),
                 ScanError::Pool(msg) => PyValueError::new_err(msg),
             })?;
-        let events = delta
-            .changed
-            .into_iter()
-            .map(|(i, kind)| {
-                (
-                    i,
-                    match kind {
-                        Change::Added => "added",
-                        Change::Modified => "modified",
-                        Change::Invalidated => "invalidated",
-                    },
-                )
-            })
-            .collect();
+        let mut events = if delta.changed.is_empty() {
+            Vec::new()
+        } else {
+            vec![0; delta.next.len()]
+        };
+        for (i, kind) in delta.changed {
+            events[i] = match kind {
+                Change::Added => 1,
+                Change::Modified => 2,
+                Change::Invalidated => 3,
+            };
+        }
         Ok((Self(delta.next), delta.removed, events))
     }
 }

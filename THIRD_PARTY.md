@@ -63,6 +63,7 @@ with python scripts/notices.py.
 |[itoa](https://crates.io/crates/itoa/1.0.19)|1.0.19|MIT OR Apache-2.0|dev|
 |[libc](https://crates.io/crates/libc/0.2.191)|0.2.191|MIT OR Apache-2.0|yes|
 |[linux-raw-sys](https://crates.io/crates/linux-raw-sys/0.12.1)|0.12.1|Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT|dev|
+|[lz4_flex](https://crates.io/crates/lz4_flex/0.14.2)|0.14.2|MIT|yes|
 |[memchr](https://crates.io/crates/memchr/2.8.4)|2.8.4|Unlicense OR MIT|dev|
 |[memoffset](https://crates.io/crates/memoffset/0.9.1)|0.9.1|MIT|yes|
 |[num-traits](https://crates.io/crates/num-traits/0.2.19)|0.2.19|MIT OR Apache-2.0|dev|

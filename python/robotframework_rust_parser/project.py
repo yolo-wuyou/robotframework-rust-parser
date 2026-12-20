@@ -46,10 +46,10 @@ def _links(paths, dependencies, invalidated):
         except KeyError:
             raise ValueError(f"Path outside manifest: {path}") from None
 
-    edges = []
+    edges = [[] for _ in paths] if dependencies else []
     for source, imports in (dependencies or {}).items():
         user = locate(_absolute(source))
-        edges.extend((user, locate(p)) for p in _paths(imports))
+        edges[user].extend(locate(p) for p in _paths(imports))
     return edges, [locate(p) for p in _paths(invalidated)]
 
 
@@ -83,6 +83,11 @@ class ProjectIndex:
     def cached_bytes(self) -> int:
         """Source bytes in the committed snapshot, excluding paths and metadata."""
         return self._committed.cached_bytes
+
+    @property
+    def stored_bytes(self) -> int:
+        """Encoded source payload bytes, excluding paths, graph and allocator overhead."""
+        return self._committed.stored_bytes
 
     def clear(self) -> None:
         """Drop the committed snapshot. The next update will report all inputs."""
@@ -137,11 +142,16 @@ class ProjectIndex:
                 except (OSError, ValueError):
                     raise DataError(get_error_message()) from None
                 raise DataError(f"Reading '{files[i]}' failed: {reason}") from failure
+            del edges, forced
             for path in removed:
                 yield FileChange("removed", Path(path), None)
-            for i, kind in changes:
-                path = files[i]
-                yield FileChange(kind, path, self._model(path, pending.content(i)))
+            # One byte per input avoids a Python tuple, integer and string for
+            # every newly indexed file. A clean refresh returns an empty buffer.
+            kinds = (None, "added", "modified", "invalidated")
+            for i, code in enumerate(changes):
+                if code:
+                    path = files[i]
+                    yield FileChange(kinds[code], path, self._model(path, pending.content(i)))
             self._committed = pending
         finally:
             self._lock.release()

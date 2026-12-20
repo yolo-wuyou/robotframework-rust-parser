@@ -2,7 +2,7 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
-[0.5.0 report in Chinese](docs/REFRESH.zh-CN.md) · [Refresh timings](docs/performance/refresh/refresh.csv) · [Batch memory](docs/BATCHES.zh-CN.md)
+[0.6.0 report in Chinese](docs/COMPACT.zh-CN.md) · [Index memory](docs/performance/compact/memory.csv) · [Complete models](docs/performance/compact/paired.csv) · [Batch memory](docs/BATCHES.zh-CN.md)
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
 
@@ -21,11 +21,11 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.5.0
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.6.0
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/refresh in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/compact in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens
@@ -73,9 +73,12 @@ def refresh(directory, previous):
 
 outline = refresh("suites", {})
 outline = refresh("suites", outline)
+print(len(index), index.cached_bytes, index.stored_bytes)
 ```
 
 Pass resolved dependencies as `dependencies={suite: [resource]}` on every update if your derived data depends on other files. The index follows those edges transitively. Import resolution, directory discovery and notifications belong to the caller. The index reads every listed file on every refresh. It does not retain mutable models or provide an on-disk cache. Use iter_models for one-time streaming.
+
+Version 0.6.0 stores dependency numbers and selectively compresses sources using lossless LZ4. The index still compares exact bytes, even for changes with the same length and timestamp. The read-only cached_bytes property measures the original byte length. The stored_bytes property measures the encoded payloads. Both exclude graph storage, paths, temporary buffers and allocator overhead. There is no fixed memory limit.
 
 ## Reproduce the verification
 
@@ -92,6 +95,7 @@ python -B tests/differential.py .local/comparison
 python -B tests/batch_parity.py .local/batches
 python -B tests/iter_parity.py .local/iter-check
 python -B tests/index_parity.py .local/index-check
+python -B tests/manifest_parity.py .local/manifest-check
 cargo bench --locked --bench tokenizer
 ```
 
@@ -99,9 +103,9 @@ The corpus command downloads the exact public revisions in refs.json, without ru
 
 ## Project status
 
-The 0.5.0 wheel matched 509,224 differential checks and passed all 297 upstream parsing acceptance tests on Windows x64. The full upstream Python unit run passed 2,463 tests with one version-dependent skip on the candidate. The Python control failed a 10 ms timer assertion, so that comparison returned a nonzero exit code. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/REFRESH.zh-CN.md).
+The 0.6.0 wheel matched 509,224 differential checks and 4,516 additional manifest checks. It passed all 297 upstream parsing acceptance tests on Windows x64. The full upstream Python unit run passed 2,463 tests with one version-dependent skip on the candidate. The Python control failed a 10 ms timer assertion, so that comparison returned a nonzero exit code. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/COMPACT.zh-CN.md).
 
-After 100 edits among 10,000 generated suites, recomputing the outline with a four-reader index took a median 161 ms. A Python byte filter with the same parser took 717 ms. The index also increased peak process memory from 57.86 to 65.89 MiB compared with that filter. [Measurements](docs/performance/refresh/refresh.csv) include first scans and unchanged refreshes.
+In the 12-round comparison, building 10,000 full models without the index took 2,554 ms with RF and 1,379 ms with 0.6.0. After 100 edits, a four-reader index refreshed the outline in 162 ms. A Python byte filter with the same parser took 674 ms. In a separate experiment with 79,936 dependency edges, peak process memory decreased from 86.91 MiB on 0.5.0 to 59.28 MiB. [Measurements](docs/performance/compact/refresh.csv) include first scans and unchanged refreshes.
 
 The prototype uses RF private APIs. The first release candidate needs cross-platform and broader integration testing. See [architecture](docs/ARCHITECTURE.md), [research](docs/RESEARCH.md) and the [local upstream proposal](docs/UPSTREAM_PR.md).
 

@@ -1,8 +1,16 @@
 # 后续交接
 
+当前候选为 **0.6.0**，本地标签 compact。见[验收](docs/COMPACT.zh-CN.md)、[使用说明](README.zh-CN.md)、[内存与延迟复测](benchmarks/README.md)。执行 `. .\scripts\dev.ps1` 选择 .local/install-compact 及固定 RF 源码。wheel 在 dist/compact。用 `python -B scripts/check_results.py` 复核归档。重新构建和实测使用 scripts/round.py 的全新英文标签，不能覆盖 compact 和历史实验。
+
+原始数据分别在 results/next/compact 和 results/compact。常规差分为 509,224 项，补充的连续变更对照为 4,516 项。本轮补充测试另存 results/compact/manifest-pinned 与 manifest-released，后续构建驱动已将它们纳入标准流程。完整单测原版仍因 test_time_left 失败而返回 1，切勿用归档复核代替实时测试。CI 仅本地检查配置。
+
+后续优先评估实际工具的内存预算和变更回放。压缩后的 stored_bytes 只统计载荷。cached_bytes 的旧含义和快照提交时机不变。不要在未设计被淘汰输入事件的前提下加入不透明的内存上限。若继续缩短小文件用时，优先复测读取、词法消费、验证和分配成本，再判断哪部分值得迁移。未授权发布或推送。
+
+## 0.5.0 历史记录
+
 阶段 22 的只读对照在 results/compact/before。复测使用 `python -B benchmarks/index_memory.py .local/new-index-memory refresh`、`python -B benchmarks/read_paths.py .local/new-read.json refresh`、`python -B benchmarks/small_files.py .local/new-stages refresh --profile --probes`。避免混淆逻辑原文字节、存储编码字节与进程峰值。
 
-当前候选为 **0.5.0**。详见[中文验收](docs/REFRESH.zh-CN.md)、[接口语义](docs/API.md)与[基准复现](benchmarks/README.md)。本机执行 `. .\scripts\dev.ps1` 选择 .local/install-refresh 和固定 RF 源码。wheel 在 dist/refresh。校验历史数据、图表和链接用 `python -B scripts/check_results.py`。如需新一轮构建、全量差分与正式测量，使用 `python -B scripts/round.py 新英文标签`，确认已准备本机开发依赖和完整 Git 历史。新标签应以小写英文字母开始。不要重用已有标签。
+0.5.0 详见[中文验收](docs/REFRESH.zh-CN.md)、[接口语义](docs/API.md)与[基准复现](benchmarks/README.md)。历史安装位于 .local/install-refresh，wheel 在 dist/refresh。完整构建驱动需要开发依赖和完整 Git 历史，标签应以小写英文字母开始。
 
 本轮原始记录在 results/next/refresh 与 results/refresh。新增 99,924 项索引差分，两套 RF 合计 509,224 项。执行上游集成时使用 `--label refresh` 和新输出名。原版 test_time_left 失败导致完整单测对照进程非零，归档验证明确检查这项失败。首次常规测量的中断记录位于 results/next/refresh/release-attempt。
 

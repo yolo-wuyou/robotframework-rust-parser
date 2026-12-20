@@ -1,5 +1,32 @@
 # Reproducing the measurements
 
+## 0.6.0 memory and complete models
+
+To verify the recorded trials and reconstruct the tables, run `python -B benchmarks/compact_report.py .local/new-compact-tables`. The original data lives under results/compact and results/next/compact. The report also checks the 0.5.0 inputs, hashes, paired positions, output counts and outline digests. For a full archive check use scripts/check_results.py. The report requires only the tracked records and Python standard library.
+
+The following commands use the development installations for 0.5.0 (refresh) and 0.6.0 (compact), with matching archived hashes. A fresh reproduction needs separate Release installations and matching labels. The build driver scripts/round.py requires a full Git clone for the original Rust tokenizer revisions, pinned input checkouts, generated suites and the separate RF 7.5.1 installation. Use new run paths and labels.
+
+```powershell
+python -B benchmarks/small_files.py .local/old-stages refresh --profile --probes
+python -B benchmarks/read_paths.py .local/new-paths.json refresh
+python -B benchmarks/index_memory.py .local/old-memory refresh
+python -B benchmarks/index_memory.py .local/new-memory compact
+python -B benchmarks/refresh.py .local/new-compact-refresh compact --modes one four filter
+python -B benchmarks/small_files.py .local/new-stages compact --profile
+python -B benchmarks/steps.py .local/new-compact-model refresh compact --all-sizes
+python -B benchmarks/steps.py .local/new-compact-core refresh compact --core --all-sizes
+python -B benchmarks/steps.py .local/new-compact-focused refresh compact --focused
+python -B benchmarks/steps.py .local/new-compact-repeat refresh compact --repeat-cases helsinki n1000 stress
+```
+
+Each memory case uses ten independent processes per wheel. Each worker preloads the caller's paths and dependency mapping, builds the index, scans once with no changes, then clears it. At each checkpoint it collects Python garbage, records working set, private memory where available and process peak. RSS growth is the median of within-process differences between the unchanged scan and the initial sample. Peak is the maximum process high-water mark through the unchanged scan. Neither number directly measures live Rust allocations. Encoded payload sizes exclude paths, graphs, spare capacity and temporary decode buffers.
+
+The flat case uses 10,000 generated suites. The dependency case links each of the last 9,992 suites to all of the first eight. The large case uses 1,064 Spryker files. The change experiment follows the 0.5.0 protocol below. Three-way complete model and tokenizer runs compare the unmodified RF parser, 0.5.0 and 0.6.0 in one process. Each backend occupies each position four times in twelve trials. The isolated measurements retain the original Python reference for historical comparison.
+
+The small-file probe operates on 1,000 known regular paths and checks all normalized text. It is diagnostic only. The public entry point also handles short or stale reads, custom paths and streams. The instrumented stage measurements materialize intermediate lists and are reported separately from complete parser times.
+
+The final command runs a separate 24-round comparison of three cases with conflicting results or a potential regression. Each implementation takes each position eight times. The 12-round experiment remains intact. Performance tables report the two experiments separately.
+
 ## 0.5.0 project refresh
 
 Regenerate the committed tables from archived JSON using `python -B benchmarks/refresh_report.py .local/new-refresh-tables`. To check the entire archive, use `python -B scripts/check_results.py`. These checks are independent of live timing and the three source checkouts.

@@ -16,6 +16,8 @@
 
 ## Evidence from the external prototype
 
+The [0.6.0 measurements](COMPACT.zh-CN.md) include a 12-round comparison of the original implementation and both recent wheels. Reading and building 10,000 complete models took 2,554 ms with RF, 1,844 ms with 0.5.0 and 1,379 ms with 0.6.0. This test disabled the workspace index. The prototype uses an open file descriptor for concrete pathlib paths, preserves the input object's identity and tests short reads and incorrect size reports. This approach needs independent evaluation on network volumes and non-Windows hosts. The external memory measurements use separate workers and a caller-supplied dependency graph. Graph storage and compression are outside the proposed upstream change.
+
 The separate 0.5.0 [workspace experiment](REFRESH.zh-CN.md) measured the cost of rebuilding an outline after fixed-size edits. For 100 edits among 10,000 generated suites, Python byte filtering with the same parser took 717 ms and a four-reader index took 161 ms. A control with externally known edits using 0.4.0 took 93 ms, excluding detection. These figures apply to repeated work with a prior outline. Keep file selection and caller-owned dependency tracking outside the proposed upstream patch. The external package matched 509,224 differential checks across two RF versions.
 
 On Windows 11 x64, CPython 3.12.10, RF 29ebd9a and the pinned public projects, the original 0.1.0 ten-trial counterbalanced experiment measured these median path-to-model times. This run also measured the lower-cost Python alternative.

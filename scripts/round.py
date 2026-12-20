@@ -77,6 +77,8 @@ def main(name):
                                 ("index_parity", "index")):
                 jobs.append(pool.submit(run, [*PY, f"tests/{test}.py", out / f"{suite}-{label}"],
                                         settings))
+            jobs.append(pool.submit(run, [*PY, "tests/manifest_parity.py", out / f"manifest-{label}",
+                                          "--threads", "1" if label == "pinned" else "4"], settings))
         jobs.append(pool.submit(run, [*PY, "tests/preloaded.py", out / "preloaded"], env))
         for job in jobs:
             job.result()
@@ -84,9 +86,15 @@ def main(name):
         verify(out / ref, (12491, 99926, 20, 0))
     verify(out / "batch", (11115, 88920, 0, 0))
     for ref in ("pinned", "released"):
-        for name, expected in (("iter", (11116, 44464, 0, 0)),
-                               ("index", (12491, 49962, 2, 0))):
-            folder = out / f"{name}-{ref}"
+        manifest = out / f"manifest-{ref}"
+        summary = json.loads((manifest / "summary.json").read_bytes())
+        if (summary["cycles"] != 100 or summary["mismatches"] or
+                any(not summary[k] for k in ("added", "removed", "modified", "invalidated")) or
+                (manifest / "differences.jsonl").stat().st_size):
+            raise RuntimeError((manifest, summary))
+        for suite, expected in (("iter", (11116, 44464, 0, 0)),
+                                ("index", (12491, 49962, 2, 0))):
+            folder = out / f"{suite}-{ref}"
             rows = json.loads((folder / "summary.json").read_bytes())["results"].values()
             totals = tuple(sum(r[key] for r in rows)
                            for key in ("files", "comparisons", "matching_exceptions", "mismatches"))

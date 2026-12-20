@@ -47,6 +47,8 @@ def worker(label, case):
         assert len(index) == len(files)
         result[state] = dict(**observe(process), elapsed_ns=elapsed, parsed=count,
                              source_bytes=index.cached_bytes, sections=sections)
+        if hasattr(index, "stored_bytes"):
+            result[state]["stored_bytes"] = index.stored_bytes
     index.clear()
     assert len(index) == index.cached_bytes == 0
     result["cleared"] = observe(process)

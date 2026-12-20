@@ -1,0 +1,36 @@
+   Compiling robotframework-rust-parser v0.6.0 (<project>)
+    Finished `bench` profile [optimized] target(s) in 3.09s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/087040e5dbd483b6\out\tokenizer-087040e5dbd483b6.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0237 s (13k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [134.65 µs 149.22 µs 161.68 µs]
+                        thrpt:  [171.05 MiB/s 185.35 MiB/s 205.40 MiB/s]
+                 change:
+                        time:   [−17.150% −8.5860% +1.2518%] (p = 0.09 > 0.05)
+                        thrpt:  [−1.2363% +9.3924% +20.700%]
+                        No change in performance detected.
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0075 s (9240 iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [211.77 µs 223.98 µs 233.56 µs]
+                        thrpt:  [126.58 MiB/s 131.99 MiB/s 139.61 MiB/s]
+                 change:
+                        time:   [+27.442% +35.529% +43.444%] (p = 0.00 < 0.05)
+                        thrpt:  [−30.286% −26.215% −21.533%]
+                        Performance has regressed.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0304 s (11k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [148.04 µs 163.15 µs 174.74 µs]
+                        thrpt:  [185.56 MiB/s 198.74 MiB/s 219.03 MiB/s]
+                 change:
+                        time:   [−31.027% −26.301% −21.207%] (p = 0.00 < 0.05)
+                        thrpt:  [+26.915% +35.687% +44.985%]
+                        Performance has improved.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high mild
+

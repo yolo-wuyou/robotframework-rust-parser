@@ -1,5 +1,7 @@
 # RF integration checks
 
+The local 0.6.0 installation uses `--label compact`. Open the [0.6.0 report](../../docs/COMPACT.zh-CN.md) for the recorded integration outcomes. Project index event tests are a separate differential harness in tests/manifest_parity.py. It creates only temporary input copies in the local workspace and never executes the fixture suites.
+
 These commands execute the pinned upstream Python unit suite and the parsing directory of its acceptance suite. They run code from that checkout in separate working directories. Use a trusted revision and a dedicated development environment. The test-only packages below are pinned to the versions measured on Windows x64 with CPython 3.12.10.
 
 Start with the [project build instructions](../../docs/BUILD.md), including the reference checkout prepared by benchmarks/corpus.py. Use **new directories and output names** when repeating this setup. The acceptance runner and the child interpreter require different dependencies. Both are in the acceptance lock file.

@@ -75,7 +75,7 @@ def measure(out, case, funcs, files, dataset, rounds):
                  for k in cases}, flush=True)
 
 
-def run(out, names, focused, core=False, memory=False, all_sizes=False):
+def run(out, names, focused, core=False, memory=False, all_sizes=False, repeat_cases=None):
     check_ref("upstream")
     packages = {"python": reference, **{name: load(name) for name in names}}
     out.mkdir(parents=True, exist_ok=False)
@@ -84,10 +84,12 @@ def run(out, names, focused, core=False, memory=False, all_sizes=False):
     models = {k: (lambda p, parse=m.get_model: len(parse(p).sections)) for k, m in packages.items()}
     count = len(models)
     rounds = 2 * count * ((5 + count - 1) // count)
+    if repeat_cases:
+        rounds *= 2
     raw = {"python": Tokenizer(), **{name: packages[name].Tokenizer() for name in names}}
     split = {k: (lambda text, t=t: sum(map(len, t.tokenize(text)))) for k, t in raw.items()}
     if not focused:
-        datasets = DATASETS if all_sizes else ("helsinki", "spryker", "n10000", "stress")
+        datasets = repeat_cases or (DATASETS if all_sizes else ("helsinki", "spryker", "n10000", "stress"))
         for ds in (("n10000",) if memory else datasets):
             if ds in ("helsinki", "spryker"):
                 check_ref(ds)
@@ -125,7 +127,11 @@ if __name__ == "__main__":
     group.add_argument("--core", action="store_true")
     group.add_argument("--memory", action="store_true", help="Build 10,000 models from preloaded Unicode")
     parser.add_argument("--all-sizes", action="store_true", help="Include 10, 100 and 1000 small files")
+    parser.add_argument("--repeat-cases", nargs="+", choices=DATASETS,
+                        help="Double the balanced rounds on named datasets for a separate repeat")
     args = parser.parse_args()
-    if args.all_sizes and (args.focused or args.memory):
-        parser.error("--all-sizes requires path-to-model or --core measurements")
-    run(args.out, args.wheels, args.focused, args.core, args.memory, args.all_sizes)
+    if (args.all_sizes or args.repeat_cases) and (args.focused or args.memory):
+        parser.error("Dataset selection requires path-to-model or --core measurements")
+    if args.repeat_cases and (args.all_sizes or len(set(args.repeat_cases)) != len(args.repeat_cases)):
+        parser.error("Choose a single set of distinct datasets")
+    run(args.out, args.wheels, args.focused, args.core, args.memory, args.all_sizes, args.repeat_cases)

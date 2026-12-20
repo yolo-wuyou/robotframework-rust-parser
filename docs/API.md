@@ -90,8 +90,12 @@ def refresh(paths, graph, previous, invalidated=()):
 
 只有消费至 StopIteration 才会提交。提前终止请显式 close 或使用上面的 closing。读取和解码失败、解析异常或提前关闭均保留上一次快照。之前交付的对象和外部副作用无法自动撤销，请暂存派生数据，成功后再替换。RF 模型中的普通语法诊断按原规则保留，不会自动中止。清单内缺失的文件会引发 DataError。重复路径、越界依赖或越界失效项会引发 ValueError。迭代进行期间同一个索引拒绝再次更新和 clear，抛出 RuntimeError。
 
-`len(index)` 和 `index.cached_bytes` 只统计已提交的文件数与原文总字节数，不含路径、依赖边和分配器开销。`index.clear()` 丢弃快照，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。持有的源码字节与工作区大小成正比，不设自动淘汰。若只做一次性解析或无法让整个目录的原文常驻内存，可使用 iter_models。
+`len(index)` 和 `index.cached_bytes` 统计已提交的文件数与解压后的原文总字节数。0.6.0 新增只读属性 `index.stored_bytes`，统计快照中实际编码的内容长度。两者均不含路径、依赖边、临时解码缓冲和分配器开销。压缩收益随内容而变，测进程内存时应单独记录 RSS。完整消费前这些属性仍表示上一个成功快照。
+
+`index.clear()` 丢弃快照，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。没有自动淘汰或固定字节上限。需要一次性解析或限制常驻内存时可使用 iter_models。
 
 ## Rust 库
+
+`rf_parser::index::Snapshot` 通过 scan 生成待提交的 Refresh。byte_count 统计原文长度，stored_bytes 统计编码长度。0.6.0 增加 content，返回 `Option<Cow<'_, [u8]>>`，可在消费结束后释放解压缓冲。为保持原有借用契约，首次调用 bytes 读取压缩文件时会额外保留解压结果，直到共享该内容的快照全部释放。Python 索引只使用 content。
 
 默认 cargo build --release 只构建原生库。rf_parser::statements(&str, bool) 迭代借用切片的逻辑语句，tokenize 收集为 Vec。Kind 包括 Data、Separator、Comment、Continuation、Eol。line 从 1 开始，column 从 0 开始，以 Unicode 码点计数。plain_call 是待上下文确认的候选索引，不能独立用作语义分类结果。ordered_map 保证输入顺序。BatchPool::new(threads) 创建私有 Rayon 池，可反复调用 map 处理独立输入切片。PyO3 通过 python feature 开启。

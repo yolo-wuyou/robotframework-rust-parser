@@ -6,11 +6,13 @@ Copyright 2008-2015 Nokia Networks, 2016- Robot Framework Foundation.
 from __future__ import annotations
 
 from collections.abc import Iterable, Iterator
+from errno import EISDIR
 from io import BufferedReader
 from operator import index
 import os
+from os import close as _close_fd, open as _open_fd, read as _read_fd
 from pathlib import Path
-from stat import S_ISREG
+from stat import S_ISDIR, S_ISREG
 
 from robot.conf import Languages, LanguagesLike
 from robot.errors import DataError
@@ -22,6 +24,7 @@ from robot.parsing.lexer.blocklexers import (
 from robot.parsing.lexer.lexer import (
     InitFileContext, Lexer, ResourceFileContext, SuiteFileContext,
 )
+from robot.parsing.lexer.statementlexers import SettingLexer
 from robot.parsing.lexer.tokens import Token
 from robot.parsing.model import File, Statement
 from robot.parsing.model.blocks import ModelValidator
@@ -35,6 +38,12 @@ from .project import FileChange, ProjectIndex
 # Interpreter-local immutable references. Token instances are always fresh.
 _factory = _native.Factory(Token)
 _PATH_TYPE = type(Path())
+_READ_FLAGS = os.O_RDONLY | getattr(os, "O_BINARY", 0)
+_BODIES = {
+    TestCaseSectionLexer: TestCaseLexer,
+    TaskSectionLexer: TestCaseLexer,
+    KeywordSectionLexer: KeywordLexer,
+}
 _ENGLISH = Languages()
 _SECTIONS = {
     Token.SETTING_HEADER: ("Settings", SettingSectionLexer),
@@ -74,12 +83,43 @@ def _language_config(lang):
     return local
 
 
+def _read_path(path):
+    """Use a single descriptor for metadata and data on concrete pathlib paths."""
+    name = str(path)
+    fd = _open_fd(name, _READ_FLAGS)
+    try:
+        try:
+            info = os.fstat(fd)
+        except (OSError, ValueError):
+            info = None
+        if info and S_ISDIR(info.st_mode):
+            raise IsADirectoryError(EISDIR, os.strerror(EISDIR), name)
+        regular = info is not None and S_ISREG(info.st_mode)
+        if regular and 0 < info.st_size <= 65536:
+            # Request one extra byte to detect growth. Drain the same handle
+            # after any short or oversized read, including a concurrent shrink.
+            raw = _read_fd(fd, info.st_size + 1)
+            if len(raw) != info.st_size:
+                with open(fd, "rb", closefd=False) as stream:
+                    raw += stream.read()
+        else:
+            with open(fd, "rb", closefd=False) as stream:
+                raw = stream.read()
+    finally:
+        _close_fd(fd)
+    # Match FileReader._decode, including lone CR and exactly one BOM.
+    text = raw.decode("utf-8").removeprefix("\ufeff").replace("\r\n", "\n")
+    return text, path if regular else None
+
+
 def _read_model_source(lexer, source):
     """Return text and, when known, the regular file path used for this read."""
     # Custom Path implementations and caller-owned streams keep RF semantics.
     if type(source) is not _PATH_TYPE and (type(source) is not str or "\n" in source):
         return lexer._read(source), None
     try:
+        if type(source) is _PATH_TYPE:
+            return _read_path(source)
         with FileReader(source, accept_text=True) as reader:
             text = reader.read()
             if isinstance(reader.file, BufferedReader):
@@ -89,7 +129,7 @@ def _read_model_source(lexer, source):
                     # A missing handle must not make a successful RF read fail.
                     regular = False
                 if regular:
-                    return text, source if type(source) is _PATH_TYPE else Path(source)
+                    return text, Path(source)
             return text, None
     except Exception:
         raise DataError(get_error_message())
@@ -180,7 +220,10 @@ class _Lexer(Lexer):
                 if (
                     isinstance(body, TestOrKeywordLexer)
                     and (first_type != Token.RETURN_STATEMENT or isinstance(body, KeywordLexer))
-                    and (not body.lexers or not body.lexers[-1].accepts_more(row))
+                    # Only simple alphabetic call names can bypass nested
+                    # dispatch. In particular, keep normalized ELSE IF with RF.
+                    and (not body.lexers or not body.lexers[-1].accepts_more(row)
+                         or (first_type == Token.KEYWORD and row[index].value.isalpha()))
                 ):
                     row.pop(pos)
                     if model and (self.data_only or row[0].lineno == row[-1].lineno):
@@ -199,6 +242,21 @@ class _Lexer(Lexer):
                         t.type = None
             data = row[:] if self.data_only else [t for t in row if t.type is None]
             if data:
+                # RF chooses a new child here. Retain the RF lexer, context
+                # and deferred lexing order, skipping failed constructor probes.
+                name = data[0].value
+                if sections and name and not name.startswith("*"):
+                    section = sections[-1]
+                    if type(section) is SettingSectionLexer:
+                        child = SettingLexer(section.ctx)
+                    elif len(data) == 1 and (factory := _BODIES.get(type(section))):
+                        child = factory(section.ctx)
+                    else:
+                        self.lexer.input(data)
+                        continue
+                    section.lexers.append(child)
+                    child.input(data)
+                    continue
                 self.lexer.input(data)
         # RF lexes settings first, even if written later. Its public stream is lazy.
         if model:

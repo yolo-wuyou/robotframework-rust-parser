@@ -34,7 +34,9 @@ python scripts/verify_wheel.py .\dist\local\robotframework_rust_parser-0.5.0-cp3
 
 原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
 
-0.5.0 的 CPython 3.12 Windows x64 wheel 位于 dist/refresh，大小为 686854 字节，SHA-256 为 `5cdd78110e02581050d0895cfb5ee3a076631b65554e3b58a0058abb35b142a6`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM、六个兼容接口及空索引，记录在 [wheel.json](../results/next/refresh/wheel.json)。开发环境脚本优先选择 .local/install-refresh。自行重建时请在独立环境使用 scripts/verify_wheel.py 验证。
+0.6.0 的 CPython 3.12 Windows x64 wheel 位于 dist/compact，大小为 698922 字节，SHA-256 为 `a5f59e181b9626882085979f57f4f3040fd45bbe4d1d544e42378d4317e9d727`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM、六个兼容接口及空索引，记录在 [wheel.json](../results/next/compact/wheel.json)。开发环境脚本优先选择 .local/install-compact。自行重建时请在独立环境使用 scripts/verify_wheel.py 验证。
+
+历史版本 0.5.0 在 dist/refresh，大小为 686854 字节，SHA-256 为 `5cdd78110e02581050d0895cfb5ee3a076631b65554e3b58a0058abb35b142a6`。见[校验记录](../results/next/refresh/wheel.json)。
 
 历史版本 0.4.0 在 dist/bounded，大小为 642186 字节，SHA-256 为 `5ecaca093ce80bafd986cce0dc1ea23ee0854815faae96ced3c55b4c4647e186`，见[原始记录](../results/next/bounded/wheel.json)。
 

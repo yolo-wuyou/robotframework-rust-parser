@@ -1,0 +1,12 @@
+{
+  "robot": "7.5.1",
+  "seed": 5616,
+  "cycles": 100,
+  "threads": 4,
+  "comparisons": 2258,
+  "added": 59,
+  "invalidated": 1456,
+  "modified": 210,
+  "removed": 33,
+  "mismatches": 0
+}

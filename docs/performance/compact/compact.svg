@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 590" role="img">
+<title>Index working set and small-file model benchmarks on Windows</title>
+<rect width="1140" height="590" fill="#f3f6fa"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172f45">
+<text x="36" y="48" font-size="26" font-weight="bold">Index memory and full model parsing</text>
+<text x="36" y="80" font-size="16">Windows x64   /   CPython 3.12   /   RF 7.5.2.dev1   /   Release</text>
+<rect x="852" y="37" width="20" height="12" rx="2" fill="#68758a"/>
+<text x="880" y="49" font-size="18">0.5.0</text>
+<rect x="980" y="37" width="20" height="12" rx="2" fill="#00776d"/>
+<text x="1008" y="49" font-size="18">0.6.0</text>
+<rect x="24" y="106" width="352" height="396" rx="10" fill="white"/>
+<text x="40" y="141" font-size="21" font-weight="bold">Index RSS growth</text>
+<text x="40" y="167" font-size="13">Median MiB above loaded inputs, 10 fresh processes</text>
+<text x="40" y="205" font-size="16">10,000 flat</text>
+<rect x="40" y="215" width="91.249" height="15" rx="2" fill="#68758a"/>
+<text x="356" y="229" text-anchor="end" font-size="16">6.66</text>
+<rect x="40" y="239" width="62.652" height="15" rx="2" fill="#00776d"/>
+<text x="356" y="253" text-anchor="end" font-size="16">4.57</text>
+<text x="40" y="304" font-size="16">10,000 with 79,936 edges</text>
+<rect x="40" y="314" width="244.000" height="15" rx="2" fill="#68758a"/>
+<text x="356" y="328" text-anchor="end" font-size="16">17.81</text>
+<rect x="40" y="338" width="83.866" height="15" rx="2" fill="#00776d"/>
+<text x="356" y="352" text-anchor="end" font-size="16">6.12</text>
+<text x="40" y="403" font-size="16">Spryker</text>
+<rect x="40" y="413" width="243.625" height="15" rx="2" fill="#68758a"/>
+<text x="356" y="427" text-anchor="end" font-size="16">17.79</text>
+<rect x="40" y="437" width="128.541" height="15" rx="2" fill="#00776d"/>
+<text x="356" y="451" text-anchor="end" font-size="16">9.38</text>
+<rect x="394" y="106" width="352" height="396" rx="10" fill="white"/>
+<text x="410" y="141" font-size="21" font-weight="bold">Peak working set</text>
+<text x="410" y="167" font-size="13">Maximum MiB across 10 fresh processes</text>
+<text x="410" y="205" font-size="16">10,000 flat</text>
+<rect x="410" y="215" width="158.207" height="15" rx="2" fill="#68758a"/>
+<text x="726" y="229" text-anchor="end" font-size="16">56.35</text>
+<rect x="410" y="239" width="150.256" height="15" rx="2" fill="#00776d"/>
+<text x="726" y="253" text-anchor="end" font-size="16">53.52</text>
+<text x="410" y="304" font-size="16">10,000 with 79,936 edges</text>
+<rect x="410" y="314" width="244.000" height="15" rx="2" fill="#68758a"/>
+<text x="726" y="328" text-anchor="end" font-size="16">86.91</text>
+<rect x="410" y="338" width="166.432" height="15" rx="2" fill="#00776d"/>
+<text x="726" y="352" text-anchor="end" font-size="16">59.28</text>
+<text x="410" y="403" font-size="16">Spryker</text>
+<rect x="410" y="413" width="164.655" height="15" rx="2" fill="#68758a"/>
+<text x="726" y="427" text-anchor="end" font-size="16">58.65</text>
+<rect x="410" y="437" width="142.996" height="15" rx="2" fill="#00776d"/>
+<text x="726" y="451" text-anchor="end" font-size="16">50.93</text>
+<rect x="764" y="106" width="352" height="396" rx="10" fill="white"/>
+<text x="780" y="141" font-size="21" font-weight="bold">Full model speedup</text>
+<text x="780" y="167" font-size="13">Relative to RF, 12 interleaved rounds</text>
+<text x="780" y="205" font-size="16">100 suites</text>
+<rect x="780" y="215" width="188.986" height="15" rx="2" fill="#68758a"/>
+<text x="1096" y="229" text-anchor="end" font-size="16">1.44×</text>
+<rect x="780" y="239" width="241.152" height="15" rx="2" fill="#00776d"/>
+<text x="1096" y="253" text-anchor="end" font-size="16">1.83×</text>
+<text x="780" y="304" font-size="16">1,000 suites</text>
+<rect x="780" y="314" width="190.820" height="15" rx="2" fill="#68758a"/>
+<text x="1096" y="328" text-anchor="end" font-size="16">1.45×</text>
+<rect x="780" y="338" width="239.650" height="15" rx="2" fill="#00776d"/>
+<text x="1096" y="352" text-anchor="end" font-size="16">1.82×</text>
+<text x="780" y="403" font-size="16">10,000 suites</text>
+<rect x="780" y="413" width="182.443" height="15" rx="2" fill="#68758a"/>
+<text x="1096" y="427" text-anchor="end" font-size="16">1.39×</text>
+<rect x="780" y="437" width="244.000" height="15" rx="2" fill="#00776d"/>
+<text x="1096" y="451" text-anchor="end" font-size="16">1.85×</text>
+<text x="36" y="540" font-size="15">Index workers use four readers. RSS growth includes allocator and runtime overhead. Lower memory is better.</text>
+<text x="36" y="565" font-size="15">Model speedup compares path-to-validated-File calls without an index. Higher is better. Each panel uses its own scale.</text>
+</g></svg>
