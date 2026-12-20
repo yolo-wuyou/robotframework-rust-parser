@@ -77,6 +77,8 @@ def main(name):
                                 ("index_parity", "index")):
                 jobs.append(pool.submit(run, [*PY, f"tests/{test}.py", out / f"{suite}-{label}"],
                                         settings))
+            jobs.append(pool.submit(run, [*PY, "tests/index_parity.py", out / f"spill-{label}",
+                                          "--staging"], settings))
             for suite in ("manifest", "budget", "staging"):
                 jobs.append(pool.submit(run, [*PY, f"tests/{suite}_parity.py", out / f"{suite}-{label}",
                                               "--threads", "1" if label == "pinned" else "4"], settings))
@@ -95,6 +97,7 @@ def main(name):
                     (manifest / "differences.jsonl").stat().st_size):
                 raise RuntimeError((manifest, summary))
         for suite, expected in (("iter", (11116, 44464, 0, 0)),
+                                ("spill", (12491, 49962, 2, 0)),
                                 ("index", (12491, 49962, 2, 0))):
             folder = out / f"{suite}-{ref}"
             rows = json.loads((folder / "summary.json").read_bytes())["results"].values()

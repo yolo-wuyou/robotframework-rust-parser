@@ -156,6 +156,31 @@ def test_same_cost_per_byte_ties_and_timing_excludes_consumer(tmp_path, monkeypa
     assert idx.rebuild_ns == (1, 1, 30)
 
 
+@pytest.mark.parametrize("policy", ["size", "cost"])
+def test_many_small_files_late_read_failure_and_recovery(tmp_path, policy):
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    files = [suite(tmp_path / f"{i}.robot", str(i)) for i in range(541)]
+    graph = {p: [files[-1]] for p in files[:-1]}
+    idx = rf.ProjectIndex(threads=4, staging_dir=scratch, cache_policy=policy,
+                          max_cache_bytes=files[-1].stat().st_size)
+    assert events(idx, files, dependencies=graph) == [(p, "added") for p in files]
+    # The last input wins admission despite its position. Change its contents
+    # before an update that cannot commit, then retry with a reordered manifest.
+    suite(files[-1], "XYZ")
+    previous = (len(idx), idx.staged_bytes, idx.stored_bytes, idx.rebuild_ns)
+    missing = [tmp_path / "first.robot", tmp_path / "second.robot"]
+    with pytest.raises(DataError, match="first[.]robot"):
+        next(idx.update(files + missing, dependencies=graph))
+    assert previous == (len(idx), idx.staged_bytes, idx.stored_bytes, idx.rebuild_ns)
+    assert not list(scratch.iterdir())
+    changes = list(idx.update(reversed(files), dependencies=graph))
+    assert [c.path for c in changes] == files[::-1]
+    assert [c.kind for c in changes] == ["modified"] + ["invalidated"] * (len(files) - 1)
+    assert changes[0].model.sections[0].body[0].name == "XYZ"
+    assert not list(scratch.iterdir())
+
+
 def test_default_does_not_time_or_use_scratch(tmp_path, monkeypatch):
     a = suite(tmp_path / "a.robot", "A")
     monkeypatch.setattr(project, "_clock", lambda: pytest.fail("unexpected timing"))

@@ -1,16 +1,16 @@
 # robotframework-rust-parser
 
-[English](README.md) · [0.8.0 验收报告](docs/STAGING.zh-CN.md) · [0.7.1 验收报告](docs/BUDGET.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
+[English](README.md) · [0.8.1 验收报告](docs/WINDOWS.zh-CN.md) · [0.8.0 验收报告](docs/STAGING.zh-CN.md) · [0.7.1 验收报告](docs/BUDGET.zh-CN.md) · [性能数据](BENCHMARKS.md) · [API](docs/API.md) · [开源和 PR 路线](docs/OPEN_SOURCE.zh-CN.md)
 
 这是一个独立、可选用的 Robot Framework Rust 解析前端。返回上游的 Token 和 File 对象，不覆盖已安装的 robot 包，也不自动修改 robot 命令行。完整实现范围见[架构图](docs/ARCHITECTURE.md)。
 
 ## 在 Windows 使用
 
-本机验证环境为 CPython 3.12 x64。0.8.0 的交付 wheel 位于 dist/staging。Rust 负责分词、标准节标题、赋值目标识别、VAR 选项、RETURN 候选、文件内容比较与压缩、有界临时文件暂存、按重建成本或体积的预算淘汰与依赖失效传播。RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
+本机验证环境为 CPython 3.12 x64。0.8.1 的交付 wheel 位于 dist/windows。Rust 负责分词、标准节标题、赋值目标识别、VAR 选项、RETURN 候选、文件内容比较与压缩、有界临时文件暂存、按重建成本或体积的预算淘汰与依赖失效传播。RF 确认上下文、处理模板、复杂控制流、建模与校验。可用独立虚拟环境安装本地文件，由 pip 安装 Robot Framework 7.5.x 依赖。
 
 ```powershell
 python -m venv .local\demo
-.\.local\demo\Scripts\python.exe -m pip install .\dist\staging\robotframework_rust_parser-0.8.0-cp312-cp312-win_amd64.whl
+.\.local\demo\Scripts\python.exe -m pip install .\dist\windows\robotframework_rust_parser-0.8.1-cp312-cp312-win_amd64.whl
 .\.local\demo\Scripts\python.exe -c "from robotframework_rust_parser import get_model; print(get_model('*** Test Cases ***\nDemo\n    No Operation\n').sections[0].body[0].name)"
 ```
 
@@ -98,6 +98,8 @@ python -B tests/budget_parity.py .local/budget-check --threads 4
 测试读取 refs.json 固定的源码。目录和结果文件须使用新名字，避免覆盖历史结果。详见[基准复现](benchmarks/README.md)。Linux 和 macOS 可参照英文 README，CI 配置尚未通过远端执行。
 
 ## 选择使用方式
+
+0.8.1 双版本 624,155 项比较零差异。1,000 个小文件全部暂存时，四线程扫描耗时从 32.59 降到 16.48 ms。此项不含建模。[验收报告](docs/WINDOWS.zh-CN.md)另列完整建模和导入编辑实验。
 
 0.7.0 和 0.7.1 两轮 Release 各完成 518,900 项差分，涵盖两版 RF、默认增量清单和预算淘汰，差异为零。见[实测报告](docs/BUDGET.zh-CN.md)及[集成测试方法](tests/integration/README.md)。
 

@@ -1,0 +1,87 @@
+{
+  "datasets": {
+    "helsinki": {
+      "files": 51,
+      "bytes": 407435,
+      "lines": 9054,
+      "sha256": "8979ac51b9b63f095266a3a319089c47942dbb93993e8c83fbae491b21cd6d07"
+    },
+    "spryker": {
+      "files": 1064,
+      "bytes": 11332897,
+      "lines": 136411,
+      "sha256": "d94642ecedb551a3bea7f6803df5719ce4284615ec62f86c50a8ea9b13b0b89b"
+    },
+    "n10": {
+      "files": 10,
+      "bytes": 1170,
+      "lines": 64,
+      "sha256": "f654b1720b5b8d44881cb3ca58c9eec8a58c5f9265fc9f93b50c275c54ef86aa"
+    },
+    "n100": {
+      "files": 100,
+      "bytes": 11838,
+      "lines": 640,
+      "sha256": "1e4d1d6f3522d922d407e1ab4ebd867b847934f676bcda9874b296cfe2163f26"
+    },
+    "n1000": {
+      "files": 1000,
+      "bytes": 120318,
+      "lines": 6400,
+      "sha256": "58c465b825aeb3933d788d5da3c87957913f849c88ee0ab88e24127a9e2ec5d9"
+    },
+    "n10000": {
+      "files": 10000,
+      "bytes": 1223118,
+      "lines": 64000,
+      "sha256": "ce0661b5381714591b813197521a1c23d4eb2eea38b45454048093d0ad9e71e2"
+    },
+    "stress": {
+      "files": 1,
+      "bytes": 1050025,
+      "lines": 30002,
+      "sha256": "1d0561bb2534f0256f99912343816a18e5ccb294f5eb131a884cb18956f588f2"
+    }
+  },
+  "revisions": {
+    "upstream": [
+      "robotframework/robotframework",
+      "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d"
+    ],
+    "helsinki": [
+      "City-of-Helsinki/tilavarauspalvelu-robot",
+      "b00dec83db75521b447eca8e30e3afac8e67f5e5"
+    ],
+    "spryker": [
+      "spryker/robotframework-suite-tests",
+      "55de5c73a4d83cd5b7aeb192c8cc4aec2149480b"
+    ]
+  },
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "physical": 16,
+  "logical": 32,
+  "ram": 33521242112,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "robot": "7.5.2.dev1",
+  "psutil": "7.2.2",
+  "repeat": 10,
+  "threads": 8,
+  "modes": [
+    "rs-model",
+    "rs-core",
+    "rs-one",
+    "rs-many",
+    "rs-stages",
+    "rs-profile"
+  ],
+  "timestamp": "2026-12-20T14:05:14.786732+08:00",
+  "revision": "eddba3794f6ce6da903f26a6765e4c91b1054122",
+  "extension": {
+    "release": true,
+    "sha256": "1158a54455e81290e0c84dd6542f970493e2b9e13a19922fe9834bd1d12edb9d",
+    "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+    "project_sha256": "0e5ad5807c98921f3fb6737c7a76b5aab3431f05b438dd9ee04640f0a26c6ac2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-pc-windows-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5"
+  }
+}

@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 local candidate
 
+- Batched staged parallel reads by actual input length with a bounded prefix per worker. Restored manifest order before handling errors or allocating the staging budget.
+- Added 99,924 zero-budget differential comparisons across two RF versions. Tested late read failures and retries over 541 files, and added both staging checks to CI.
+- Added paired Release scans and an edit replay using the static public Resource graphs from Helsinki and Spryker. The four-thread full-spill scan of 1,000 files took 16.48 ms, down from 32.59 ms in 0.8.0.
+
+- Retained the initial upstream timer failure on both backends and two subsequent clean full-suite runs. See the [0.8.1 acceptance report](docs/WINDOWS.zh-CN.md).
 - Added a matched Release probe for staged and memory-only scans with full and zero quotas.
 
 ## 0.8.0 local candidate

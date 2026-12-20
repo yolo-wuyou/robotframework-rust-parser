@@ -1,5 +1,31 @@
 # Reproducing the measurements
 
+## 0.8.1 staged scans and public import graphs
+
+Run `python -B scripts/check_results.py` for an offline audit, including the original 0.8.0 tables. To regenerate only this round, use `python -B benchmarks/windows_report.py .local/windows-tables` with a fresh output directory. This archive targets CPython 3.12.10, Windows x64 GNU and the three revisions in refs.json.
+
+For new measurements, use a new build name and fresh paths. The commands below assume the 0.8.0 installation named `staging` and both RF versions are present. The collector loads only Release binaries matching the archived extension hashes. Run timing commands sequentially.
+
+```powershell
+python -B benchmarks/windows.py .local/probes/precheck staging
+python -B scripts/round.py newscan
+python -B scripts/check_next.py newscan
+python -B benchmarks/windows.py .local/probes/paired-newscan staging newscan
+python -B benchmarks/working_set.py .local/probes/after-newscan newscan
+python -B tests/upstream_suites.py .local/probes/parsing-newscan.json parsing --label newscan
+python -B tests/upstream_suites.py .local/probes/units-newscan.json utest --label newscan
+python -B benchmarks/clock_resolution.py .local/probes/clock-newscan.json
+python -B tests/upstream_suites.py .local/probes/units-newscan-repeat1.json utest --label newscan
+python -B tests/upstream_suites.py .local/probes/units-newscan-repeat2.json utest --label newscan
+python -B benchmarks/edit_replay.py .local/probes/edit-newscan newscan
+```
+
+`windows.py` separates native file scanning, materializing Python bytes, and finishing admission on 1,000 generated files. Reads come from a warm filesystem with a fresh empty index in each trial. Each forward and reverse pair balances early and late positions. An all-resident scan isolates the scheduling decision. A zero limit forces every nonempty payload through scratch. This probe never constructs ASTs.
+
+`working_set.py` uses 12 independent processes per configuration. It measures memory at the first and middle events and after commit, plus process high-water marks. It also records ten timings per input on the two public projects and generated suites. Historical runs are kept separate from the paired scan comparison.
+
+`edit_replay.py` resolves static Resource statements against the pinned manifests once, including literal `${CURDIR}`. Any unresolved target fails the benchmark. The original paths determine graph edges. Private copies replace a highly referenced resource and a leaf for equal-length edits at a fixed timestamp. The experiment uses suite models according to file suffix, with a fixed dependency map and no runtime import execution. It compares a pure Python exact-byte cache, an unlimited four-thread index and two half-budget indexes with staging, rotating their order for 12 trials. The initial build is unlimited in all configurations. Timings include scanning, propagation, model construction and outline updates. Reference outline hashes, dirty-set checks and scratch checks are outside the timer. This is a scripted trace over public files. No editor telemetry is used.
+
 ## 0.7.1 validation follow-up
 
 Use `python -B benchmarks/leaves_report.py .local/new-validation-tables` to rebuild the comparison from captured results. The second candidate label is leaves. It changes the statement dispatch in the validator and the package version. The Rust and project index sources are identical to 0.7.0. Use a fresh label for a new build and new output paths. The commands below assume the earlier two verified installations are present.

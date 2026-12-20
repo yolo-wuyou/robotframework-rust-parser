@@ -1,14 +1,12 @@
 # 后续交接
 
-阶段 30 已封存 `python -B benchmarks/windows.py results/windows/before-staging staging`，后续使用不同输出目录与 `staging`、新版本两个参数交错对照。
+最新本地候选为 **0.8.1**，实验标签 `windows`。先读[验收报告](docs/WINDOWS.zh-CN.md)和[复现说明](benchmarks/README.md)。PowerShell 在本仓库点入 `. .\scripts\dev.ps1`，指向 `.local/install-windows` 和固定上游。wheel 在 `dist/windows`。使用 `python -B scripts/check_results.py` 审计所有归档。下一轮必须使用新的构建标签和结果路径。
 
-当前本地候选为 **0.8.0**，标签 `staging`。执行 `. .\scripts\dev.ps1` 选择 `.local/install-staging` 及固定 RF 源码。wheel 在 `dist/staging`。先读[0.8.0 中文验收](docs/STAGING.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
+[新版本](results/next/windows)含 12 项输入哈希、Release 构建、两套 RF 共 624,155 项差分及性能原始数据。[本轮实验](results/windows)含基线、交错扫描、工作集、真实导入图脚本回放和上游集成。完整单测首测两端各有一项时钟失败，后两次完整复测通过，所有记录都要保留。默认建议保持完整索引。无真实 IDE 遥测，未验证其他平台。没有对外发布或提交 PR 的授权。
 
-0.8.0 构建与全量差分在 `results/next/staging`，工作集与成本策略实测在 `results/staging/after-staging`（对照基线 `results/staging/before-leaves` 保留未改）。两套 RF 合计 524,222 项差分（含新增 `tests/staging_parity.py` 的 5,322 项），零差异；Rust 23 项、两套 pytest 各 267 项、327 项上游解析单测、上游解析验收两端 297 项和完整单测两端 2,463 项（各 1 项 Python 3.13 跳过）均退出 0。发布或推送均未授权。
+## 0.8.0 历史记录
 
-复测须使用全新的标签与目录。`scripts/round.py` 会依次构建 Release、运行双版本完整差分（含 `manifest`/`budget`/`staging`）、验证上游解析单测并采集独立进程和原生数据。`working_set.py` 复测请使用新输出目录。
-
-后续优先事项：在真实编辑器会话回放热点导入和编辑轨迹，评估多平台（Linux/macOS/Windows MSVC 与 Python 3.13+）与其余上游 `atest` 目录；若获授权再推进开源发布或上游最小 PR。
+0.8.0 的标签为 `staging`，提交 `2baae75`。[验收报告](docs/STAGING.zh-CN.md)和[原始数据](results/staging)已复核。该版本首次引入 `staging_dir` 和 `cache_policy="cost"`，是 0.8.1 的同进程交错对照。历史的 524,222 项比较和首轮压力数据保留在原位置。
 
 ## 0.7.1 历史记录
 

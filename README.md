@@ -2,6 +2,8 @@
 
 [中文说明](README.zh-CN.md) · [API](docs/API.md) · [Measurements](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
+[0.8.1 evaluation in Chinese](docs/WINDOWS.zh-CN.md) · [Scan timings](docs/performance/windows/scan.csv) · [Import edit replay](docs/performance/windows/edits.csv)
+
 [0.8.0 report in Chinese](docs/STAGING.zh-CN.md) · [Staging memory](docs/performance/staging/heavy.csv) · [Cost admission](docs/performance/staging/projects.csv) · [0.7.1 report](docs/BUDGET.zh-CN.md)
 
 An independent experimental Rust front end for Robot Framework. It returns the original mutable RF Token and File classes. Importing it leaves existing RF entry points untouched.
@@ -21,11 +23,11 @@ Activate with `.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activat
 ```sh
 python -m pip install -r requirements-dev.txt
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.8.0
+python -m pip install --no-index --no-deps --find-links dist/local robotframework-rust-parser==0.8.1
 python -m pip install "robotframework>=7.5,<7.6"
 ```
 
-The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/staging in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
+The wheel depends on Robot Framework 7.5.x. Use a new output directory for each build. The local CPython 3.12 x64 Windows wheel is in dist/windows in the development workspace. It has not been published. [Build details](docs/BUILD.md) cover the path remapping and package integrity checks.
 
 ```python
 from robotframework_rust_parser import get_model, get_tokens
@@ -105,6 +107,8 @@ cargo bench --locked --bench tokenizer
 The corpus command downloads the exact public revisions in refs.json, without running their Robot suites. Validation uses the RF checkout by default. For a separate installation test, set RF_TEST_INSTALLED_VERSION to the installed RF version and run tests/differential.py without the checkout on PYTHONPATH. The original parser is the oracle. Output directories must be new. [Benchmark instructions](benchmarks/README.md) explain the cache and output boundaries. See [known issues](KNOWN_ISSUES.md) before adoption. These are opt-in parser functions, with no CLI interception.
 
 ## Project status
+
+0.8.1 passed 624,155 comparisons including zero-budget staging on both RF versions. In 12 paired trials the four-worker native scan of 1,000 small suites with all payloads staged fell from 32.59 ms to 16.48 ms. These timings exclude model construction. [Results and limits](docs/WINDOWS.zh-CN.md) include the model and edit measurements.
 
 The 0.7.0 and 0.7.1 Release wheels each matched 518,900 differential checks across RF 7.5.1 and the pinned development version. The runs cover default and budgeted indexes. See the [integration procedure](tests/integration/README.md) and [recorded outcomes](docs/BUDGET.zh-CN.md).
 

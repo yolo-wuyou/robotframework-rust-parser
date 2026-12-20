@@ -46,6 +46,8 @@ jobs:
       - run: python tests/index_parity.py .local/project
       - run: python tests/manifest_parity.py .local/manifest --threads 1
       - run: python tests/budget_parity.py .local/budget --threads 1
+      - run: python tests/staging_parity.py .local/staging --threads 1
+      - run: python tests/index_parity.py .local/spill --staging
       - run: python tests/section_matrix.py .local/sections-pinned
       - run: python tests/preloaded.py .local/preloaded
       - run: python tests/section_matrix.py .local/sections-released
@@ -58,6 +60,12 @@ jobs:
         env:
           RF_TEST_INSTALLED_VERSION: "7.5.1"
       - run: python tests/manifest_parity.py .local/manifest-released --threads 4
+        env:
+          RF_TEST_INSTALLED_VERSION: "7.5.1"
+      - run: python tests/staging_parity.py .local/staging-released --threads 4
+        env:
+          RF_TEST_INSTALLED_VERSION: "7.5.1"
+      - run: python tests/index_parity.py .local/spill-released --staging
         env:
           RF_TEST_INSTALLED_VERSION: "7.5.1"
       - run: python tests/budget_parity.py .local/budget-released --threads 4

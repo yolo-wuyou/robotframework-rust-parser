@@ -31,15 +31,15 @@ def staging_deltas():
         assert not (folder / "differences.jsonl").read_bytes()
 
 
-def heavy():
+def heavy(phases=(
+    (DATA / "before-leaves", "leaves", ("memory",)),
+    (DATA / "after-staging", "staging", ("memory", "scratch")),
+)):
     rows = []
     spec = None
-    for phase, label, modes in (
-        ("before-leaves", "leaves", ("memory",)),
-        ("after-staging", "staging", ("memory", "scratch")),
-    ):
+    for directory, label, modes in phases:
         for mode in modes:
-            record = read(DATA / phase / f"heavy-{mode}.json")
+            record = read(directory / f"heavy-{mode}.json")
             if spec is None:
                 spec = record["dataset"]
             else:
@@ -74,17 +74,17 @@ def heavy():
     return rows
 
 
-def projects():
+def projects(phases=(
+    (DATA / "before-leaves", "leaves", ("memory",)),
+    (DATA / "after-staging", "staging", ("memory", "cost", "both")),
+)):
     rows = []
     costs = []
     for ds in REAL:
         expected_spec = None
         expected_digest = None
-        for phase, label, modes in (
-            ("before-leaves", "leaves", ("memory",)),
-            ("after-staging", "staging", ("memory", "cost", "both")),
-        ):
-            cost_rec = read(DATA / phase / f"{ds}-costs.json")
+        for directory, label, modes in phases:
+            cost_rec = read(directory / f"{ds}-costs.json")
             if expected_spec is None:
                 expected_spec = cost_rec["dataset"]
                 expected_digest = cost_rec["digest"]
@@ -100,7 +100,7 @@ def projects():
                 median(per_file), p90, max(per_file),
             ))
             for mode in modes:
-                record = read(DATA / phase / f"{ds}-{mode}.json")
+                record = read(directory / f"{ds}-{mode}.json")
                 assert record["dataset"] == expected_spec and record["digest"] == expected_digest
                 assert record["label"] == label and record["mode"] == mode and record["threads"] == 4
                 assert record["extension"] == hashes(label)

@@ -1,0 +1,9 @@
+run,case,v1_us,v2_us,candidate_us,vs_v2
+staging,space,173.615,170.037,165.909,1.0249
+staging,pipes,196.69,214.786,164.571,1.3051
+staging,continued,248.18,245.96,161.034,1.5274
+staging,long_chain,564.981,568.215,343.431,1.6545
+windows,space,144.962,148.109,136.026,1.0888
+windows,pipes,189.976,198.435,147.401,1.3462
+windows,continued,224.459,225.606,144.157,1.565
+windows,long_chain,508.487,515.396,320.683,1.6072

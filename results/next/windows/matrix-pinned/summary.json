@@ -1,0 +1,8 @@
+{
+  "robot": "7.5.2.dev1",
+  "seed": 5616,
+  "cases": 600,
+  "comparisons": 10800,
+  "matching_exceptions": 0,
+  "mismatches": 0
+}

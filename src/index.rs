@@ -103,6 +103,59 @@ impl Payload {
 
 type Spill<'a, E> = dyn FnMut(usize, &Payload) -> Result<bool, E> + 'a;
 
+// A worker may accumulate a small prefix, then at most one input of
+// arbitrary size. Charge actual lengths, never a stat or an old snapshot.
+// Limit the count too, including empty files with zero byte cost.
+const PREFIX_BYTES: usize = 8 * 1024;
+const MAX_BATCH_FILES: usize = 128;
+
+struct Scanned {
+    path: PathBuf,
+    size: usize,
+    bytes: Arc<Payload>,
+    kind: Option<Change>,
+    fresh: bool,
+}
+
+fn scan_staged<E>(
+    pool: &rayon::ThreadPool,
+    paths: Vec<PathBuf>,
+    read: impl Fn((usize, PathBuf)) -> io::Result<Scanned> + Sync,
+    mut accept: impl FnMut(io::Result<Scanned>) -> Result<(), E>,
+) -> Result<(), E> {
+    let mut left = paths.len();
+    let items = std::sync::Mutex::new(paths.into_iter().enumerate());
+    let mut ordered = Vec::new();
+    while left > 0 {
+        let batches = pool.broadcast(|_| {
+            let mut batch = Vec::new();
+            let mut remaining = PREFIX_BYTES;
+            for _ in 0..MAX_BATCH_FILES {
+                // Release the iterator lock before I/O, comparison or encoding.
+                let item = items.lock().unwrap().next();
+                let Some((i, path)) = item else { break };
+                let result = read((i, path));
+                let size = result.as_ref().map_or(remaining, |file| file.size);
+                batch.push((i, result));
+                if size >= remaining {
+                    break;
+                }
+                remaining -= size;
+            }
+            batch
+        });
+        ordered.extend(batches.into_iter().flatten());
+        // The claimed indices are a contiguous prefix. Restore manifest order
+        // for error reporting, budget allocation and all visible events.
+        ordered.sort_unstable_by_key(|(i, _)| *i);
+        left -= ordered.len();
+        for (_, result) in ordered.drain(..) {
+            accept(result)?;
+        }
+    }
+    Ok(())
+}
+
 struct Entry {
     path: Box<Path>,
     size: usize,
@@ -405,22 +458,28 @@ impl Snapshot {
                     (Arc::new(Payload::new(raw)), Some(reason), true)
                 }
             };
-            Ok::<_, io::Error>((path, size, bytes, change, fresh))
+            Ok::<_, io::Error>(Scanned {
+                path,
+                size,
+                bytes,
+                kind: change,
+                fresh,
+            })
         };
         let mut entries = Vec::with_capacity(n);
         let mut byte_count = 0;
         let mut stored_bytes = 0;
         let mut evicted_files = 0;
         let staging = spill.is_some();
-        let mut accept = |result: io::Result<_>| -> Result<(), E> {
+        let mut accept = |result: io::Result<Scanned>| -> Result<(), E> {
             let i = entries.len();
-            let (path, size, bytes, kind, fresh): (
-                PathBuf,
-                usize,
-                Arc<Payload>,
-                Option<Change>,
-                bool,
-            ) = result.map_err(|err| ScanError::Read(i, err))?;
+            let Scanned {
+                path,
+                size,
+                bytes,
+                kind,
+                fresh,
+            } = result.map_err(|err| ScanError::Read(i, err))?;
             if kind.is_some() {
                 changes[i] = kind;
             }
@@ -457,26 +516,24 @@ impl Snapshot {
                 .num_threads(workers)
                 .build()
                 .map_err(|e| ScanError::Pool(e.to_string()))?;
-            // Bound the in-flight payloads. Keep larger batches on the default
-            // memory-only path to amortize scheduling for tiny files.
-            let width = if staging {
-                workers
+            if staging {
+                scan_staged(&pool, paths, read_one, accept)?;
             } else {
-                workers.max(512).min(n)
-            };
-            let mut items = paths.into_iter().enumerate();
-            let mut window = Vec::with_capacity(width);
-            let mut results = Vec::with_capacity(width);
-            while items.len() != 0 {
-                window.extend(items.by_ref().take(width));
-                pool.install(|| {
-                    window
-                        .par_drain(..)
-                        .map(read_one)
-                        .collect_into_vec(&mut results)
-                });
-                for result in results.drain(..) {
-                    accept(result)?;
+                let width = workers.max(512).min(n);
+                let mut items = paths.into_iter().enumerate();
+                let mut window = Vec::with_capacity(width);
+                let mut results = Vec::with_capacity(width);
+                while items.len() != 0 {
+                    window.extend(items.by_ref().take(width));
+                    pool.install(|| {
+                        window
+                            .par_drain(..)
+                            .map(read_one)
+                            .collect_into_vec(&mut results)
+                    });
+                    for result in results.drain(..) {
+                        accept(result)?;
+                    }
                 }
             }
         }
@@ -515,6 +572,73 @@ mod tests {
 
     fn paths(n: usize) -> Vec<PathBuf> {
         (0..n).map(|i| PathBuf::from(i.to_string())).collect()
+    }
+
+    #[test]
+    fn staged_prefix_limits_and_manifest_order() {
+        use std::sync::atomic::{AtomicUsize, Ordering::SeqCst};
+        let n = 1103;
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(4)
+            .build()
+            .unwrap();
+        for (size, bound) in [
+            (0, MAX_BATCH_FILES),
+            (127, PREFIX_BYTES.div_ceil(127)),
+            (PREFIX_BYTES - 1, 2),
+            (PREFIX_BYTES, 1),
+            (PREFIX_BYTES + 1, 1),
+        ] {
+            let calls = AtomicUsize::new(0);
+            let mut seen = 0;
+            scan_staged::<ScanError>(
+                &pool,
+                paths(n),
+                |(i, path)| {
+                    calls.fetch_add(1, SeqCst);
+                    assert_eq!(path, PathBuf::from(i.to_string()));
+                    Ok(Scanned {
+                        path,
+                        size,
+                        bytes: Arc::new(Payload::new(vec![0; size])),
+                        kind: Some(Change::Added),
+                        fresh: true,
+                    })
+                },
+                |result| {
+                    assert!(calls.load(SeqCst) - seen <= bound * pool.current_num_threads());
+                    assert_eq!(result.unwrap().path, PathBuf::from(seen.to_string()));
+                    seen += 1;
+                    Ok(())
+                },
+            )
+            .unwrap();
+            assert_eq!((seen, calls.load(SeqCst)), (n, n));
+        }
+    }
+
+    #[test]
+    fn staged_read_errors_abort_at_first_manifest_position() {
+        let mut accepted = Vec::new();
+        let result = Snapshot::default().scan_graph::<ScanError>(
+            paths(1103),
+            vec![],
+            &[],
+            4,
+            |path| match path.to_str().unwrap() {
+                "600" => Err(io::ErrorKind::PermissionDenied.into()),
+                "601" => Err(io::ErrorKind::NotFound.into()),
+                _ => Ok(vec![1; 93]),
+            },
+            Some(&mut |i, _| {
+                accepted.push(i);
+                Ok(true)
+            }),
+        );
+        assert!(
+            matches!(result, Err(ScanError::Read(600, e)) if e.kind() == io::ErrorKind::PermissionDenied)
+        );
+        assert_eq!(accepted, (0..600).collect::<Vec<_>>());
     }
 
     #[test]

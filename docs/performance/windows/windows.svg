@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 498" role="img">
+<title>Scan latency and exact-cache edit speedups in two public projects</title>
+<rect width="1080" height="498" fill="#f5f7fa"/>
+<g fill="#122f43" font-family="Segoe UI,Arial,sans-serif">
+<text x="34" y="47" font-size="26" font-weight="700">Robot Framework   /   Incremental indexing</text>
+<text x="34" y="76" font-size="16">Windows x64 · CPython 3.12 · Release · 12 interleaved trials · median</text>
+<rect x="24" y="100" rx="12" width="508" height="372" fill="white"/>
+<text x="46" y="138" font-size="21" font-weight="600">1,000 files · native scan</text>
+<text x="46" y="163" font-size="15">0.8.0 (gray) vs 0.8.1 (green) · lower is better</text>
+<text x="46" y="199" font-size="15">Full quota, no staging</text>
+<rect x="46" y="206" width="141.540" height="12" rx="2" fill="#8190a3"/>
+<text x="504" text-anchor="end" y="217" font-size="14">12.96 ms</text>
+<rect x="46" y="224" width="134.537" height="12" rx="2" fill="#00766b"/>
+<text x="504" text-anchor="end" y="235" font-size="14">12.32 ms</text>
+<text x="46" y="266" font-size="15">Full quota, staging enabled</text>
+<rect x="46" y="273" width="287.188" height="12" rx="2" fill="#8190a3"/>
+<text x="504" text-anchor="end" y="284" font-size="14">26.29 ms</text>
+<rect x="46" y="291" width="138.063" height="12" rx="2" fill="#00766b"/>
+<text x="504" text-anchor="end" y="302" font-size="14">12.64 ms</text>
+<text x="46" y="333" font-size="15">Zero quota, no staging</text>
+<rect x="46" y="340" width="145.039" height="12" rx="2" fill="#8190a3"/>
+<text x="504" text-anchor="end" y="351" font-size="14">13.28 ms</text>
+<rect x="46" y="358" width="141.603" height="12" rx="2" fill="#00766b"/>
+<text x="504" text-anchor="end" y="369" font-size="14">12.96 ms</text>
+<text x="46" y="400" font-size="15">Zero quota, all inputs staged</text>
+<rect x="46" y="407" width="356.000" height="12" rx="2" fill="#8190a3"/>
+<text x="504" text-anchor="end" y="418" font-size="14">32.59 ms</text>
+<rect x="46" y="425" width="180.040" height="12" rx="2" fill="#00766b"/>
+<text x="504" text-anchor="end" y="436" font-size="14">16.48 ms</text>
+<rect x="548" y="100" rx="12" width="508" height="372" fill="white"/>
+<text x="570" y="138" font-size="21" font-weight="600">Edit speedup vs Python byte cache</text>
+<text x="570" y="163" font-size="15">Helsinki (blue) and Spryker (gold) · full caches</text>
+<text x="570" y="199" font-size="15">Build</text>
+<rect x="570" y="206" width="248.609" height="12" rx="2" fill="#27659a"/>
+<text x="1028" text-anchor="end" y="217" font-size="14">2.08×</text>
+<rect x="570" y="224" width="309.609" height="12" rx="2" fill="#ae620a"/>
+<text x="1028" text-anchor="end" y="235" font-size="14">2.59×</text>
+<text x="570" y="266" font-size="15">One leaf edit</text>
+<rect x="570" y="273" width="143.264" height="12" rx="2" fill="#27659a"/>
+<text x="1028" text-anchor="end" y="284" font-size="14">1.20×</text>
+<rect x="570" y="291" width="356.000" height="12" rx="2" fill="#ae620a"/>
+<text x="1028" text-anchor="end" y="302" font-size="14">2.98×</text>
+<text x="570" y="333" font-size="15">High-fanout resource edit</text>
+<rect x="570" y="340" width="242.693" height="12" rx="2" fill="#27659a"/>
+<text x="1028" text-anchor="end" y="351" font-size="14">2.03×</text>
+<rect x="570" y="358" width="316.047" height="12" rx="2" fill="#ae620a"/>
+<text x="1028" text-anchor="end" y="369" font-size="14">2.64×</text>
+<text x="570" y="400" font-size="15">No change</text>
+<rect x="570" y="407" width="193.130" height="12" rx="2" fill="#27659a"/>
+<text x="1028" text-anchor="end" y="418" font-size="14">1.61×</text>
+<rect x="570" y="425" width="343.647" height="12" rx="2" fill="#ae620a"/>
+<text x="1028" text-anchor="end" y="436" font-size="14">2.87×</text>
+</g></svg>

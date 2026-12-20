@@ -1,0 +1,3001 @@
+{
+ "dataset": {
+  "files": 51,
+  "bytes": 407435,
+  "lines": 9054,
+  "sha256": "8979ac51b9b63f095266a3a319089c47942dbb93993e8c83fbae491b21cd6d07"
+ },
+ "label": "windows",
+ "extension": {
+  "sha256": "1158a54455e81290e0c84dd6542f970493e2b9e13a19922fe9834bd1d12edb9d",
+  "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+  "project_sha256": "0e5ad5807c98921f3fb6737c7a76b5aab3431f05b438dd9ee04640f0a26c6ac2"
+ },
+ "threads": 4,
+ "imports": {
+  "edges": 173,
+  "graph": "2b3e73a53296ab816e6cfa0e6d7ce643af01ef54c74f3aae8c4b870610b8dee7",
+  "hot": 44,
+  "direct": 26,
+  "affected": 40,
+  "leaf": 45
+ },
+ "rows": [
+  {
+   "trial": 0,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 126505800,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 14260900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 15661300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 98844500,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2560300,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59700300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 11069700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 10284200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 47168400,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1477900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 57858500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 43741000,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 43394700,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50256800,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36377500,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59722100,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47573000
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44799000,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32550600
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47197300,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32398300
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 51039100,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39339900
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36600000,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32145900
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58316700,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 10371000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 10924000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 45413000,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1547000,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 60204900,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 43724300,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 43015600,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 52561200,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35489300,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58474400,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 46482900
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45881700,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33287500
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 44671400,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32611400
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49978800,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39729500
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36787800,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32349700
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 118741400,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 14590800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 13858300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 96186700,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2600900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58578000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 43921100,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 43757000,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50193000,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 34972000,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58209500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 46345200
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44122900,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32009400
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 44959700,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73939,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32359500
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50751000,
+     "parsed": 46,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39600900
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36460800,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32399700
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 119495900,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 14038700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 12650800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 97579700,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2538900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59364300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 13607900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 12600100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49155300,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1797300,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58802000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 48083500
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 48982500,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33238600
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47213500,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33678500
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 51641400,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73939,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39744800
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35951400,
+     "parsed": 40,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31879900
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 129061200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 15225300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14499600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 101261800,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2645000,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 62397200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 11514900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14441600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50671500,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1357500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58774400,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 46835900,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47180500,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 52005900,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36096000,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 123164200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 14689900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 15033100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 97133200,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2518700,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58195400,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 18831600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 11271800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 48748600,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1517900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59205200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44413100,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 46011800,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 54447800,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36234000,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 60960300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47102300
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45702600,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32885300
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 48599400,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 34330800
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 53449300,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 40983700
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36995700,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33027300
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 62449600,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 11070600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 13047600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 48864200,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1458100,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 60525500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44914700,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47794800,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 52650500,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35674300,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 60923100,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47474000
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 46525600,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32693100
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 45503900,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32511300
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50142000,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39297500
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 37168900,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32310000
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 122970600,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 14296500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14270700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 95627600,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2588500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59209000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45411700,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 42528400,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49956500,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 34873200,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59989000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 46794000
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44865100,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31863000
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 44765500,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31738300
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 52303300,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39686000
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 38764400,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73991,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 34558700
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 126352500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 15301100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 16667800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 100266100,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2483700,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58542100,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 12749400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 11639500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 45888100,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1621200,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59355200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47170200
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 48461600,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33391900
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47692100,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32862600
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 54075100,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 41102800
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 37380400,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33233200
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 121077000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 17846700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 13157600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 98682700,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2648700,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58799600,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 13152800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 11300900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49231300,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2013900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 63461300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 46277600,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 45856500,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 52375900,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35444100,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 123829500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 17085700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14863500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 97847400,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2536900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59661600,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 9631200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 10343900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 46785000,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1753800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58118200,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 43535300,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 41956600,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 51569200,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 34643700,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 57579800,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 46918600
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45493500,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32794900
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 45502200,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33314300
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50565900,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39148100
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35223100,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31601900
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58583700,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 13401300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 11424800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 47631900,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1480600,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59642300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45493800,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 47853300,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 50991000,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35902700,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58486700,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47429200
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45456700,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73939,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32427700
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 44234200,
+     "parsed": 40,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31704900
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49981100,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39711200
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36370900,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32076700
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 121074900,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 12908500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14021200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 94648100,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2454600,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 56628600,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 45799000,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 45910600,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 51237000,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 37101800,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 57541900,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 46555600
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 43528200,
+     "parsed": 43,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31519700
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 44253500,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32380800
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49921500,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39238300
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35568600,
+     "parsed": 43,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 31528200
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 120359500,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 13268200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14445600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 96696600,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2521500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58640000,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 10226100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 10051800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 46373600,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1682900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 59498300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 47308100
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44651000,
+     "parsed": 40,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32190300
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 45875000,
+     "parsed": 43,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 33470100
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 49807700,
+     "parsed": 45,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73939,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": 39854600
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 36479000,
+     "parsed": 40,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 74045,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": 32221600
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 118931400,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 13885000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 14633900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 97521700,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 2728500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 407523,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 57099800,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 12607900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 10095300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 48542400,
+     "parsed": 40,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 1611700,
+     "parsed": 0,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 58048300,
+     "parsed": 51,
+     "required": 51,
+     "digest": "d36114eb34ab807b3dc5c6f609af5efdb03e6ad35d3663f00b1438bcf22e7191",
+     "stored": 148181,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 44269800,
+     "parsed": 38,
+     "required": 1,
+     "digest": "2d43623f9a87692775cdfb308a289956f05b84555e7a1e60f1d996fc5fdb66df",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 42995800,
+     "parsed": 38,
+     "required": 1,
+     "digest": "d16101c0bab290ca21aed5c0b4b3d3b508b3f13d3b93690e21cb48c5eb55ea52",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 51986600,
+     "parsed": 44,
+     "required": 40,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 4744,
+     "cap": 74090,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 35944500,
+     "parsed": 38,
+     "required": 0,
+     "digest": "f5a7c84a8d200ba7af06dff13a8f8f66abcc2a618ea95638e36fee24bf5663c5",
+     "stored": 73962,
+     "staged": 2536,
+     "cap": 74090,
+     "rebuild_ns": null
+    }
+   ]
+  }
+ ]
+}

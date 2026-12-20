@@ -1,0 +1,3001 @@
+{
+ "dataset": {
+  "files": 1064,
+  "bytes": 11332897,
+  "lines": 136411,
+  "sha256": "d94642ecedb551a3bea7f6803df5719ce4284615ec62f86c50a8ea9b13b0b89b"
+ },
+ "label": "windows",
+ "extension": {
+  "sha256": "1158a54455e81290e0c84dd6542f970493e2b9e13a19922fe9834bd1d12edb9d",
+  "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+  "project_sha256": "0e5ad5807c98921f3fb6737c7a76b5aab3431f05b438dd9ee04640f0a26c6ac2"
+ },
+ "threads": 4,
+ "imports": {
+  "edges": 3946,
+  "graph": "7d0c456b6c7b0b14df87b25d0f661b793e0290a6f93f95ed406dba0bb9158504",
+  "hot": 1,
+  "direct": 721,
+  "affected": 967,
+  "leaf": 107
+ },
+ "rows": [
+  {
+   "trial": 0,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1961949000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 61807600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 56328000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1909072000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 57935800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 788060900,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 18489500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 17978700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 732987700,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 20538300,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 777051000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 450238000,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 427166500,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 758034200,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 421322200,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 0,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 799152200,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 738253000
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 241609300,
+     "parsed": 628,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152759,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194360100
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 232942200,
+     "parsed": 631,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152825,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 186881100
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 759733500,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152879,
+     "staged": 33781,
+     "cap": 1153001,
+     "rebuild_ns": 682931200
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 244488600,
+     "parsed": 629,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152845,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 191476900
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 746789600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 20854200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 20757900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 765473600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18140900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 764294000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 407838200,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 401738400,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 738439600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 390991700,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 768370400,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 708574500
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 241941300,
+     "parsed": 629,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152874,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 190514100
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 241066500,
+     "parsed": 640,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152722,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 193346100
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 751790300,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152893,
+     "staged": 34702,
+     "cap": 1153001,
+     "rebuild_ns": 676294400
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 233325600,
+     "parsed": 624,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152782,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 186870200
+    }
+   ]
+  },
+  {
+   "trial": 1,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 2034561800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 58712400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 54136900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1974521700,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 54831000,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 755297800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 406451200,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 392606100,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 744589100,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 401814200,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 790692700,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 729083300
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 234345400,
+     "parsed": 631,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152974,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 184944200
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 237701000,
+     "parsed": 636,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152979,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 186158700
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 741054800,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152949,
+     "staged": 33687,
+     "cap": 1153001,
+     "rebuild_ns": 659970400
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 231069400,
+     "parsed": 632,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152890,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188261400
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 2016430000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 59009600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 50771800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1948150600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 54246100,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 2,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 751370500,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 19691700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19838200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 728412800,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 16562200,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 751226000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 693237500
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 234592500,
+     "parsed": 633,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152852,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 185900500
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 235530300,
+     "parsed": 632,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152686,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 191804600
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 791045900,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152718,
+     "staged": 33748,
+     "cap": 1153001,
+     "rebuild_ns": 712126900
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 242854000,
+     "parsed": 630,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152970,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 191723700
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1970205100,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 59051800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 53996100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1948362200,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 52561800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 749188100,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 18838900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19313400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 726887600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18973600,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 3,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 773764600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 411666400,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 420381300,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 800032000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 401331100,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1978157100,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 58125100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 52598300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1981608200,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 55012500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 791602000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 18342600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19290400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 720578000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18526500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 765193300,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 408806600,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 410030600,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 799548300,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 414191800,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 4,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 760627000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 704474100
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 246357400,
+     "parsed": 630,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152977,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 199726800
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 237340700,
+     "parsed": 638,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152879,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188090900
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 754617200,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152906,
+     "staged": 33646,
+     "cap": 1153001,
+     "rebuild_ns": 679617300
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 228971000,
+     "parsed": 624,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152961,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 185389000
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 756244800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 19453400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19058500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 732673800,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 19484900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 777883800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 393865700,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 394484800,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 739367900,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 410070100,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 772849600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 710268300
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 236418100,
+     "parsed": 631,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152759,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188958700
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 228423900,
+     "parsed": 629,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152960,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 183821700
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 741960200,
+     "parsed": 974,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152994,
+     "staged": 34810,
+     "cap": 1153001,
+     "rebuild_ns": 665397300
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 243654000,
+     "parsed": 632,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152834,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194893900
+    }
+   ]
+  },
+  {
+   "trial": 5,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 2004589600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 59366600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 53175500,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1981739800,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 57209300,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 768488600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 410619100,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 411845600,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 744248300,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 415332100,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 750134400,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 689822000
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 231816200,
+     "parsed": 632,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152807,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 185441300
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 241346800,
+     "parsed": 631,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152794,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194295000
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 766787400,
+     "parsed": 973,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152881,
+     "staged": 35145,
+     "cap": 1153001,
+     "rebuild_ns": 689771300
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 240110300,
+     "parsed": 641,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152855,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194441600
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1977437300,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 57479400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 53128900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1904750600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 54466500,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 6,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 759064000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 22007600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19427400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 742843100,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 20008200,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 785480400,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 724463800
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 242552500,
+     "parsed": 630,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152936,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194056100
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 239116300,
+     "parsed": 635,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152952,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 194458000
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 820209100,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152908,
+     "staged": 33556,
+     "cap": 1153001,
+     "rebuild_ns": 732717200
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 237191500,
+     "parsed": 623,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152890,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188247800
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1983610100,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 56124600,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 51494200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1928097600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 51195600,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 761661100,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 19128900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19966100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 750041000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 32720200,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 7,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 815697400,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 420162400,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 412148400,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 756926200,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 407992900,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 0,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1949664500,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 56871900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 51408000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1937145900,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 53675800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 1,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 769185000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 17899200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 17671400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 729250900,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18872800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 2,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 775029500,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 408533000,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 402294800,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 774337100,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 416579200,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 8,
+   "position": 3,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 760557900,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 701060100
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 232836700,
+     "parsed": 630,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152946,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 189708600
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 272948800,
+     "parsed": 629,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152943,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 220447500
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 805121000,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152688,
+     "staged": 33669,
+     "cap": 1153001,
+     "rebuild_ns": 720690500
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 246726000,
+     "parsed": 629,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152682,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 198544300
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 0,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 775732000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 21859200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 19509900,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 727361700,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18675800,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 1,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 788128800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 412022200,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 416127900,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 757479000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 397783500,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 2,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 746904800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 688161300
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 237136600,
+     "parsed": 635,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152820,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 186946500
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 234030600,
+     "parsed": 630,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152995,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 187508600
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 751668200,
+     "parsed": 971,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152917,
+     "staged": 34323,
+     "cap": 1153001,
+     "rebuild_ns": 674438600
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 239420700,
+     "parsed": 634,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152754,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188645500
+    }
+   ]
+  },
+  {
+   "trial": 9,
+   "position": 3,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1999386300,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 57769700,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 52039200,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1896926000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 52913400,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 0,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 761787000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 408203700,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 400631600,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 751517300,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 403604600,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 1,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 751034700,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 691798400
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 238691800,
+     "parsed": 636,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152910,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 189121100
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 237255500,
+     "parsed": 638,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152785,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 188956400
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 756071200,
+     "parsed": 972,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152986,
+     "staged": 35145,
+     "cap": 1153001,
+     "rebuild_ns": 676863100
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 233434400,
+     "parsed": 627,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152713,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 189685500
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 2,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1949342000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 56859800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 50412100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1895426300,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 51579400,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 10,
+   "position": 3,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 771174000,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 22072400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 21637800,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 763706600,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 19620900,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 0,
+   "mode": "cost",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 791693600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": 727683700
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 240535000,
+     "parsed": 635,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1152910,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 190967500
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 238117700,
+     "parsed": 637,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1152873,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 192137400
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 781605500,
+     "parsed": 974,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152954,
+     "staged": 34496,
+     "cap": 1153001,
+     "rebuild_ns": 697256600
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 248814200,
+     "parsed": 634,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1152852,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": 197171500
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 1,
+   "mode": "python",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 1984475600,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 53795100,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 48817000,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 1930689000,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 54739600,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 11332985,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 2,
+   "mode": "full",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 776966800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 19493300,
+     "parsed": 1,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 18369400,
+     "parsed": 1,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 731432200,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 18045000,
+     "parsed": 0,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    }
+   ]
+  },
+  {
+   "trial": 11,
+   "position": 3,
+   "mode": "size",
+   "samples": [
+    {
+     "state": "build",
+     "elapsed_ns": 744017800,
+     "parsed": 1064,
+     "required": 1064,
+     "digest": "c2b800f0c987693d86ceb7e35ec15e07b3f7e9d7825c59ac58853845d87ea0d6",
+     "stored": 2306002,
+     "staged": 0,
+     "cap": null,
+     "rebuild_ns": null
+    },
+    {
+     "state": "leaf",
+     "elapsed_ns": 403178400,
+     "parsed": 276,
+     "required": 1,
+     "digest": "4c7ee9db157ec9b9de499c2c79b7c6a12964fde373f415b1374f9b472d856682",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "repeat",
+     "elapsed_ns": 402838000,
+     "parsed": 276,
+     "required": 1,
+     "digest": "f516fcc0bbdbb1c70c7e8fe208ca9ebe65750546b555f198ff433c38c6444518",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "resource",
+     "elapsed_ns": 731547900,
+     "parsed": 967,
+     "required": 967,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 36441,
+     "cap": 1153001,
+     "rebuild_ns": null
+    },
+    {
+     "state": "idle",
+     "elapsed_ns": 400440900,
+     "parsed": 275,
+     "required": 0,
+     "digest": "5e90cd2f35d8271f29c77d6fdb97dfd70a5d1631f7bde97a3a7cbb3a39c4edf1",
+     "stored": 1151448,
+     "staged": 2636,
+     "cap": 1153001,
+     "rebuild_ns": null
+    }
+   ]
+  }
+ ]
+}

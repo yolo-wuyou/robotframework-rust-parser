@@ -93,6 +93,29 @@ def upstream_suites():
             assert current == dict(latest, extension=hashes, runs=expected)
             print(version, name, "archived status by backend:",
                   {backend: result["exit_code"] for backend, result in current["runs"].items()})
+        # Archive both the failed clock assertions and the two unchanged full
+        # repeats. These checks do not alter the exit status of live tests.
+        base = RESULTS / "windows"
+        build = read(RESULTS / "next/windows/release/environment.json")
+        hashes = {k: v for k, v in build["extension"].items() if k.endswith("sha256")}
+        passed = latest["runs"]["rust"]
+        clean = dict(latest, extension=hashes, runs=dict(python=passed, rust=passed))
+        if name == "units":
+            timer_failure = dict(passed, failures=["test_timeouts.TestTimer.test_time_left"],
+                                 exit_code=1)
+            assert read(base / "units.json") == dict(
+                clean, runs=dict(python=timer_failure, rust=timer_failure))
+            clock = read(base / "clock.json")
+            assert clock["revision"] == clean["revision"] and clock["python"] == clean["python"]
+            assert clock["monotonic"]["resolution"] == 0.015625
+            assert len(clock["rows"]) == 100 and min(r["slept_ns"] for r in clock["rows"]) >= 10_000_000
+            assert sum(r["after"] >= 1 for r in clock["rows"]) == 34
+            for attempt in (1, 2):
+                assert read(base / f"units-repeat{attempt}.json") == clean
+            print("0.8.1 timer failure on both backends, probe 34/100, both full repeats passed.")
+        else:
+            assert read(base / "parsing.json") == clean
+            print("0.8.1 upstream parsing acceptance passed on both backends.")
         assert latest["extension"] == {k: env["extension"][k] for k in ("sha256", "adapter_sha256")}
         assert first["extension"] == env["extension"]
         assert first["dependencies"] == latest["dependencies"]
@@ -159,7 +182,8 @@ def iterations(name, *runs):
         report = {"small": "small_report.py", "workers": "worker_report.py",
                   "batches": "batch_report.py", "refresh": "refresh_report.py",
                   "compact": "compact_report.py", "budget": "budget_report.py",
-                  "leaves": "leaves_report.py", "staging": "staging_report.py"}.get(name, "iterations.py")
+                  "leaves": "leaves_report.py", "staging": "staging_report.py",
+                  "windows": "windows_report.py"}.get(name, "iterations.py")
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
@@ -184,6 +208,7 @@ if __name__ == "__main__":
     iterations("budget")
     iterations("leaves")
     iterations("staging")
+    iterations("windows")
     upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")

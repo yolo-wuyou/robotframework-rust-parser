@@ -1,6 +1,6 @@
 # RF integration checks
 
-Use `--label staging` for the local 0.8.0 installation, `--label leaves` for 0.7.1 and `--label budget` for 0.7.0. See the [0.8.0 report](../../docs/STAGING.zh-CN.md) and [0.7.1 report](../../docs/BUDGET.zh-CN.md) for the recorded outcomes. Project index event tests run separately in tests/manifest_parity.py, tests/budget_parity.py and tests/staging_parity.py. They create temporary inputs in the local workspace without executing fixture suites.
+Use `--label windows` for the local [0.8.1 installation](../../docs/WINDOWS.zh-CN.md), `--label staging` for 0.8.0, `--label leaves` for 0.7.1 and `--label budget` for 0.7.0. See the [0.8.0 report](../../docs/STAGING.zh-CN.md) and [0.7.1 report](../../docs/BUDGET.zh-CN.md) for the recorded outcomes. Project index event tests run separately in tests/manifest_parity.py, tests/budget_parity.py and tests/staging_parity.py. They create temporary inputs in the local workspace without executing fixture suites.
 
 These commands execute the pinned upstream Python unit suite and the parsing directory of its acceptance suite. They run code from that checkout in separate working directories. Use a trusted revision and a dedicated development environment. The test-only packages below are pinned to the versions measured on Windows x64 with CPython 3.12.10.
 

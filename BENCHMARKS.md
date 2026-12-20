@@ -1,5 +1,13 @@
 # 性能实验
 
+## 0.8.1 暂存扫描和导入编辑
+
+[中文验收报告](docs/WINDOWS.zh-CN.md)及[图表](docs/performance/windows/windows.svg)使用 Windows x64、CPython 3.12.10，Rust GNU Release。1,000 个小文件、四线程、零预算暂存，[扫描中位数](docs/performance/windows/scan.csv)从 32.59 降到 16.48 ms。12 轮同进程配对均变快。这个计时不包含完整建模。
+
+[公开导入图脚本回放](docs/performance/windows/edits.csv)比较完整字节缓存。Spryker 修改一个普通文件时 Python 57.95 ms、Rust 19.47 ms。修改被广泛引用的资源时，两端重建 967 份模型，分别为 1,933.92 和 732.05 ms。Helsinki 同类编辑为 97.55 和 48.09 ms。半额成本策略的收益随图和编辑类型变化。
+
+[峰值](docs/performance/windows/heavy.csv)、[真实调额](docs/performance/windows/projects.csv)、[单文件成本](docs/performance/windows/costs.csv)、[历史基线与本轮独立进程](docs/performance/windows/iterations.csv)、[原始记录](results/windows)、[实验方法](benchmarks/README.md)。默认完整解析的峰值并未普遍降低 20%。
+
 ## 0.7.1 模型校验与预算复核
 
 [完整建模](docs/performance/leaves/paired.csv) 使用同进程 12 轮均衡轮换。Helsinki、Spryker 和万文件相对原版分别加速 2.13、2.51 和 1.97 倍，万文件耗时从 2,210.06 降至 1,123.35 ms。万文件预读文本在[相邻版本对照](docs/performance/leaves/preloaded.csv)中从 447.63 降至 430.15 ms。单独的[校验分段](docs/performance/leaves/ast.csv)中，Spryker 从 157.60 降至 124.75 ms，12 轮均快于 0.7.0。[访问计数](docs/performance/leaves/profiles.csv)显示访问次数不变。

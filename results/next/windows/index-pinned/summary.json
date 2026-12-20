@@ -1,0 +1,45 @@
+{
+  "robot": "7.5.2.dev1",
+  "results": {
+    "helsinki": {
+      "files": 51,
+      "comparisons": 204,
+      "mismatches": 0,
+      "matching_exceptions": 0,
+      "clean_files": 102,
+      "removed_files": 102
+    },
+    "spryker": {
+      "files": 1064,
+      "comparisons": 4256,
+      "mismatches": 0,
+      "matching_exceptions": 0,
+      "clean_files": 2128,
+      "removed_files": 2128
+    },
+    "upstream": {
+      "files": 1375,
+      "comparisons": 5498,
+      "mismatches": 0,
+      "matching_exceptions": 2,
+      "clean_files": 2748,
+      "removed_files": 2748
+    },
+    "n10000": {
+      "files": 10000,
+      "comparisons": 40000,
+      "mismatches": 0,
+      "matching_exceptions": 0,
+      "clean_files": 20000,
+      "removed_files": 20000
+    },
+    "stress": {
+      "files": 1,
+      "comparisons": 4,
+      "mismatches": 0,
+      "matching_exceptions": 0,
+      "clean_files": 2,
+      "removed_files": 2
+    }
+  }
+}
