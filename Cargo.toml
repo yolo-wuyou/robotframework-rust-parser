@@ -1,10 +1,16 @@
 [package]
 name = "robotframework-rust-parser"
-version = "0.8.1"
+version = "0.8.2-rc.1"
 edition = "2024"
 license = "Apache-2.0"
 description = "Borrowed, Unicode-aware Robot Framework tokenizer with optional PyO3 bindings"
 publish = false
+readme = "PYPI.md"
+include = [
+    "src/**/*.rs", "benches/tokenizer.rs", "python/robotframework_rust_parser/*.py",
+    "Cargo.lock", "pyproject.toml", "PYPI.md", "LICENSE", "NOTICE",
+    "THIRD_PARTY.md", "THIRD_PARTY_LICENSES.txt",
+]
 
 [lib]
 name = "rf_parser"

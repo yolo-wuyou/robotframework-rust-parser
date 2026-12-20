@@ -1,0 +1,33 @@
+   Compiling robotframework-rust-parser v0.8.2-rc.1 (<project>)
+    Finished `release` profile [optimized] target(s) in 4.96s
+     Running unittests src\lib.rs (target\release\build\robotframework-rust-parser/be796be31bf7219b\out\rf_parser-be796be31bf7219b.exe)
+
+running 25 tests
+test semantic::tests::nested_and_escaped ... ok
+test index::tests::measured_density_uses_exact_ratios_and_survives_reordering ... ok
+test index::tests::parallel_errors_are_in_manifest_order ... ok
+test index::tests::trim_keeps_shared_inputs_and_only_drops_local_payloads ... ok
+test index::tests::trim_uses_compressed_cost_and_skips_oversized_entries ... ok
+test semantic::tests::exact_header_only ... ok
+test batch::tests::keeps_order ... ok
+test index::tests::compression_preserves_bytes_without_retaining_a_decoded_copy ... ok
+test tokenizer::tests::adjacent_pipe_cells_and_comments ... ok
+test tokenizer::tests::column_counts_code_points ... ok
+test index::staging::tests::short_replay_and_failed_promotion_close_handle ... ok
+test batch::tests::windows_can_borrow_independent_inputs ... ok
+test index::tests::reuse_is_exact_and_local ... ok
+test index::tests::numbered_dependencies_follow_paths_through_reordering_and_replacement ... ok
+test index::tests::staged_read_errors_abort_at_first_manifest_position ... ok
+test semantic::tests::candidates_keep_physical_indices ... ok
+test index::staging::tests::reads_sources_once_across_windows_and_restores_the_winner ... ok
+test index::tests::arbitrary_budget_never_suppresses_a_change ... ok
+test semantic::tests::balanced_items ... ok
+test index::tests::propagation_matches_fixed_point ... ok
+test index::tests::staged_prefix_limits_and_manifest_order ... ok
+test index::tests::arbitrary_payload_round_trip ... ok
+test tokenizer::tests::offsets_match_slices ... ok
+test tokenizer::tests::lossless ... ok
+test tokenizer::tests::resume_each_group ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

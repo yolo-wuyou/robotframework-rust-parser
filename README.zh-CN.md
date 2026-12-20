@@ -4,11 +4,21 @@
 
 面向 Python 工具的 Robot Framework 解析器。适合在编辑器、静态检查工具和批量分析脚本中读取套件、资源与初始化文件。返回可修改的原生 RF `Token` 和 `File` 对象。只在需要的地方显式导入，现有 `robot` 命令和其他模块保持原有行为。
 
-**0.8.1 · 实验版 · 从源码构建**
+**0.8.2rc1 · 实验性候选版**
 
 维护者为 **yolo-wuyou**。如需私下报告漏洞，请参阅[安全政策](SECURITY.md)。
 
-本地验证环境为 Windows x64、CPython 3.12.10、Rust 1.100.1 GNU，分别测试了 Robot Framework 7.5.1 和 7.5.2.dev1。适配层依赖 RF 私有接口，目前面向 7.5.x。Linux、macOS、Windows MSVC 和其他 Python 版本尚未实机验证。
+本地验证环境为 Windows x64、CPython 3.12.10、Rust 1.100.1 GNU，分别测试了 Robot Framework 7.5.1 和 7.5.2.dev1。适配层依赖 RF 私有接口，目前面向 7.5.x。本候选版尚未在 Linux、macOS、Windows MSVC 或其他 Python 版本上实测。
+
+## 安装
+
+如已从 [GitHub 发布页](https://github.com/yolo-wuyou/robotframework-rust-parser/releases)下载匹配的 wheel，运行 `python -m pip install` 时传入该文件的本地路径即可，无需 Rust 编译器。
+
+候选版上传 PyPI 后，可以直接指定版本安装。发布前请使用本地 wheel 或按下文从源码构建。
+
+```sh
+python -m pip install "robotframework-rust-parser==0.8.2rc1"
+```
 
 ## 从源码安装并试用
 
@@ -17,7 +27,7 @@
 ```sh
 python -m pip install "maturin==1.16.0" "robotframework==7.5.1"
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.1
+python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.2rc1
 ```
 
 上述命令在本地构建 Release wheel。每次重建请更换输出目录。[构建说明](docs/BUILD.md)列出了工具版本和包校验方法。[示例文件](examples)已随源码提供，在仓库根目录运行以下代码即可。
@@ -99,7 +109,9 @@ assert refresh(outline) == outline
 
 ## 验证与贡献
 
-两套 RF 合计 [624,155 项差分](docs/performance/windows/parity.csv)，差异为零。上游解析验收两端各通过 297 项。完整单测首轮两端各有一项时钟断言失败，随后两次完整复测均通过，两端各跳过一项需要 Python 3.13 的测试。详见[已知问题](KNOWN_ISSUES.md)与[上游集成记录](tests/integration/README.md)。
+0.8.2rc1 在两套 RF 上完成 [624,145 项差分](docs/performance/preview/parity.csv)，差异为零。参阅[本轮性能数据](docs/performance/preview/iterations.csv)和[预发行说明](docs/RELEASE.zh-CN.md)。
+
+0.8.1 在两套 RF 上合计 [624,155 项差分](docs/performance/windows/parity.csv)，差异为零。上游解析验收两端各通过 297 项。完整单测首轮两端各有一项时钟断言失败，随后两次完整复测均通过，两端各跳过一项需要 Python 3.13 的测试。详见[已知问题](KNOWN_ISSUES.md)与[上游集成记录](tests/integration/README.md)。
 
 在仓库根目录执行 `python -B scripts/check_results.py` 可以离线复算归档数据与图表。运行解析测试和提交改动请参阅[贡献指南](CONTRIBUTING.md)。
 

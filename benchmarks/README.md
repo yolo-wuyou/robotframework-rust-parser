@@ -1,5 +1,12 @@
 # Reproducing the measurements
 
+## 0.8.2rc1 packaging candidate
+
+Run `python -B benchmarks/preview_report.py .local/preview-tables` to validate the archives and regenerate [the tables](../docs/performance/preview) offline. The [package checks](../docs/RELEASE.zh-CN.md) are independent from parser timing.
+
+Use a fresh label with `python -B scripts/round.py LABEL` for the complete suite and isolated Release timing. The archived label is `preview`. The source manifest records the working tree over the base Git revision. For the extra same-session control, build each version using `cargo bench --locked --bench tokenizer --no-run` and supply the two optimized Criterion executables to `python -B benchmarks/compare_criterion.py PREVIOUS CANDIDATE FRESH.json`. Use an idle machine. Each of ten pairs alternates the order, runs the same three cases and records 20 samples per case in a fresh Criterion directory. The final comparison uses the median of the ten paired percentage changes in per-process median time per iteration. Positive changes mean more time.
+
+
 ## 0.8.1 staged scans and public import graphs
 
 Run `python -B scripts/check_results.py` for an offline audit, including the original 0.8.0 tables. To regenerate only this round, use `python -B benchmarks/windows_report.py .local/windows-tables` with a fresh output directory. This archive targets CPython 3.12.10, Windows x64 GNU and the three revisions in refs.json.

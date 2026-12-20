@@ -1,5 +1,9 @@
 # 后续交接
 
+最新本地候选为 **0.8.2rc1**，实验标签 `preview`。先读[预发行流程](docs/RELEASE.zh-CN.md)、[候选说明](release/0.8.2rc1.md)和[测试记录](results/preview)。开发脚本指向 `.local/install-preview`。本地文件在 `dist/preview`，校验和在 `dist/SHA256SUMS-preview`。用 `python -B scripts/check_results.py` 审计，后续测量换新标签。
+
+公开仓库本轮开始时位于 `b20d668`。本轮仅准备本地候选。后续需推送授权、当前候选的 GitHub CI 和 Pre-release build 验证、PyPI 账号配置和明确发布授权。未设置任何发布密钥。不要推送本机工具或 dist 目录。
+
 阶段 35 在个人账号下创建公开仓库 [yolo-wuyou/robotframework-rust-parser](https://github.com/yolo-wuyou/robotframework-rust-parser)。远端为 `origin`，主分支为 `main`。首次开源范围为已审查的 main 源码及其历史。包发布和上游 PR 仍需分别决定。查看 [GitHub Actions](https://github.com/yolo-wuyou/robotframework-rust-parser/actions) 获取实时 CI 结果。
 
 阶段 34 已确定使用个人账号 `yolo-wuyou`，预定仓库路径为 `yolo-wuyou/robotframework-rust-parser`。本地源码包标识为 `0.8.1-public-r3-source`。当时尚未配置远端。
@@ -8,7 +12,7 @@
 
 阶段 33 已更新维护者署名为 yolo-wuyou。安全报告邮箱仅列在 [SECURITY.md](SECURITY.md)。本地新提交使用该署名，沿用原有项目占位邮箱，未改写旧提交。含署名的源码包标识为 `0.8.1-public-r2-source`。当时仅做本地整理。
 
-最新本地候选为 **0.8.1**，实验标签 `windows`。先读[验收报告](docs/WINDOWS.zh-CN.md)和[复现说明](benchmarks/README.md)。PowerShell 在本仓库点入 `. .\scripts\dev.ps1`，指向 `.local/install-windows` 和固定上游。wheel 在 `dist/windows`。使用 `python -B scripts/check_results.py` 审计所有归档。下一轮必须使用新的构建标签和结果路径。
+上一版候选为 **0.8.1**，实验标签 `windows`。先读[验收报告](docs/WINDOWS.zh-CN.md)和[复现说明](benchmarks/README.md)。旧版安装目录为 `.local/install-windows`。wheel 在 `dist/windows`。使用 `python -B scripts/check_results.py` 审计所有归档。下一轮必须使用新的构建标签和结果路径。
 
 [新版本](results/next/windows)含 12 项输入哈希、Release 构建、两套 RF 共 624,155 项差分及性能原始数据。[本轮实验](results/windows)含基线、交错扫描、工作集、真实导入图脚本回放和上游集成。完整单测首测两端各有一项时钟失败，后两次完整复测通过，所有记录都要保留。默认建议保持完整索引。无真实 IDE 遥测，未验证其他平台。未发布二进制包或提交上游 PR。
 

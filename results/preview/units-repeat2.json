@@ -1,0 +1,66 @@
+{
+  "revision": "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d",
+  "python": "3.12.10",
+  "suite": "utest",
+  "runner_sha256": "d9e50395b358977202344a6e93ca6348837b17092ef16645fb654d0023500d3a",
+  "dependencies": {
+    "Markdown": "3.11.4",
+    "PyYAML": "6.0.5",
+    "attrs": "26.1.0",
+    "docutils": "0.23.2",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "typing_extensions": "4.16.0"
+  },
+  "extension": {
+    "sha256": "f7ca096e00cc008978a49d979f4ed1240fa90c37be5dd3875c7999961e7cf662",
+    "adapter_sha256": "5a9032ce22236884c170d0f49e12b2f60b0a59aef50c76597bc2439a7db100f1",
+    "project_sha256": "0e5ad5807c98921f3fb6737c7a76b5aab3431f05b438dd9ee04640f0a26c6ac2"
+  },
+  "runs": {
+    "python": {
+      "failures": [],
+      "errors": [],
+      "skipped": [
+        "_test_typealiasresolver.TestTypeAliasResolver.test_param_defaults"
+      ],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 2464,
+      "id_sha256": "300a093412690dfae7ef2e15a7be5c9c4798f80bd4ce10c321bd15c1891e6999",
+      "exit_code": 0,
+      "processes": 1,
+      "calls": {
+        "get_init_model": 14,
+        "get_init_tokens": 29,
+        "get_model": 491,
+        "get_resource_model": 37,
+        "get_resource_tokens": 67,
+        "get_tokens": 123
+      }
+    },
+    "rust": {
+      "failures": [],
+      "errors": [],
+      "skipped": [
+        "_test_typealiasresolver.TestTypeAliasResolver.test_param_defaults"
+      ],
+      "expected_failures": [],
+      "unexpected_successes": [],
+      "total": 2464,
+      "id_sha256": "300a093412690dfae7ef2e15a7be5c9c4798f80bd4ce10c321bd15c1891e6999",
+      "exit_code": 0,
+      "processes": 1,
+      "calls": {
+        "get_init_model": 14,
+        "get_init_tokens": 29,
+        "get_model": 491,
+        "get_resource_model": 37,
+        "get_resource_tokens": 67,
+        "get_tokens": 123
+      }
+    }
+  }
+}

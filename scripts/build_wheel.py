@@ -72,12 +72,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=Path("dist"))
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--manylinux", action="store_true",
+                        help="Use Zig to target glibc 2.17 on Linux")
     args = parser.parse_args()
     project = Path(__file__).resolve().parents[1]
     (project / ".local").mkdir(exist_ok=True)
     build = Path(tempfile.mkdtemp(prefix="wheel-", dir=project / ".local"))
     command = ["maturin", "build", "--locked", "--release", "--strip",
                "--out", str(build), "-i", sys.executable]
+    if args.manylinux:
+        command.extend(["--zig", "--compatibility", "manylinux_2_17"])
     if args.offline:
         command.append("--offline")
     subprocess.run(command, check=True, cwd=project, env=portable_env(project))

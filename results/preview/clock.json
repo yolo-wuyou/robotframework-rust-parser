@@ -1,0 +1,618 @@
+{
+  "revision": "29ebd9accbaa8cf637c7dd250eb0c1f11b61270d",
+  "python": "3.12.10",
+  "monotonic": {
+    "implementation": "GetTickCount64()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 0.015625
+  },
+  "perf_counter": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "rows": [
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10082500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10461700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10629700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10520300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10111100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10177300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10109200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10627200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10252700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10255200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10552500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10172600,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10348800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10571800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10113800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10547400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10438700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10271900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10164000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10409300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10266700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10141700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10258500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10208600,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10542500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10507900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10097900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10303700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10452400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10117100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10550900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10529600,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10608400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10455300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10392700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10375400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10623800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10280900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10475900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10577100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10501400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10455500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10303500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10291800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10225500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10531900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10487300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10454100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10251000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10379000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10070900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10102800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10472700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10362300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10427100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10186800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10043400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10424500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10532600,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10271800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10244100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10329200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10073900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10398000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10396700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10436200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10499400,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10342900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10420800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10278800,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10232000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10222200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10091500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10167000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10324900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10381600,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10376100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10071300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10455900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10373000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10074300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10522100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10724100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10133700,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10407000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10488900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10117500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10338900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10517200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10076500,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.985000000015134,
+      "slept_ns": 10231100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10474100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10270200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10241000,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10283300,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10158200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9840000000258442,
+      "slept_ns": 10225200,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 1.0,
+      "slept_ns": 10039900,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9849999999860302,
+      "slept_ns": 10681100,
+      "timed_out": false
+    },
+    {
+      "before": 1.0,
+      "after": 0.9839999999967404,
+      "slept_ns": 10054400,
+      "timed_out": false
+    }
+  ]
+}

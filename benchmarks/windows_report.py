@@ -16,10 +16,10 @@ LABELS = ("staging", "windows")
 DATASETS = read(BASE / "environment.json")["datasets"]
 
 
-def parity():
-    verify_release("windows", "0.8.1", 25, 269)
-    deltas("windows")
-    folder = NEXT / "windows"
+def parity(label="windows", version="0.8.1", total=624155):
+    verify_release(label, version, 25, 269)
+    deltas(label)
+    folder = NEXT / label
     for ref, threads in (("pinned", 1), ("released", 4)):
         spill = read(folder / f"spill-{ref}/summary.json")
         assert spill == read(folder / f"index-{ref}/summary.json")
@@ -38,7 +38,7 @@ def parity():
         assert not (path.parent / "differences.jsonl").read_bytes()
         assert all(not r["mismatches"] for r in rows)
         counts.append((path.parent.name, sum(r["comparisons"] for r in rows), 0))
-    assert len(counts) == 18 and sum(c for _, c, _ in counts) == 624155
+    assert len(counts) == 18 and sum(c for _, c, _ in counts) == total
     return counts
 
 

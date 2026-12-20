@@ -53,7 +53,8 @@ def main(name):
     released = dict(env, RF_TEST_INSTALLED_VERSION="7.5.1",
                     PYTHONPATH=os.pathsep.join(map(str, [package, ROOT / ".local/released"])))
     inputs = [*Path("src").rglob("*.rs"), *Path("python/robotframework_rust_parser").glob("*.py"),
-              Path("Cargo.toml"), Path("Cargo.lock"), Path("pyproject.toml")]
+              Path("Cargo.toml"), Path("Cargo.lock"), Path("pyproject.toml"), Path("PYPI.md"),
+              Path("LICENSE"), Path("NOTICE"), Path("THIRD_PARTY.md"), Path("THIRD_PARTY_LICENSES.txt")]
     hashes = {p.as_posix(): sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)}
     (out / "inputs.json").write_text(json.dumps(hashes, indent=2) + "\n")
     run(["cargo", "fmt", "--check"])

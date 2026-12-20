@@ -4,12 +4,29 @@ build-backend = "maturin"
 
 [project]
 name = "robotframework-rust-parser"
-version = "0.8.1"
-description = "Experimental Rust tokenizer and compatible Robot Framework parser entry points"
+version = "0.8.2rc1"
+description = "Rust parsing and incremental workspace indexing for Robot Framework 7.5.x"
+readme = "PYPI.md"
+maintainers = [{name = "yolo-wuyou"}]
+keywords = ["robotframework", "parser", "rust", "pyo3", "testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Robot Framework",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Testing",
+]
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md", "THIRD_PARTY_LICENSES.txt"]
 dependencies = ["robotframework>=7.5,<7.6"]
+
+[project.urls]
+Homepage = "https://github.com/yolo-wuyou/robotframework-rust-parser"
+Source = "https://github.com/yolo-wuyou/robotframework-rust-parser"
+Issues = "https://github.com/yolo-wuyou/robotframework-rust-parser/issues"
+Changelog = "https://github.com/yolo-wuyou/robotframework-rust-parser/blob/main/CHANGELOG.md"
 
 [tool.maturin]
 python-source = "python"

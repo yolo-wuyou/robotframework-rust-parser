@@ -1,0 +1,38 @@
+   Compiling robotframework-rust-parser v0.8.2-rc.1 (<project>)
+    Finished `bench` profile [optimized] target(s) in 2.64s
+     Running benches\tokenizer.rs (target\release\build\robotframework-rust-parser/d1750b5309ec7c04\out\tokenizer-d1750b5309ec7c04.exe)
+Benchmarking tokenizer/space
+Benchmarking tokenizer/space: Warming up for 1.0000 s
+Benchmarking tokenizer/space: Collecting 20 samples in estimated 2.0158 s (11k iterations)
+Benchmarking tokenizer/space: Analyzing
+tokenizer/space         time:   [170.14 µs 175.75 µs 183.33 µs]
+                        thrpt:  [150.86 MiB/s 157.36 MiB/s 162.55 MiB/s]
+                 change:
+                        time:   [+47.737% +53.599% +59.701%] (p = 0.00 < 0.05)
+                        thrpt:  [−37.383% −34.896% −32.312%]
+                        Performance has regressed.
+Found 2 outliers among 20 measurements (10.00%)
+  2 (10.00%) high mild
+Benchmarking tokenizer/pipes
+Benchmarking tokenizer/pipes: Warming up for 1.0000 s
+Benchmarking tokenizer/pipes: Collecting 20 samples in estimated 2.0039 s (9240 iterations)
+Benchmarking tokenizer/pipes: Analyzing
+tokenizer/pipes         time:   [172.03 µs 190.33 µs 205.89 µs]
+                        thrpt:  [143.59 MiB/s 155.33 MiB/s 171.85 MiB/s]
+                 change:
+                        time:   [+31.826% +43.810% +56.026%] (p = 0.00 < 0.05)
+                        thrpt:  [−35.908% −30.464% −24.142%]
+                        Performance has regressed.
+Benchmarking tokenizer/continued
+Benchmarking tokenizer/continued: Warming up for 1.0000 s
+Benchmarking tokenizer/continued: Collecting 20 samples in estimated 2.0212 s (13k iterations)
+Benchmarking tokenizer/continued: Analyzing
+tokenizer/continued     time:   [142.20 µs 153.48 µs 168.63 µs]
+                        thrpt:  [192.28 MiB/s 211.26 MiB/s 228.03 MiB/s]
+                 change:
+                        time:   [+3.4767% +8.0746% +13.426%] (p = 0.00 < 0.05)
+                        thrpt:  [−11.837% −7.4713% −3.3599%]
+                        Performance has regressed.
+Found 1 outliers among 20 measurements (5.00%)
+  1 (5.00%) high severe
+

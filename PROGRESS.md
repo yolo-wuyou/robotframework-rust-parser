@@ -1,5 +1,11 @@
 # 开发进度
 
+## 36 准备首个预发行版
+
+使用 `preview` 独立归档 0.8.2rc1。Windows GNU / CPython 3.12.10 的 wheel 与源码包在两个全新环境完成离线安装，pip 自动解析 RF 7.5.1。Twine 严格检查、5 项分发防错测试、双语 README、PyPI 示例、actionlint、双版本差分与 Release 基准已完成。[安装验证](results/preview/installation.json)和[预发行说明](docs/RELEASE.zh-CN.md)记录边界。另在新环境通过 pip 从 GitHub 匿名下载 b20d668 的源码压缩包，安装 0.8.1，依赖检查和示例通过。暂未推送本轮改动或创建标签，未上传 PyPI。
+
+18 组差分合计 624,145 项，零差异。两端解析验收各 297 通过。完整单测前两次均有一项计时失败，第三次两端各通过 2,463 项、跳过 1 项。保留三轮[集成归档](results/preview)、时钟探测和[交错复测](docs/performance/preview/paired.csv)。详见[已知问题](KNOWN_ISSUES.md)。
+
 ## 35 公开源码
 
 已在个人账号下创建 [GitHub 公开仓库](https://github.com/yolo-wuyou/robotframework-rust-parser)。首次开源保留 main 分支的开发历史，不包含开发环境、私有工具链、外部项目检出或二进制发行物。公开前已核对源码输入哈希、归档、文档链接和示例。平台覆盖以[工作流记录](https://github.com/yolo-wuyou/robotframework-rust-parser/actions)为准。

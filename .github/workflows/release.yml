@@ -1,0 +1,224 @@
+name: Pre-release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Build only, or publish a verified candidate to PyPI and GitHub
+        options: [build, publish]
+        default: build
+        required: true
+      confirm:
+        description: For publication only, type the exact candidate version without v
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: pre-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install packaging==26.4
+      - id: check
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(python scripts/release.py version)
+          test -s "release/$version.md"
+          if [[ "$MODE" == publish ]]; then
+            test "$GITHUB_REPOSITORY" = "yolo-wuyou/robotframework-rust-parser"
+            test "$GITHUB_REF" = refs/heads/main
+            test "$CONFIRM" = "$version"
+            repo="repos/$GITHUB_REPOSITORY"
+            test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+            ci=$(gh api -X GET "$repo/actions/workflows/ci.yml/runs" -f branch=main \
+              -f event=push -f head_sha="$GITHUB_SHA" --jq '.workflow_runs[0].conclusion')
+            test "$ci" = success
+            refs=$(gh api "$repo/git/matching-refs/tags/v$version" --jq '.[].ref')
+            if grep -Fxq "refs/tags/v$version" <<< "$refs"; then
+              echo 'Tag already exists' >&2
+              exit 1
+            fi
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  wheels:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: rustup override set 1.100.1
+      - run: python -m pip install maturin==1.16.0 packaging==26.4
+      - if: runner.os == 'Linux'
+        run: python -m pip install ziglang==0.14.1
+      - if: runner.os == 'Linux'
+        run: python scripts/build_wheel.py --manylinux
+      - if: runner.os != 'Linux'
+        run: python scripts/build_wheel.py
+      - run: python scripts/smoke_release.py wheel
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-${{ matrix.os }}-${{ matrix.python }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  source:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: rustup override set 1.100.1
+      - run: python -m pip install maturin==1.16.0 packaging==26.4
+      - run: python scripts/release.py sdist
+      - run: python scripts/smoke_release.py sdist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages-source
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  verify:
+    needs: [prepare, wheels, source]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: bundle/dist
+      - run: python -m pip install twine==7.0.0 packaging==26.4
+      - run: python -m twine check --strict bundle/dist/*
+      - run: python scripts/test_release.py bundle/dist
+      - run: python scripts/release.py bundle --dist bundle/dist --manifest bundle/SHA256SUMS
+      - run: cp "release/${{ needs.prepare.outputs.version }}.md" bundle/NOTES.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-${{ needs.prepare.outputs.version }}
+          path: bundle/
+          if-no-files-found: error
+
+  pypi:
+    needs: [prepare, verify]
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main' && github.repository == 'yolo-wuyou/robotframework-rust-parser'
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+    environment: pypi
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate-${{ needs.prepare.outputs.version }}
+      - run: cd dist && sha256sum --check --strict ../SHA256SUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/
+          skip-existing: false
+
+  check-pypi:
+    needs: [prepare, pypi]
+    if: inputs.mode == 'publish' && needs.pypi.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate-${{ needs.prepare.outputs.version }}
+      - name: Verify pip resolves the exact published wheel and loads the extension
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m venv clean
+          for attempt in {1..6}; do
+            if clean/bin/python -m pip --isolated install --index-url https://pypi.org/simple/ \
+              --no-cache-dir --only-binary=:all: --report report.json \
+              "robotframework-rust-parser==$VERSION"; then
+              break
+            fi
+            if [[ $attempt == 6 ]]; then exit 1; fi
+            sleep 10
+          done
+          clean/bin/python -m pip check
+          clean/bin/python -I - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          entry, = [p for p in json.loads(Path("report.json").read_bytes())["install"]
+                    if p["metadata"]["name"] == "robotframework-rust-parser"]
+          file = entry["download_info"]
+          wheel = Path(urlsplit(file["url"]).path).name
+          digest = file["archive_info"]["hashes"]["sha256"]
+          assert f"{digest}  {wheel}" in Path("SHA256SUMS").read_text().splitlines()
+          from robotframework_rust_parser import get_model
+          assert get_model("*** Test Cases ***\nOK\n    No Operation\n").sections[0].body[0].name == "OK"
+          PY
+
+  github-release:
+    needs: [prepare, pypi]
+    if: inputs.mode == 'publish' && needs.pypi.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate-${{ needs.prepare.outputs.version }}
+      - run: cd dist && sha256sum --check --strict ../SHA256SUMS
+      - name: Create a GitHub pre-release for the same commit and files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title "Robot Framework Rust Parser $VERSION" \
+            --notes-file NOTES.md dist/* SHA256SUMS

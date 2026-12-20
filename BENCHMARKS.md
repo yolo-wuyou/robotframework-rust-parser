@@ -1,5 +1,19 @@
 # 性能实验
 
+## 0.8.2rc1 分发复测
+
+Windows x64 GNU、CPython 3.12.10、RF 7.5.2.dev1、Release。7 组语料各 10 轮。以下为完整模型计时中位数，内存为 10 轮进程峰值的最大值。对照来自既有相同语料的原版 Python 归档，跨时间测量会受机器负载影响。该版本的解析器代码与 0.8.1 相同。
+
+| 语料 | Python 毫秒 | 候选版毫秒 | 完整模型加速 | 峰值内存变化 |
+| --- | ---: | ---: | ---: | ---: |
+| Helsinki | 140.75 | 69.66 | 2.02× | +2.70% |
+| Spryker | 2267.06 | 1028.51 | 2.20× | +0.69% |
+| 10,000 个小文件 | 2478.06 | 1446.43 | 1.71× | +2.80% |
+
+[完整数据](docs/performance/preview/iterations.csv)中核心计数加速为 2.27–3.88×，完整模型为 1.71–4.35×。本轮没有普遍达到峰值内存降低 20% 的目标。[原始数据](results/next/preview)中的环境字段记录计时时的基础提交，改动文件以 inputs.json 为准。
+
+首次 [Criterion 记录](results/next/preview/criterion.log)中三个项目均比本机历史基准慢。用两个版本当时生成的 Release 可执行文件进行了 [10 组交错复测](results/preview/paired.json)，每组对调先后顺序，每个测试进程每种输入采 20 个样本。与 0.8.1 比较，[配对耗时变化中位数](docs/performance/preview/paired.csv)为空格 −0.31%、管道 +9.04%、续行 −4.77%。管道 10 对中有 7 对较慢，范围 −21.00% 到 +38.23%。源码哈希一致，波动较大，尚不能确认稳定回退或推断原因。不宣称此次分发改动提高了解析性能。
+
 ## 0.8.1 暂存扫描和导入编辑
 
 [中文验收报告](docs/WINDOWS.zh-CN.md)及[图表](docs/performance/windows/windows.svg)使用 Windows x64、CPython 3.12.10，Rust GNU Release。1,000 个小文件、四线程、零预算暂存，[扫描中位数](docs/performance/windows/scan.csv)从 32.59 降到 16.48 ms。12 轮同进程配对均变快。这个计时不包含完整建模。

@@ -4,11 +4,21 @@
 
 An experimental Rust parser for Python tools that read Robot Framework suites, resources and initialization files. It returns Robot Framework's mutable `Token` and `File` objects. Import it where you parse files. Existing `robot` commands and imports keep their normal behavior.
 
-**0.8.1 · Experimental · Build from source**
+**0.8.2rc1 · Experimental release candidate**
 
 Maintained by **yolo-wuyou**. See [Security](SECURITY.md) to report a vulnerability privately.
 
-Tested on Windows x64 with CPython 3.12.10, Rust 1.100.1 GNU and Robot Framework 7.5.1 and 7.5.2.dev1. Linux, macOS, Windows MSVC and other Python versions are unverified. The adapter uses private RF APIs and targets RF 7.5.x.
+This candidate was tested on Windows x64 with CPython 3.12.10, Rust 1.100.1 GNU and Robot Framework 7.5.1 and 7.5.2.dev1. Linux, macOS, Windows MSVC and other Python versions are unverified for this candidate. The adapter uses private RF APIs and targets RF 7.5.x.
+
+## Install
+
+If you have a matching wheel from the [release assets](https://github.com/yolo-wuyou/robotframework-rust-parser/releases), pass its local path to `python -m pip install`. No Rust compiler is needed for a wheel.
+
+Once the candidate is available on PyPI, install it with an explicit version pin.
+
+```sh
+python -m pip install "robotframework-rust-parser==0.8.2rc1"
+```
 
 ## Build and try it
 
@@ -17,7 +27,7 @@ Start in the source directory with Rust stable, Cargo, CPython 3.12 and a native
 ```sh
 python -m pip install "maturin==1.16.0" "robotframework==7.5.1"
 python scripts/build_wheel.py --out dist/local
-python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.1
+python -m pip install --no-index --find-links dist/local robotframework-rust-parser==0.8.2rc1
 ```
 
 This builds an optimized wheel locally. Use a fresh output directory on each build. The two [example files](examples) are included in the source tree. Run the following from its root.
@@ -99,7 +109,9 @@ Medians of 12 interleaved Release trials on Windows x64. Both implementations re
 
 ## Compatibility and development
 
-The two tested RF versions matched on all [624,155 comparisons](docs/performance/windows/parity.csv). Both backends passed 297 upstream parsing acceptance tests. An upstream clock assertion failed on both during the first full unit run. Two complete repeats passed with one Python-version skip per backend. See [known issues](KNOWN_ISSUES.md) and [integration checks](tests/integration/README.md).
+For 0.8.2rc1, both tested RF versions matched across [624,145 comparisons](docs/performance/preview/parity.csv). See the [candidate measurements](docs/performance/preview/iterations.csv).
+
+For 0.8.1, the two tested RF versions matched on all [624,155 comparisons](docs/performance/windows/parity.csv). Both backends passed 297 upstream parsing acceptance tests. An upstream clock assertion failed on both during the first full unit run. Two complete repeats passed with one Python-version skip per backend. See [known issues](KNOWN_ISSUES.md) and [integration checks](tests/integration/README.md).
 
 Run `python -B scripts/check_results.py` from the source root for an offline audit of the archived measurements and charts. See [Contributing](CONTRIBUTING.md) to run the parser tests or submit a change.
 

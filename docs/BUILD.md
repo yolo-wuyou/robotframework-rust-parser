@@ -21,7 +21,7 @@ cargo fmt --check
 cargo clippy --locked --release --all-targets --all-features -- -D warnings
 cargo test --release --locked
 python scripts/build_wheel.py --out dist/review
-python -m pip install --force-reinstall --no-index --no-deps --find-links dist/review robotframework-rust-parser==0.8.1
+python -m pip install --force-reinstall --no-index --no-deps --find-links dist/review robotframework-rust-parser==0.8.2rc1
 python -B tests/readme_examples.py
 python -B -m pytest -q
 ```
@@ -29,7 +29,7 @@ python -B -m pytest -q
 scripts/notices.py 读取 Cargo 元数据生成依赖声明，更新依赖后需检查授权文本。验证发行物时应在新环境安装具体 wheel 及兼容的已发布 RF，确保没有 checkout 的 PYTHONPATH，再运行下列命令并使用未占用的结果名。
 
 ```powershell
-python scripts/verify_wheel.py .\dist\review\robotframework_rust_parser-0.8.1-cp312-cp312-win_amd64.whl .local/package-check.json
+python scripts/verify_wheel.py .\dist\review\robotframework_rust_parser-0.8.2rc1-cp312-cp312-win_amd64.whl .local/package-check.json
 ```
 
 离线构建须事先取得缓存。此机 Cargo 的官方静态下载地址 TLS 握手失败，已按官方索引锁文件逐包校验镜像下载。未在版本库中设置镜像或关闭 TLS。开发时仅本地 Git 提交，未发布制品。
@@ -40,7 +40,7 @@ python scripts/verify_wheel.py .\dist\review\robotframework_rust_parser-0.8.1-cp
 
 原始 maturin 开发构建会在二进制及 CycloneDX 的本地组件标识中记录本机路径。scripts/build_wheel.py 在编译时映射源码路径，并为本项目未签名 wheel 的本地组件更换可移植标识，再生成 RECORD。保留第三方组件、许可证和 SBOM。脚本拒绝覆盖同名 wheel。重复打包时用新的 --out。用于归档的压缩包时间戳并未固定，重建不保证逐字节相同。
 
-0.8.1 的 CPython 3.12 Windows x64 wheel 位于 dist/windows，大小为 740639 字节，SHA-256 为 `85a49c05a376d9a273d8922ba1cfc3d8587b7bbf4842ce34827957949f4ec226`。见[包校验](../results/next/windows/wheel.json)和[运行时源码清单](../results/next/windows/inputs.json)。开发环境脚本优先选择 .local/install-windows。
+0.8.1 的 CPython 3.12 Windows x64 wheel 位于 dist/windows，大小为 740639 字节，SHA-256 为 `85a49c05a376d9a273d8922ba1cfc3d8587b7bbf4842ce34827957949f4ec226`。见[包校验](../results/next/windows/wheel.json)和[运行时源码清单](../results/next/windows/inputs.json)。预发行版构建和离线安装见[发布流程](RELEASE.zh-CN.md)。开发环境脚本优先选择 .local/install-preview。
 
 0.7.1 的 CPython 3.12 Windows x64 wheel 位于 dist/leaves，大小为 704696 字节，SHA-256 为 `65dfe03b44800466e00b1213d70a15ebd0ce48d3fd65a37051e3243670d260ea`。验证脚本核对每个归档成员、哈希、文件大小、构建路径、SBOM、六个兼容接口及空索引，记录在 [wheel.json](../results/next/leaves/wheel.json)。自行重建时请在独立环境使用 scripts/verify_wheel.py 验证。
 

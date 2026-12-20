@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.8.2rc1 · local packaging candidate
+
+- Prepared a [GitHub pre-release draft](release/0.8.2rc1.md), package description and isolated source build. Kept the 0.8.1 parser, API and Robot Framework dependency range.
+- Verified installation of the Windows CPython 3.12 wheel and the source distribution in separate virtual environments. Rechecked both RF versions across 624,145 comparisons.
+- Added a manual workflow for 15 wheel targets, strict package validation, OIDC publication and a clean PyPI installation check. The default run builds only.
+
+## 0.8.1 public source
 
 - Opened the [public source repository](https://github.com/yolo-wuyou/robotframework-rust-parser) for the experimental parser. See the [build and usage instructions](README.md).
 

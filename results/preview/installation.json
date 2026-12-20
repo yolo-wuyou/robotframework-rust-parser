@@ -1,0 +1,26 @@
+{
+  "sdist": {
+    "pip": "25.0.1",
+    "python": "3.12.10",
+    "system": "Windows",
+    "machine": "AMD64",
+    "packages": {
+      "robotframework-rust-parser": "0.8.2rc1",
+      "robotframework": "7.5.1"
+    },
+    "filename": "robotframework_rust_parser-0.8.2rc1.tar.gz",
+    "sha256": "33b62995a6f7c027978350447b3b0b4a352d7c1f62617f5e0c88df761cb925af"
+  },
+  "wheel": {
+    "pip": "25.0.1",
+    "python": "3.12.10",
+    "system": "Windows",
+    "machine": "AMD64",
+    "packages": {
+      "robotframework-rust-parser": "0.8.2rc1",
+      "robotframework": "7.5.1"
+    },
+    "filename": "robotframework_rust_parser-0.8.2rc1-cp312-cp312-win_amd64.whl",
+    "sha256": "71cf4ad527557bd9a3b785c97e24d43b3d29807b86924b597dfebd0aeb43b181"
+  }
+}

@@ -143,6 +143,25 @@ def upstream_suites():
             assert len(first["runs"]["python"]["failures"]) == 17
             print("Parsing acceptance after runner fixes:", count, "passed on both backends.")
 
+        # The packaging run preserved the timer assertion, including the failing repeat.
+        preview = RESULTS / "preview"
+        build = read(RESULTS / "next/preview/release/environment.json")
+        hashes = {k: v for k, v in build["extension"].items() if k.endswith("sha256")}
+        expected = dict(clean, extension=hashes)
+        if name == "units":
+            failed = dict(expected, runs=dict(python=timer_failure, rust=timer_failure))
+            assert read(preview / "units.json") == read(preview / "units-repeat1.json") == failed
+            assert read(preview / "units-repeat2.json") == expected
+            clock = read(preview / "clock.json")
+            assert clock["revision"] == expected["revision"] and clock["python"] == expected["python"]
+            assert clock["monotonic"]["resolution"] == 0.015625
+            assert len(clock["rows"]) == 100 and min(r["slept_ns"] for r in clock["rows"]) >= 10_000_000
+            assert sum(r["after"] >= 1 for r in clock["rows"]) == 33
+            print("0.8.2rc1 timer failure twice on both backends, probe 33/100, final repeat passed.")
+        else:
+            assert read(preview / "parsing.json") == expected
+            print("0.8.2rc1 parsing acceptance passed on both backends.")
+
 
 def tables():
     for folder in ("criterion", "criterion-v2", "criterion-repeat"):
@@ -168,7 +187,7 @@ def tables():
 
 def links():
     for path in (*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"),
-                 *(ROOT / ".github").rglob("*.md"),
+                 *(ROOT / ".github").rglob("*.md"), *(ROOT / "release").glob("*.md"),
                  ROOT / "benchmarks/README.md", ROOT / "tests/integration/README.md"):
         text = path.read_text(encoding="utf8")
         for url in re.findall(r"\]\(([^)]+)\)", text):
@@ -184,7 +203,7 @@ def iterations(name, *runs):
                   "batches": "batch_report.py", "refresh": "refresh_report.py",
                   "compact": "compact_report.py", "budget": "budget_report.py",
                   "leaves": "leaves_report.py", "staging": "staging_report.py",
-                  "windows": "windows_report.py"}.get(name, "iterations.py")
+                  "windows": "windows_report.py", "preview": "preview_report.py"}.get(name, "iterations.py")
         subprocess.run([sys.executable, "-B", ROOT / "benchmarks" / report, out,
                         *runs], check=True)
         archived = ROOT / "docs/performance" / name
@@ -210,6 +229,7 @@ if __name__ == "__main__":
     iterations("leaves")
     iterations("staging")
     iterations("windows")
+    iterations("preview")
     upstream_suites()
     links()
     print("Archived results, regenerated plots and local documentation links verified.")
