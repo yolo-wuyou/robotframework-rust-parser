@@ -1,5 +1,9 @@
 # 后续交接
 
+阶段 37 已将 [v0.8.2rc1](https://github.com/yolo-wuyou/robotframework-rust-parser/releases/tag/v0.8.2rc1) 固定到 edcd904。线上制品以 [16 项摘要](release/0.8.2rc1.sha256) 为准。不要用本地 GNU 包替换。首次 PyPI 发布还需确认发布账号已经添加待用发布者。按[预发行流程](docs/RELEASE.zh-CN.md)先运行 `verify-release`，再用 `pypi` 模式和版本 `0.8.2rc1`。已存在的标签不适用新建标签的 `publish` 模式。
+
+## 历史交接
+
 最新本地候选为 **0.8.2rc1**，实验标签 `preview`。先读[预发行流程](docs/RELEASE.zh-CN.md)、[候选说明](release/0.8.2rc1.md)和[测试记录](results/preview)。开发脚本指向 `.local/install-preview`。本地文件在 `dist/preview`，校验和在 `dist/SHA256SUMS-preview`。用 `python -B scripts/check_results.py` 审计，后续测量换新标签。
 
 公开仓库本轮开始时位于 `b20d668`。本轮仅准备本地候选。后续需推送授权、当前候选的 GitHub CI 和 Pre-release build 验证、PyPI 账号配置和明确发布授权。未设置任何发布密钥。不要推送本机工具或 dist 目录。

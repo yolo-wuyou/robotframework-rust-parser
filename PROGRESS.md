@@ -1,5 +1,11 @@
 # 开发进度
 
+## 37 GitHub 预发行与跨平台验证
+
+提交 [edcd904](https://github.com/yolo-wuyou/robotframework-rust-parser/commit/edcd904ce0c3acfd3bfcd38bcea5c239fcf9ccae) 的 [CI](https://github.com/yolo-wuyou/robotframework-rust-parser/actions/runs/50599391491) 5 项通过，[预发行构建](https://github.com/yolo-wuyou/robotframework-rust-parser/actions/runs/50599423216) 18 项通过，3 个发布任务按 build 模式跳过。15 个 wheel 和源码包逐一核验，GitHub Actions 汇总归档摘要为 `cd60d8b0adf865c0d59a4ec96587dcffcab9be1a23f0d5cf69578285b2088c67`。本机复核 15 个目标的 pip 选择。Windows CPython 3.12 的 CI wheel 另通过 269 项 pytest、99,926 项差分，差异为零。
+
+[GitHub 预发行](https://github.com/yolo-wuyou/robotframework-rust-parser/releases/tag/v0.8.2rc1) 提供 16 个分发文件和校验清单。后续通过 `pypi` 模式上传已核对的同一批文件。详见[发布流程](docs/RELEASE.zh-CN.md)。
+
 ## 36 准备首个预发行版
 
 使用 `preview` 独立归档 0.8.2rc1。Windows GNU / CPython 3.12.10 的 wheel 与源码包在两个全新环境完成离线安装，pip 自动解析 RF 7.5.1。Twine 严格检查、5 项分发防错测试、双语 README、PyPI 示例、actionlint、双版本差分与 Release 基准已完成。[安装验证](results/preview/installation.json)和[预发行说明](docs/RELEASE.zh-CN.md)记录边界。另在新环境通过 pip 从 GitHub 匿名下载 b20d668 的源码压缩包，安装 0.8.1，依赖检查和示例通过。暂未推送本轮改动或创建标签，未上传 PyPI。

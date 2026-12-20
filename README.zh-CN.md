@@ -8,11 +8,17 @@
 
 维护者为 **yolo-wuyou**。如需私下报告漏洞，请参阅[安全政策](SECURITY.md)。
 
-本地验证环境为 Windows x64、CPython 3.12.10、Rust 1.100.1 GNU，分别测试了 Robot Framework 7.5.1 和 7.5.2.dev1。适配层依赖 RF 私有接口，目前面向 7.5.x。本候选版尚未在 Linux、macOS、Windows MSVC 或其他 Python 版本上实测。
+[15 个 wheel](https://github.com/yolo-wuyou/robotframework-rust-parser/actions/runs/50599423216) 均已在 GitHub 运行器上构建并安装验证，覆盖标准 CPython 3.10–3.14、Windows x64、Linux x86-64 和 Apple 芯片 Mac。本地验证使用 Windows x64、CPython 3.12.10、Robot Framework 7.5.1 和固定的 7.5.2.dev1 源码。适配层依赖 RF 私有接口，目前面向 7.5.x。
 
 ## 安装
 
-如已从 [GitHub 发布页](https://github.com/yolo-wuyou/robotframework-rust-parser/releases)下载匹配的 wheel，运行 `python -m pip install` 时传入该文件的本地路径即可，无需 Rust 编译器。
+从 [v0.8.2rc1 发布页](https://github.com/yolo-wuyou/robotframework-rust-parser/releases/tag/v0.8.2rc1) 下载匹配操作系统和 Python 版本的 wheel，运行 `python -m pip install` 并传入文件路径，无需 Rust 编译器。可核对 [SHA-256 清单](release/0.8.2rc1.sha256)。
+
+**Windows x64 标准 CPython 3.12** 可直接从 GitHub 安装。
+
+```sh
+python -m pip install "https://github.com/yolo-wuyou/robotframework-rust-parser/releases/download/v0.8.2rc1/robotframework_rust_parser-0.8.2rc1-cp312-cp312-win_amd64.whl#sha256=7cb3d2aa5105d54261d4953d8fa639a973c376c45c5dbe98b00116ad2d3d652c"
+```
 
 候选版上传 PyPI 后，可以直接指定版本安装。发布前请使用本地 wheel 或按下文从源码构建。
 

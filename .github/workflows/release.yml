@@ -4,12 +4,12 @@ on:
     inputs:
       mode:
         type: choice
-        description: Build only, or publish a verified candidate to PyPI and GitHub
-        options: [build, publish]
+        description: Build or verify only, publish both, or send a GitHub pre-release to PyPI
+        options: [build, verify-release, publish, pypi]
         default: build
         required: true
       confirm:
-        description: For publication only, type the exact candidate version without v
+        description: For all modes except build, type the exact candidate version without v
         type: string
         required: false
 permissions:
@@ -44,7 +44,8 @@ jobs:
           set -euo pipefail
           version=$(python scripts/release.py version)
           test -s "release/$version.md"
-          if [[ "$MODE" == publish ]]; then
+          if [[ "$MODE" != build ]]; then
+            [[ "$MODE" == publish || "$MODE" == pypi || "$MODE" == verify-release ]]
             test "$GITHUB_REPOSITORY" = "yolo-wuyou/robotframework-rust-parser"
             test "$GITHUB_REF" = refs/heads/main
             test "$CONFIRM" = "$version"
@@ -53,16 +54,22 @@ jobs:
             ci=$(gh api -X GET "$repo/actions/workflows/ci.yml/runs" -f branch=main \
               -f event=push -f head_sha="$GITHUB_SHA" --jq '.workflow_runs[0].conclusion')
             test "$ci" = success
-            refs=$(gh api "$repo/git/matching-refs/tags/v$version" --jq '.[].ref')
-            if grep -Fxq "refs/tags/v$version" <<< "$refs"; then
-              echo 'Tag already exists' >&2
-              exit 1
+            if [[ "$MODE" == pypi || "$MODE" == verify-release ]]; then
+              test -s "release/$version.sha256"
+              test "$(gh release view "v$version" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isPrerelease and (.isDraft | not)')" = true
+            else
+              refs=$(gh api "$repo/git/matching-refs/tags/v$version" --jq '.[].ref')
+              if grep -Fxq "refs/tags/v$version" <<< "$refs"; then
+                echo 'Tag already exists' >&2
+                exit 1
+              fi
             fi
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
   wheels:
     needs: prepare
+    if: (inputs.mode == 'build' || inputs.mode == 'publish')
     strategy:
       fail-fast: false
       matrix:
@@ -97,6 +104,7 @@ jobs:
 
   source:
     needs: prepare
+    if: (inputs.mode == 'build' || inputs.mode == 'publish')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -118,6 +126,10 @@ jobs:
 
   verify:
     needs: [prepare, wheels, source]
+    if: >-
+      needs.prepare.result == 'success' && !cancelled() &&
+      (((inputs.mode == 'pypi' || inputs.mode == 'verify-release') && needs.wheels.result == 'skipped' && needs.source.result == 'skipped') ||
+      ((inputs.mode == 'build' || inputs.mode == 'publish') && needs.wheels.result == 'success' && needs.source.result == 'success'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -127,14 +139,29 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: (inputs.mode == 'build' || inputs.mode == 'publish')
         with:
           pattern: packages-*
           merge-multiple: true
           path: bundle/dist
+      - name: Match every existing release file to the reviewed manifest before inspection
+        if: inputs.mode == 'pypi' || inputs.mode == 'verify-release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p bundle/dist
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir bundle/dist \
+            --pattern '*.whl' --pattern '*.tar.gz'
+          (cd bundle/dist && sha256sum --strict --check "../../release/$VERSION.sha256")
       - run: python -m pip install twine==7.0.0 packaging==26.4
       - run: python -m twine check --strict bundle/dist/*
       - run: python scripts/test_release.py bundle/dist
       - run: python scripts/release.py bundle --dist bundle/dist --manifest bundle/SHA256SUMS
+      - if: inputs.mode == 'pypi' || inputs.mode == 'verify-release'
+        run: cmp "release/${{ needs.prepare.outputs.version }}.sha256" bundle/SHA256SUMS
       - run: cp "release/${{ needs.prepare.outputs.version }}.md" bundle/NOTES.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -144,7 +171,10 @@ jobs:
 
   pypi:
     needs: [prepare, verify]
-    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main' && github.repository == 'yolo-wuyou/robotframework-rust-parser'
+    if: >-
+      needs.prepare.result == 'success' && !cancelled() && needs.verify.result == 'success' &&
+      (inputs.mode == 'publish' || inputs.mode == 'pypi') &&
+      github.ref == 'refs/heads/main' && github.repository == 'yolo-wuyou/robotframework-rust-parser'
     runs-on: ubuntu-24.04
     permissions:
       id-token: write
@@ -161,7 +191,7 @@ jobs:
 
   check-pypi:
     needs: [prepare, pypi]
-    if: inputs.mode == 'publish' && needs.pypi.result == 'success'
+    if: needs.pypi.result == 'success' && !cancelled()
     runs-on: ubuntu-24.04
     permissions:
       contents: read

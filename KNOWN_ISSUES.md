@@ -2,7 +2,7 @@
 
 - 0.8.2rc1 的[完整上游测试](results/preview)在 Windows GNU / CPython 3.12.10 首轮和第一次复测中两端均遇到 `test_timeouts.TestTimer.test_time_left` 失败。第二次复测两端各通过 2,463 项，跳过 1 项要求 Python 3.13 的测试。三轮均保留原始状态。上游测试使用 10 ms 睡眠，本机单调时钟分辨率为 15.625 ms，[时钟探测](results/preview/clock.json)中 33/100 次等待后剩余时间仍不小于 1 秒。
 - 0.8.2rc1 [交错测试](docs/performance/preview/paired.csv)中管道分词在 10 对里有 7 对较慢，配对耗时变化中位数 +9.04%。两版解析源码一致，尚待在稳定负载下复核。完整模型的峰值内存依语料而异。
-- 0.8.2rc1 的发布构建矩阵、PyPI 包名归属、OIDC 配置与公网 pip 安装尚未验证。本机已验证的二进制包仅适用于标准 Windows x64 CPython 3.12。
+- 0.8.2rc1 已在 GitHub 验证 15 个目标的构建和安装。未验证 Intel Mac、Linux ARM、musl、PyPy 和自由线程 Python。完整性能数据仅来自本地 Windows x64 GNU 环境，不能直接推算其他平台或 MSVC wheel 的表现。
 
 - 0.8.1 首次上游完整单测两端均有 `TestTimer.test_time_left` 失败。该环境的单调时钟分辨率为 15.625 ms，实测 100 次等待 10 ms 后有 34 次时钟未前进。两次完整重跑均通过，两端各跳过一项 Python 版本用例。[原始记录](results/windows)保留了所有退出码。
 

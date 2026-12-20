@@ -8,11 +8,17 @@ An experimental Rust parser for Python tools that read Robot Framework suites, r
 
 Maintained by **yolo-wuyou**. See [Security](SECURITY.md) to report a vulnerability privately.
 
-This candidate was tested on Windows x64 with CPython 3.12.10, Rust 1.100.1 GNU and Robot Framework 7.5.1 and 7.5.2.dev1. Linux, macOS, Windows MSVC and other Python versions are unverified for this candidate. The adapter uses private RF APIs and targets RF 7.5.x.
+[All 15 binary wheels](https://github.com/yolo-wuyou/robotframework-rust-parser/actions/runs/50599423216) were built and installed on GitHub runners covering standard CPython 3.10–3.14 on Windows x64, Linux x86-64 and Apple silicon. The local Windows x64 tests used CPython 3.12.10 with Robot Framework 7.5.1 and a pinned 7.5.2.dev1 checkout. The adapter relies on private RF APIs and targets RF 7.5.x.
 
 ## Install
 
-If you have a matching wheel from the [release assets](https://github.com/yolo-wuyou/robotframework-rust-parser/releases), pass its local path to `python -m pip install`. No Rust compiler is needed for a wheel.
+Choose a wheel from [v0.8.2rc1](https://github.com/yolo-wuyou/robotframework-rust-parser/releases/tag/v0.8.2rc1) matching your Python version and operating system. Pass the downloaded file to `python -m pip install`. No Rust compiler is needed. See the [SHA-256 manifest](release/0.8.2rc1.sha256).
+
+On **Windows x64 with standard CPython 3.12** you can install directly from GitHub.
+
+```sh
+python -m pip install "https://github.com/yolo-wuyou/robotframework-rust-parser/releases/download/v0.8.2rc1/robotframework_rust_parser-0.8.2rc1-cp312-cp312-win_amd64.whl#sha256=7cb3d2aa5105d54261d4953d8fa639a973c376c45c5dbe98b00116ad2d3d652c"
+```
 
 Once the candidate is available on PyPI, install it with an explicit version pin.
 
