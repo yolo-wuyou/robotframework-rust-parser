@@ -1,0 +1,27 @@
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running unittests src\lib.rs (target\release\build\robotframework-rust-parser/d152743f23336993\out\rf_parser-d152743f23336993.exe)
+
+running 20 tests
+test semantic::tests::exact_header_only ... ok
+test batch::tests::keeps_order ... ok
+test index::tests::trim_uses_compressed_cost_and_skips_oversized_entries ... ok
+test index::tests::reuse_is_exact_and_local ... ok
+test semantic::tests::candidates_keep_physical_indices ... ok
+test index::tests::parallel_errors_are_in_manifest_order ... ok
+test batch::tests::windows_can_borrow_independent_inputs ... ok
+test tokenizer::tests::adjacent_pipe_cells_and_comments ... ok
+test tokenizer::tests::column_counts_code_points ... ok
+test index::tests::compression_preserves_bytes_without_retaining_a_decoded_copy ... ok
+test index::tests::numbered_dependencies_follow_paths_through_reordering_and_replacement ... ok
+test index::tests::trim_keeps_shared_inputs_and_only_drops_local_payloads ... ok
+test semantic::tests::nested_and_escaped ... ok
+test semantic::tests::balanced_items ... ok
+test index::tests::arbitrary_budget_never_suppresses_a_change ... ok
+test index::tests::propagation_matches_fixed_point ... ok
+test tokenizer::tests::offsets_match_slices ... ok
+test index::tests::arbitrary_payload_round_trip ... ok
+test tokenizer::tests::lossless ... ok
+test tokenizer::tests::resume_each_group ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

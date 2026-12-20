@@ -26,9 +26,11 @@ from robot.parsing.lexer.lexer import (
 )
 from robot.parsing.lexer.statementlexers import SettingLexer
 from robot.parsing.lexer.tokens import Token
-from robot.parsing.model import File, Statement
+from robot.parsing.model import File, Keyword, KeywordSection, Statement, TestCase, TestCaseSection
 from robot.parsing.model.blocks import ModelValidator
-from robot.parsing.parser.parser import ConfigParser, _statements_to_model, _tokens_to_statements
+from robot.parsing.parser.blockparsers import KeywordParser, TestCaseParser
+from robot.parsing.parser.fileparser import FileParser
+from robot.parsing.parser.parser import ConfigParser, _tokens_to_statements
 from robot.utils import FileReader, get_error_message, Source
 
 from . import _native
@@ -166,23 +168,86 @@ class Tokenizer:
             rows, cursor = _factory.raw_chunk(data, data_only, *cursor)
 
 
+# Same mapping as FileParser.parse, without a parser instance per flat section.
+_SECTION_MODELS = {name: parser.__annotations__["model"]
+                   for name, parser in FileParser().parsers.items()}
+_NESTED = frozenset((Token.FOR, Token.WHILE, Token.IF, Token.INLINE_IF, Token.TRY, Token.GROUP))
+_NAMES = frozenset((Token.TESTCASE_NAME, Token.KEYWORD_NAME))
+
+
+def _statements_to_model(statements, source):
+    """Construct flat RF containers directly. RF still parses all nested blocks."""
+    model = File() if source is None else FileParser(source).model
+    headers = Token.HEADER_TOKENS
+    section = owner = None
+    stack = []
+    for statement in statements:
+        kind = statement.type
+        if section is None or kind in headers:
+            section = _SECTION_MODELS[kind](statement)
+            model.sections.append(section)
+            owner = None
+            stack.clear()
+        elif kind in _NAMES:
+            # A new name closes even an unterminated nested block. A name
+            # outside the matching section is an ordinary section statement.
+            stack.clear()
+            if kind == Token.TESTCASE_NAME and type(section) is TestCaseSection:
+                owner = TestCase(statement)
+            elif kind == Token.KEYWORD_NAME and type(section) is KeywordSection:
+                owner = Keyword(statement)
+            else:
+                owner = None
+            section.body.append(owner if owner is not None else statement)
+        elif owner is None:
+            section.body.append(statement)
+        elif not stack and kind not in _NESTED:
+            owner.body.append(statement)
+        else:
+            if not stack:
+                stack.append(TestCaseParser(owner) if type(owner) is TestCase else KeywordParser(owner))
+            while not stack[-1].handles(statement):
+                stack.pop()
+            child = stack[-1].parse(statement)
+            if child is not None:
+                stack.append(child)
+    return model
+
+
 class _ModelValidator(ModelValidator):
     """Use RF validation rules and context, specializing only field traversal."""
+
+    def visit(self, node):
+        if isinstance(node, Statement):
+            node.validate(self.ctx)
+        elif type(node) is File:
+            self.visit_File(node)
+        else:
+            self.visit_Block(node)
 
     def visit_File(self, node):
         for section in node.sections:
             self.visit(section)
 
     def visit_Block(self, node):
-        if node._fields != ("header", "body"):
-            # IF, TRY and nested loops have additional branches and end tokens.
-            return super().visit_Block(node)
-        with self.ctx.block(node):
-            node.validate(self.ctx)
+        # ValidationContext.block pushes the current block for both its own
+        # validation and its descendants. Preserve the pop on every exception.
+        ctx = self.ctx
+        ctx.blocks.append(node)
+        try:
+            node.validate(ctx)
+            fields = node._fields
+            if fields not in (("header", "body"), ("header", "body", "end")):
+                # IF and TRY use RF's traversal of orelse and next before end.
+                return self.generic_visit(node)
             if node.header is not None:
                 self.visit(node.header)
             for child in node.body:
                 self.visit(child)
+            if len(fields) == 3 and node.end is not None:
+                self.visit(node.end)
+        finally:
+            ctx.blocks.pop()
 
 
 class _Lexer(Lexer):
@@ -275,9 +340,15 @@ class _Lexer(Lexer):
     def _statements(self, hints):
         ignored = {None, Token.COMMENT} if self.data_only else {None}
         inline_if = Token.INLINE_IF
+        handlers = Statement.statement_handlers
         for row, direct in zip(self.statements, hints, strict=True):
             if direct:
-                yield Statement.from_tokens(row)
+                # Dropping the indent shifted positive offsets by one. Read
+                # the final type after template conversion. Assignments may
+                # need a later handler or RF's assignment-only fallback.
+                first = direct - 1 if direct > 0 else ~direct
+                handler = handlers.get(row[first].type)
+                yield handler(row) if handler is not None else Statement.from_tokens(row)
             else:
                 groups = (row,) if self.data_only else self._split_trailing_commented_and_empty_lines(row)
                 for group in groups:

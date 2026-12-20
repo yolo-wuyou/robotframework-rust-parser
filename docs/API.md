@@ -56,7 +56,7 @@ for model in iter_models(texts, threads=2, batch_size=32):
 
 ## 文件级增量解析
 
-`ProjectIndex(*, threads=1, data_only=False, curdir=None, lang=None)` 创建一个进程内索引。配置在创建时确定。threads 为正整数，控制读取与字节比较的并行度。data_only 为布尔值，lang 为单个语言标识字符串或 None，curdir 为字符串或 None。更改配置时请创建新索引。原有单文件 API 仍允许传入 RF Languages 等对象。
+`ProjectIndex(*, threads=1, data_only=False, curdir=None, lang=None, max_cache_bytes=None)` 创建一个进程内索引。threads 为正整数，控制读取与字节比较的并行度。data_only 为布尔值，lang 为单个语言标识字符串或 None，curdir 为字符串或 None。预算可以随时在两次更新之间修改。更改其他配置时请创建新索引。原有单文件 API 仍允许传入 RF Languages 等对象。
 
 `index.update(paths, *, dependencies=None, invalidated=())` 返回一次性生成器。每次传入当前**完整清单**，包括仍未改动的文件。元素为本地普通文件的 Path 或字符串路径。迭代开始时按当前工作目录转为绝对路径，保持路径拼写，不做符号链接解析或大小写折叠。不要把同一个文件通过不同别名重复登记。约定 `__init__.robot` 走 init，扩展名 `.resource` 走 resource，其余走 suite，类型判断忽略大小写。
 
@@ -64,10 +64,10 @@ for model in iter_models(texts, threads=2, batch_size=32):
 |---|---|---|
 | removed | 上次清单有，此次缺席 | None |
 | added | 首次出现，包括同内容的新路径 | 新建的 RF File |
-| modified | 原始字节变化，即使大小和修改时间不变 | 新建的 RF File |
-| invalidated | 依赖集合改变、被显式标记或受依赖变化影响 | 新建的 RF File |
+| modified | 保留的原文逐字节比较有差异，或原文长度变化 | 新建的 RF File |
+| invalidated | 旧载荷已淘汰且等长、依赖集合改变、被显式标记或受依赖变化影响 | 新建的 RF File |
 
-FileChange.path 总是绝对 Path。先按上次成功清单的顺序返回移除项，再按新清单顺序返回其余项。路径改名产生 removed 与 added。仅输入顺序改变时不返回事件，完整消费后会保存新顺序。新增、内容变化优先于失效标记。文件中只有 BOM 或换行改变也会引起重建。删除通知只反映传入清单，不执行磁盘操作。
+FileChange.path 总是绝对 Path。先按上次成功清单的顺序返回移除项，再按新清单顺序返回其余项。路径改名产生 removed 与 added。重排本身不触发失效，完整消费后会保存新顺序。新增、已确认的内容变化优先于失效标记。文件中只有 BOM 或换行改变也会引起重建。删除通知只反映传入清单，不执行磁盘操作。
 
 `dependencies` 是当前完整的“使用者路径到其直接依赖路径序列”映射。例如 A 使用 B，B 使用 C 时传入 `{a: [b], b: [c]}`。三者都要出现在 paths 中。C 改变会使 B 和 A 失效。删除 C 时同时移除 B 到 C 的边，B 的依赖集合变化会使 B 和 A 失效。循环和重复边合法。同一条边的顺序变化不产生事件。每次省略映射表示本次图为空。调用方负责解析导入、目录枚举、外部变量和其他跨文件依赖。对库、配置或不在清单中的依赖变化，可通过 `invalidated=[affected_suite]` 主动重建相关输入。
 
@@ -75,7 +75,7 @@ FileChange.path 总是绝对 Path。先按上次成功清单的顺序返回移�
 from contextlib import closing
 from robotframework_rust_parser import ProjectIndex
 
-index = ProjectIndex(threads=4)
+index = ProjectIndex(threads=4, max_cache_bytes=64 * 1024**2)
 
 def refresh(paths, graph, previous, invalidated=()):
     pending = previous.copy()
@@ -90,11 +90,28 @@ def refresh(paths, graph, previous, invalidated=()):
 
 只有消费至 StopIteration 才会提交。提前终止请显式 close 或使用上面的 closing。读取和解码失败、解析异常或提前关闭均保留上一次快照。之前交付的对象和外部副作用无法自动撤销，请暂存派生数据，成功后再替换。RF 模型中的普通语法诊断按原规则保留，不会自动中止。清单内缺失的文件会引发 DataError。重复路径、越界依赖或越界失效项会引发 ValueError。迭代进行期间同一个索引拒绝再次更新和 clear，抛出 RuntimeError。
 
-`len(index)` 和 `index.cached_bytes` 统计已提交的文件数与解压后的原文总字节数。0.6.0 新增只读属性 `index.stored_bytes`，统计快照中实际编码的内容长度。两者均不含路径、依赖边、临时解码缓冲和分配器开销。压缩收益随内容而变，测进程内存时应单独记录 RSS。完整消费前这些属性仍表示上一个成功快照。
+### 缓存预算
 
-`index.clear()` 丢弃快照，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。没有自动淘汰或固定字节上限。需要一次性解析或限制常驻内存时可使用 iter_models。
+默认 `max_cache_bytes=None` 保留所有载荷。0.7.0 起，传入从 0 到 `sys.maxsize` 的整数即可限制**提交后编码载荷总字节数**。布尔和非整数抛出 TypeError，范围错误抛出 ValueError。预算为零时，仍保留零字节输入和所有清单元数据。无需临时文件。
+
+| 属性 | 统计范围 |
+|---|---|
+| `len(index)` | 全部已提交路径，包含被淘汰输入 |
+| `index.cached_bytes` | 整份清单的原文总长度，包含被淘汰输入 |
+| `index.stored_bytes` | 实际保留的编码载荷长度，有预算时不超过上限 |
+| `index.evicted_files` | 当前没有可比原文的文件数，每次提交重算 |
+
+只有 max_cache_bytes 可写。例如 `index.max_cache_bytes = 4 * 1024**2` 会立即缩减现有快照。调高上限或恢复 None 后，下次完整扫描可重新填充缓存。更新未结束时属性仍指向上一次提交，修改预算会抛出 RuntimeError。
+
+优先保留直接使用者多的文件，然后优先较短的编码载荷，再按清单顺序。跳过放不下的文件，继续尝试后面的输入。保留路径和依赖图。下次扫描时，已淘汰输入即使没有改动，也需要重建并使其使用者传递失效。请处理所有非 removed 事件。相同时间戳或相同长度均不足以判断命中。
+
+更新会暂存本轮完整输入，从而避免为生成事件再次打开文件。未提交的输入、路径、依赖边、解压缓冲、分配器和调用方持有的模型均不计入预算。实际峰值仍需测量。
+
+`index.clear()` 丢弃快照，保留预算设置，下次清单全部视为新增。索引不存储 RF File 或 Token，调用方对这些可变对象拥有独立所有权。只需一次性解析时可使用 iter_models。
 
 ## Rust 库
+
+消费完 Refresh 的事件后，对 `refresh.next` 调用 `trim(limit)` 释放超出预算的载荷。用 `evicted_files()` 查询淘汰数。被淘汰位置的 content 和 bytes 都返回 None。scan 生成新的完整快照，Rust 调用方在每轮提交前自行设置上限。
 
 `rf_parser::index::Snapshot` 通过 scan 生成待提交的 Refresh。byte_count 统计原文长度，stored_bytes 统计编码长度。0.6.0 增加 content，返回 `Option<Cow<'_, [u8]>>`，可在消费结束后释放解压缓冲。为保持原有借用契约，首次调用 bytes 读取压缩文件时会额外保留解压结果，直到共享该内容的快照全部释放。Python 索引只使用 content。
 

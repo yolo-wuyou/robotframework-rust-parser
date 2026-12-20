@@ -1,8 +1,9 @@
-//! Immutable, in-process snapshots of complete file manifests.
-//! All comparisons are byte-exact. No timestamps, hash collisions or AST aliasing.
+//! In-process snapshots of complete file manifests. Retained inputs use exact
+//! comparisons. Evicted inputs can never produce a cache hit.
 use lz4_flex::block;
 use rayon::prelude::*;
 use std::borrow::Cow;
+use std::cmp::Reverse;
 use std::collections::{HashMap, VecDeque};
 use std::io;
 use std::path::{Path, PathBuf};
@@ -100,7 +101,8 @@ impl Payload {
 
 struct Entry {
     path: Box<Path>,
-    bytes: Arc<Payload>,
+    size: usize,
+    bytes: Option<Arc<Payload>>,
 }
 
 // Dependency numbers belong to a single snapshot. Translate them through
@@ -176,6 +178,7 @@ pub struct Snapshot {
     entries: Vec<Entry>,
     byte_count: usize,
     stored_bytes: usize,
+    evicted_files: usize,
     graph: Graph,
 }
 
@@ -203,15 +206,54 @@ impl Snapshot {
         self.stored_bytes
     }
 
+    /// Number of manifest members with metadata but no retained payload.
+    pub fn evicted_files(&self) -> usize {
+        self.evicted_files
+    }
+
+    /// Limit encoded payloads without dropping manifest identities or edges.
+    /// Apply after consuming Refresh events. The next scan will invalidate
+    /// same-size misses, even for a byte-identical file. No disk spill.
+    pub fn trim(&mut self, limit: usize) {
+        if self.stored_bytes <= limit {
+            return;
+        }
+        let mut users = vec![0usize; self.len()];
+        for row in &self.graph.0 {
+            for &target in row {
+                users[target] += 1;
+            }
+        }
+        // Prefer shared dependencies, then smaller payloads. The final index
+        // also makes ties independent of Rayon scheduling and hash iteration.
+        let mut order: Vec<_> = self
+            .entries
+            .iter()
+            .enumerate()
+            .filter_map(|(i, entry)| Some((Reverse(users[i]), entry.bytes.as_ref()?.stored(), i)))
+            .collect();
+        order.sort_unstable();
+        let mut remaining = limit;
+        for (_, cost, i) in order {
+            if cost <= remaining {
+                remaining -= cost;
+            } else {
+                self.entries[i].bytes = None;
+                self.stored_bytes -= cost;
+                self.evicted_files += 1;
+            }
+        }
+    }
+
     /// Access without retaining a second copy of a compressed file.
     pub fn content(&self, index: usize) -> Option<Cow<'_, [u8]>> {
-        self.entries.get(index).map(|e| e.bytes.content())
+        Some(self.entries.get(index)?.bytes.as_ref()?.content())
     }
 
     /// Borrow the uncompressed data. Compressed entries keep the decoded
     /// buffer alive for the lifetime of the shared payload after this call.
     pub fn bytes(&self, index: usize) -> Option<&[u8]> {
-        self.entries.get(index).map(|e| e.bytes.as_slice())
+        Some(self.entries.get(index)?.bytes.as_ref()?.as_slice())
     }
 
     /// Each edge is (consumer, dependency) in the current manifest. Reordering
@@ -287,22 +329,32 @@ impl Snapshot {
 
         let read_one = |(i, path): (usize, PathBuf)| {
             let raw = read(&path)?;
-            let (bytes, change) = match self.entries.get(previous[i]) {
-                Some(old) if old.bytes.matches(&raw) => {
+            let size = raw.len();
+            let old = self.entries.get(previous[i]);
+            let (bytes, change) = match old.and_then(|entry| entry.bytes.as_ref()) {
+                Some(payload) if payload.matches(&raw) => {
                     let invalid = graph.changed(i, &self.graph, &previous);
-                    (
-                        Arc::clone(&old.bytes),
-                        invalid.then_some(Change::Invalidated),
-                    )
+                    (Arc::clone(payload), invalid.then_some(Change::Invalidated))
                 }
-                Some(_) => (Arc::new(Payload::new(raw)), Some(Change::Modified)),
-                None => (Arc::new(Payload::new(raw)), Some(Change::Added)),
+                _ => {
+                    let reason = match old {
+                        None => Change::Added,
+                        Some(entry) if entry.bytes.is_none() && entry.size == size => {
+                            Change::Invalidated
+                        }
+                        Some(_) => Change::Modified,
+                    };
+                    (Arc::new(Payload::new(raw)), Some(reason))
+                }
             };
+            let stored = bytes.stored();
             Ok::<_, io::Error>((
                 Entry {
                     path: path.into_boxed_path(),
-                    bytes,
+                    size,
+                    bytes: Some(bytes),
                 },
+                stored,
                 change,
             ))
         };
@@ -320,12 +372,12 @@ impl Snapshot {
         let mut byte_count = 0;
         let mut stored_bytes = 0;
         for (i, result) in reads.into_iter().enumerate() {
-            let (entry, kind) = result.map_err(|e| ScanError::Read(i, e))?;
+            let (entry, stored, kind) = result.map_err(|e| ScanError::Read(i, e))?;
             if kind.is_some() {
                 changes[i] = kind;
             }
-            byte_count += entry.bytes.size();
-            stored_bytes += entry.bytes.stored();
+            byte_count += entry.size;
+            stored_bytes += stored;
             entries.push(entry);
         }
         graph.propagate(&mut changes);
@@ -339,6 +391,7 @@ impl Snapshot {
                 entries,
                 byte_count,
                 stored_bytes,
+                evicted_files: 0,
                 graph,
             },
             removed,
@@ -365,7 +418,7 @@ mod tests {
             .next;
         assert!(first.stored_bytes() < first.byte_count() / 4);
         assert_eq!(first.content(0).unwrap().as_ref(), raw);
-        let Payload::Compressed(packed) = &*first.entries[0].bytes else {
+        let Some(Payload::Compressed(packed)) = first.entries[0].bytes.as_deref() else {
             panic!("expected compression")
         };
         assert!(packed.borrowed.get().is_none());
@@ -439,15 +492,105 @@ mod tests {
         assert_eq!(next.changed, [(1, Change::Modified)]);
         assert_eq!(next.removed, [PathBuf::from("2")]);
         assert!(Arc::ptr_eq(
-            &first.entries[0].bytes,
-            &next.next.entries[0].bytes
+            first.entries[0].bytes.as_ref().unwrap(),
+            next.next.entries[0].bytes.as_ref().unwrap()
         ));
         assert_eq!(first.bytes(1), Some(&[1][..]));
         assert_eq!(next.next.bytes(1), Some(&[2][..]));
         assert_eq!(next.next.byte_count(), 2);
     }
 
+    #[test]
+    fn trim_keeps_shared_inputs_and_only_drops_local_payloads() {
+        let read = |_: &Path| Ok(vec![1; 10]);
+        let edges = [(0, 3), (1, 3), (2, 1), (2, 1)];
+        let prior = Snapshot::default()
+            .scan_with(paths(4), &edges, &[], 1, read)
+            .unwrap()
+            .next;
+        let mut current = prior
+            .scan_with(paths(4), &edges, &[], 4, read)
+            .unwrap()
+            .next;
+        current.trim(21);
+        assert_eq!(current.stored_bytes(), 20);
+        assert_eq!(current.evicted_files(), 2);
+        assert_eq!(current.byte_count(), 40);
+        assert!(current.content(0).is_none());
+        assert!(current.bytes(2).is_none());
+        assert_eq!(current.bytes(3), prior.bytes(3));
+        assert_eq!(prior.bytes(2), Some(&[1; 10][..]));
+        let next = current.scan_with(paths(4), &edges, &[], 1, read).unwrap();
+        assert_eq!(
+            next.changed,
+            [(0, Change::Invalidated), (2, Change::Invalidated)]
+        );
+        current.trim(10);
+        assert_eq!(current.evicted_files(), 3);
+        assert_eq!(current.bytes(3), Some(&[1; 10][..]));
+        current.trim(0);
+        assert_eq!(current.stored_bytes(), 0);
+        assert_eq!(current.evicted_files(), 4);
+        assert_eq!(next.next.stored_bytes(), 40);
+    }
+
+    #[test]
+    fn trim_uses_compressed_cost_and_skips_oversized_entries() {
+        let bytes = vec![b'x'; 16384];
+        let mut first = Snapshot::default()
+            .scan_with(paths(3), &[(2, 1)], &[], 1, |p| {
+                Ok(if p == Path::new("0") {
+                    bytes.clone()
+                } else if p == Path::new("1") {
+                    vec![3; 2047]
+                } else {
+                    vec![]
+                })
+            })
+            .unwrap()
+            .next;
+        let limit = first.stored_bytes() - 2047;
+        assert!(limit < 2047);
+        first.trim(limit);
+        assert_eq!(first.stored_bytes(), limit);
+        assert_eq!(first.evicted_files(), 1);
+        assert_eq!(first.content(0).unwrap().as_ref(), bytes);
+        assert_eq!(first.bytes(2), Some(&[][..]));
+        first.trim(0);
+        assert_eq!(first.evicted_files(), 2);
+        assert_eq!(first.bytes(2), Some(&[][..]));
+    }
+
     proptest! {
+        #[test]
+        fn arbitrary_budget_never_suppresses_a_change(
+            sizes in prop::collection::vec(0usize..64, 1..25),
+            limit in 0usize..600,
+            edited in any::<u32>(),
+        ) {
+            let n = sizes.len();
+            let read = |p: &Path| p.to_str().unwrap().parse::<usize>().unwrap();
+            let mut first = Snapshot::default().scan_with(paths(n), &[], &[], 1, |p| {
+                Ok(vec![1; sizes[read(p)]])
+            }).unwrap().next;
+            first.trim(limit);
+            prop_assert!(first.stored_bytes() <= limit);
+            prop_assert_eq!(first.byte_count(), sizes.iter().sum::<usize>());
+            prop_assert_eq!(first.evicted_files(), (0..n).filter(|&i| first.bytes(i).is_none()).count());
+            let next = first.scan_with(paths(n), &[], &[], 1, |p| {
+                let i = read(p);
+                Ok(vec![if edited & (1 << i) == 0 {1} else {2}; sizes[i]])
+            }).unwrap();
+            let expected: Vec<_> = (0..n).filter_map(|i| {
+                if first.content(i).is_none() {
+                    Some((i, Change::Invalidated))
+                } else if sizes[i] > 0 && edited & (1 << i) != 0 {
+                    Some((i, Change::Modified))
+                } else { None }
+            }).collect();
+            prop_assert_eq!(next.changed, expected);
+        }
+
         #[test]
         fn arbitrary_payload_round_trip(bytes in prop::collection::vec(any::<u8>(), 0..5000)) {
             let stored = Payload::new(bytes.clone());

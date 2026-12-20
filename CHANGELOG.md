@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 local candidate
+
+- Added optional ProjectIndex.max_cache_bytes, live resizing, evicted_files and Rust Snapshot.trim. Evicted entries keep their identities and force a safe reparse on the next scan.
+- Added direct construction of flat RF containers with upstream nested parsers, statement resolution after template conversion and exception-safe validation traversal.
+- Added budget replay on both supported RF test versions, including equal-size edits and dependency propagation.
 
 - Added fresh-statement AST timing and a reproducible, low-compression working-set benchmark with independent worker processes.
 

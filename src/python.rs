@@ -10,7 +10,7 @@ use std::path::PathBuf;
 
 pyo3::create_exception!(_native, ReadFailure, PyException);
 
-#[pyclass(frozen)]
+#[pyclass]
 struct SourceIndex(Snapshot);
 
 type Changes = (SourceIndex, Vec<PathBuf>, Vec<u8>);
@@ -34,6 +34,15 @@ impl SourceIndex {
     #[getter]
     fn stored_bytes(&self) -> usize {
         self.0.stored_bytes()
+    }
+
+    #[getter]
+    fn evicted_files(&self) -> usize {
+        self.0.evicted_files()
+    }
+
+    fn trim(&mut self, max_bytes: usize) {
+        self.0.trim(max_bytes);
     }
 
     fn content<'py>(&self, py: Python<'py>, index: usize) -> PyResult<Bound<'py, PyBytes>> {

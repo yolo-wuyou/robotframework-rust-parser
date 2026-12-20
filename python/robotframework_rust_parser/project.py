@@ -5,6 +5,7 @@ from collections.abc import Iterable, Iterator, Mapping
 from io import BytesIO
 from operator import index
 from pathlib import Path
+from sys import maxsize
 from threading import Lock
 from typing import Literal, NamedTuple
 
@@ -27,6 +28,17 @@ class FileChange(NamedTuple):
 def _absolute(value: SourcePath) -> Path:
     path = value if isinstance(value, Path) else Path(value)
     return path if path.is_absolute() else path.absolute()
+
+
+def _budget(value):
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        raise TypeError("max_cache_bytes must be an integer or None")
+    value = index(value)
+    if not 0 <= value <= maxsize:
+        raise ValueError("max_cache_bytes must be between zero and sys.maxsize")
+    return value
 
 
 def _paths(values):
@@ -56,13 +68,15 @@ def _links(paths, dependencies, invalidated):
 class ProjectIndex:
     """Compare complete file manifests and yield ordered FileChange records.
 
-    Each update reads all paths and compares exact bytes. Only an exhausted
-    update commits the new snapshot. The index never stores any RF models.
+    Each update reads all paths and compares retained bytes exactly. Missing
+    payloads force a reparse. Only an exhausted update commits a snapshot.
+    The index never stores any RF models.
     Provide a complete dependency mapping when consumers need invalidation.
     """
 
     def __init__(self, *, threads: int = 1, data_only: bool = False,
-                 curdir: str | None = None, lang: str | None = None):
+                 curdir: str | None = None, lang: str | None = None,
+                 max_cache_bytes: int | None = None):
         self._threads = index(threads)
         if self._threads <= 0:
             raise ValueError("threads must be positive")
@@ -73,6 +87,7 @@ class ProjectIndex:
         self._data_only = data_only
         self._lang = lang
         self._curdir = curdir
+        self._max_cache_bytes = _budget(max_cache_bytes)
         self._committed = _native.SourceIndex()
         self._lock = Lock()
 
@@ -81,13 +96,35 @@ class ProjectIndex:
 
     @property
     def cached_bytes(self) -> int:
-        """Source bytes in the committed snapshot, excluding paths and metadata."""
+        """Total original length of all manifest members, including evicted inputs."""
         return self._committed.cached_bytes
 
     @property
     def stored_bytes(self) -> int:
         """Encoded source payload bytes, excluding paths, graph and allocator overhead."""
         return self._committed.stored_bytes
+
+    @property
+    def evicted_files(self) -> int:
+        """Count of current files whose source payload is no longer resident."""
+        return self._committed.evicted_files
+
+    @property
+    def max_cache_bytes(self) -> int | None:
+        """Committed payload limit, excluding metadata, in-flight updates and models."""
+        return self._max_cache_bytes
+
+    @max_cache_bytes.setter
+    def max_cache_bytes(self, value: int | None) -> None:
+        limit = _budget(value)
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError("an update is already active")
+        try:
+            if limit is not None:
+                self._committed.trim(limit)
+            self._max_cache_bytes = limit
+        finally:
+            self._lock.release()
 
     def clear(self) -> None:
         """Drop the committed snapshot. The next update will report all inputs."""
@@ -152,6 +189,10 @@ class ProjectIndex:
                 if code:
                     path = files[i]
                     yield FileChange(kinds[code], path, self._model(path, pending.content(i)))
+            # All event models must use the very same bytes we scanned. Trim
+            # only the successful candidate, leaving rollback state untouched.
+            if self._max_cache_bytes is not None:
+                pending.trim(self._max_cache_bytes)
             self._committed = pending
         finally:
             self._lock.release()
