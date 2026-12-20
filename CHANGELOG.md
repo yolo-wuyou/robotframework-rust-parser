@@ -1,5 +1,9 @@
 # Changelog
 
+## Index memory and small file baseline
+
+- Recorded independent 0.5.0 workers for flat and dependency-heavy manifests and Spryker. Added path read probes and profiled the complete model API on 10,000 suites.
+
 ## 0.5.0 local candidate
 
 - Added ProjectIndex and FileChange for explicit workspace refreshes. Rust compares exact source bytes, supports ordered parallel reads, and follows caller-supplied dependencies through cycles.

@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 22 的只读对照在 results/compact/before。复测使用 `python -B benchmarks/index_memory.py .local/new-index-memory refresh`、`python -B benchmarks/read_paths.py .local/new-read.json refresh`、`python -B benchmarks/small_files.py .local/new-stages refresh --profile --probes`。避免混淆逻辑原文字节、存储编码字节与进程峰值。
+
 当前候选为 **0.5.0**。详见[中文验收](docs/REFRESH.zh-CN.md)、[接口语义](docs/API.md)与[基准复现](benchmarks/README.md)。本机执行 `. .\scripts\dev.ps1` 选择 .local/install-refresh 和固定 RF 源码。wheel 在 dist/refresh。校验历史数据、图表和链接用 `python -B scripts/check_results.py`。如需新一轮构建、全量差分与正式测量，使用 `python -B scripts/round.py 新英文标签`，确认已准备本机开发依赖和完整 Git 历史。新标签应以小写英文字母开始。不要重用已有标签。
 
 本轮原始记录在 results/next/refresh 与 results/refresh。新增 99,924 项索引差分，两套 RF 合计 509,224 项。执行上游集成时使用 `--label refresh` 和新输出名。原版 test_time_left 失败导致完整单测对照进程非零，归档验证明确检查这项失败。首次常规测量的中断记录位于 results/next/refresh/release-attempt。
