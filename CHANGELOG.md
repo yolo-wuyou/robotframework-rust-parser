@@ -1,5 +1,9 @@
 # Changelog
 
+## Workspace refresh baselines
+
+- Recorded ten rounds of full rebuilding, byte-based Python filtering and caller-supplied changes on three datasets. Verified matching outlines across same-size edits with identical modification times.
+
 ## 0.4.0 local candidate
 
 - Added iter_models for ordered consumption with single-file reads by default and optional parallel scanning in bounded batches.

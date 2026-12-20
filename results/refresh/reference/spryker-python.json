@@ -1,0 +1,100 @@
+{
+  "dataset": "spryker",
+  "mode": "python",
+  "robot": "7.5.2.dev1",
+  "edited": 11,
+  "label": null,
+  "extension": null,
+  "rows": [
+    {
+      "trial": 1,
+      "state": "full",
+      "elapsed_ns": 2961549500,
+      "cpu_ns": 2906250000,
+      "parsed": 1064,
+      "peak_bytes": 49807360,
+      "outline_sha256": "43207704c56a548ef77d396ddaae2728cb5c682f807b2e7549d45a33e68a1bc4"
+    },
+    {
+      "trial": 2,
+      "state": "full",
+      "elapsed_ns": 2881221500,
+      "cpu_ns": 2750000000,
+      "parsed": 1064,
+      "peak_bytes": 50757632,
+      "outline_sha256": "5292b0839b0190e615c01099b76bece02e82d2c96f800eae7d9449319c2acf67"
+    },
+    {
+      "trial": 3,
+      "state": "full",
+      "elapsed_ns": 2493736800,
+      "cpu_ns": 2421875000,
+      "parsed": 1064,
+      "peak_bytes": 51081216,
+      "outline_sha256": "43207704c56a548ef77d396ddaae2728cb5c682f807b2e7549d45a33e68a1bc4"
+    },
+    {
+      "trial": 4,
+      "state": "full",
+      "elapsed_ns": 2818799200,
+      "cpu_ns": 2750000000,
+      "parsed": 1064,
+      "peak_bytes": 51130368,
+      "outline_sha256": "5292b0839b0190e615c01099b76bece02e82d2c96f800eae7d9449319c2acf67"
+    },
+    {
+      "trial": 5,
+      "state": "full",
+      "elapsed_ns": 2346869700,
+      "cpu_ns": 2343750000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "43207704c56a548ef77d396ddaae2728cb5c682f807b2e7549d45a33e68a1bc4"
+    },
+    {
+      "trial": 6,
+      "state": "full",
+      "elapsed_ns": 2729930300,
+      "cpu_ns": 2671875000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "5292b0839b0190e615c01099b76bece02e82d2c96f800eae7d9449319c2acf67"
+    },
+    {
+      "trial": 7,
+      "state": "full",
+      "elapsed_ns": 2518780600,
+      "cpu_ns": 2484375000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "43207704c56a548ef77d396ddaae2728cb5c682f807b2e7549d45a33e68a1bc4"
+    },
+    {
+      "trial": 8,
+      "state": "full",
+      "elapsed_ns": 2649691900,
+      "cpu_ns": 2640625000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "5292b0839b0190e615c01099b76bece02e82d2c96f800eae7d9449319c2acf67"
+    },
+    {
+      "trial": 9,
+      "state": "full",
+      "elapsed_ns": 3052913200,
+      "cpu_ns": 3000000000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "43207704c56a548ef77d396ddaae2728cb5c682f807b2e7549d45a33e68a1bc4"
+    },
+    {
+      "trial": 10,
+      "state": "full",
+      "elapsed_ns": 2536448600,
+      "cpu_ns": 2468750000,
+      "parsed": 1064,
+      "peak_bytes": 51400704,
+      "outline_sha256": "5292b0839b0190e615c01099b76bece02e82d2c96f800eae7d9449319c2acf67"
+    }
+  ]
+}

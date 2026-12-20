@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 20 刷新基线在 results/refresh/reference。复现命令为 `python -B benchmarks/refresh.py .local/refresh-control-new bounded --modes python bounded filter notified`。选择全新、唯一的目录名，私有测试副本放在 .local/refresh 下。前一尝试只留下 metadata。变体生成器不会改动任何上游路径。
+
 最新候选为 **0.4.0**，实测报告见 [批量验收](docs/BATCHES.zh-CN.md)。dist/bounded 是本地未签名 wheel，.local/install-bounded 是本机隔离安装，已由 scripts/dev.ps1 优先选择。新接口见 [API](docs/API.md)。上游集成复跑请改用 `--label bounded`。完整单测的原版计时失败仍会让对照命令非零退出，必须核查失败列表。切勿以归档重建通过替代运行实际测试。
 
 0.4.0 的 409,300 项差分可由常规轮次、两套跨节、预加载与两套迭代对照复现。新批量测量命令为 `python -B benchmarks/model_batches.py .local/after-new bounded`，复算归档用 `python -B benchmarks/batch_report.py .local/batch-summary-new`。不会覆盖既有目录。建议优先评估调用方增量筛选的正确性与真实收益，特别注意变动的依赖资源和可变模型的归属。
