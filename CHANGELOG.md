@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Recorded in-flight working sets on a 64 MiB manifest and timed real RF model rebuilds per input before changing cache admission.
+
 ## 0.7.1 local candidate
 
 - Dispatch leaf validation using RF node fields. Keep all validate calls and verify the assumed schema on both RF versions.

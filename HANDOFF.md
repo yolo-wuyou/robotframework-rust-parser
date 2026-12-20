@@ -1,5 +1,7 @@
 # 后续交接
 
+阶段 28 以 leaves 为基线完成 benchmarks/working_set.py 的 --control 运行。请勿覆盖 results/staging/before-leaves。下一候选使用新标签 staging，重点检查临时文件的异常回收、冻结输入、预算统计和显式启用的实际成本策略。
+
 当前本地候选为 **0.7.1**，标签 leaves。执行 `. .\scripts\dev.ps1` 选择 .local/install-leaves 及固定 RF 源码。wheel 在 dist/leaves。先读[中文验收](docs/BUDGET.zh-CN.md)、[API](docs/API.md)和[基准复现](benchmarks/README.md)，再执行 `python -B scripts/check_results.py` 复核完整归档。
 
 0.7.0 的实现为 88d2907，对照归档为 b819ffb，第一轮基线为 7f3e794。0.7.0、0.7.1 的构建与差分分别在 results/next/budget、results/next/leaves。附加实验在 results/budget、results/leaves。均保留原记录。两个版本各完成 518,900 项比较，未发现差异。上游解析验收和完整单测两端均返回 0，每端有一项单测需要 Python 3.13。保留历史时钟失败。CI 仅本地检查配置。
