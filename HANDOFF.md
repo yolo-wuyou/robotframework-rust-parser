@@ -1,6 +1,6 @@
 # 后续交接
 
-阶段 25 的 0.7.0 位于 dist/budget，对应 .local/install-budget。scripts/dev.ps1 已切换。results/budget/before 记录调整前的基线，results/next/budget 已完成双版本差分与独立进程测量。后续核验 results/budget 的交错与调额对照。不要覆盖既有目录。原始语料仍只读，未授权对外发布。
+阶段 26 已核对第一轮 0.7.0。wheel 在 dist/budget，安装在 .local/install-budget。源码为 88d2907。results/budget 和 results/next/budget 保持只读。复核使用 python -B benchmarks/budget_report.py 加一个新输出目录。补充分派实验正在全新标签 leaves 下独立进行，请勿覆盖任何已有记录。
 
 上一候选为 **0.6.0**，本地标签 compact。见[验收](docs/COMPACT.zh-CN.md)、[使用说明](README.zh-CN.md)、[内存与延迟复测](benchmarks/README.md)。旧版安装在 .local/install-compact。wheel 在 dist/compact。用 `python -B scripts/check_results.py` 复核归档。重新构建和实测使用 scripts/round.py 的全新英文标签，不能覆盖 compact 和历史实验。
 

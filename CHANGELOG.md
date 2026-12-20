@@ -7,6 +7,7 @@
 - Added budget replay on both supported RF test versions, including equal-size edits and dependency propagation.
 
 - Added fresh-statement AST timing and a reproducible, low-compression working-set benchmark with independent worker processes.
+- Measured immediate trimming and refilling on both public projects and 10,000 generated suites. Recorded a separate repeat of short workloads and the complete 0.7.0 integration runs.
 
 ## 0.6.0 local candidate
 

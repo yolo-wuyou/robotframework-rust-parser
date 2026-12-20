@@ -1,5 +1,13 @@
 # 性能实验
 
+## 0.7.0 载荷预算、回放与模型构造
+
+[交错对照](docs/performance/budget/paired.csv) 中的万文件完整解析耗时从原版 2,472.62 ms 降至 1,395.37 ms。上版 0.6.0 为 1,485.60 ms。[独立进程](docs/performance/budget/iterations.csv) 的 0.7.0 为 1,579.35 ms，上版为 1,510.09 ms。独立进程对比使用不同时间的历史实测，12 轮交错对比采用相同进程中的均衡轮换，二者均保留。预读文本的万文件完整建模仍比 0.6.0 多用 48.40 ms。10、100、1,000 个文件和 Helsinki 的路径建模另测 24 轮，相对上版加速 1.04、1.08、1.05 和 1.07 倍。
+
+[缓存压力测试](docs/performance/budget/cache.csv) 使用 64 个低压缩率文件，载荷从 16 MiB 减到 4 MiB，索引工作集增量从 18.16 降至 4.24 MiB。进程峰值仅从 58.57 降到 58.30 MiB。清单仍完整，无变化时重建 48 项，刷新从 2.85 增至 28.38 ms。另有[公开项目调额](docs/performance/budget/resize.csv)、[默认索引工作集](docs/performance/budget/memory.csv)、[变更对照](docs/performance/budget/refresh.csv)和[独立 AST 分段](docs/performance/budget/ast.csv)。
+
+![载荷和语法树分段](docs/performance/budget/budget.svg)
+
 ## 0.6.0 索引内存与小文件
 
 两版共 60 个独立进程。万文件平铺、万文件 79,936 条依赖边与 Spryker 三组，0.6 相对 0.5 的进程峰值降幅分别为 5.03%、31.79% 和 13.15%。以调用方准备好路径与依赖图为起点，无变化刷新后的新增工作集分别下降 31.34%、65.63% 和 47.24%。Spryker 原文的编码长度下降 79.65%。这三种口径不能相互替代。

@@ -27,13 +27,13 @@ def write(out, name, columns, rows):
             writer.writerow(round(v, 6) if isinstance(v, float) else v for v in row)
 
 
-def memory():
+def memory(before=DATA/"before", after=DATA/"after", labels=LABELS):
     datasets = read(BASE / "environment.json")["datasets"]
     result = {}
     for case, (ds, edges) in CASES.items():
         spec = datasets[ds]
-        for phase, label in zip(("before", "after"), LABELS, strict=True):
-            record = read(DATA / phase / "memory" / (case + ".json"))
+        for folder, label in zip((before, after), labels, strict=True):
+            record = read(folder / "memory" / (case + ".json"))
             assert record["label"] == label and record["extension"] == hashes(label)
             assert record["threads"] == 4 and record["case"] == case
             assert record["dataset"] == spec and record["edges"] == edges
@@ -46,7 +46,7 @@ def memory():
                     x = r[state]
                     assert x["source_bytes"] == spec["bytes"] and x["elapsed_ns"] > 0
                     assert x["parsed"] == (spec["files"] if state == "first" else 0)
-                    if label == "compact":
+                    if label != "refresh":
                         assert 0 < x["stored_bytes"] <= x["source_bytes"]
                 assert r["clean"]["sections"] == 0
             assert len({r["first"]["sections"] for r in rows}) == 1
@@ -79,19 +79,22 @@ def check_order(rows, names, trials):
     return times
 
 
-def paired():
+def paired(data_root=DATA, labels=LABELS, repeats=("helsinki", "n1000", "stress")):
     spec = read(BASE / "environment.json")["datasets"]
     result = {}
-    for folder in ("paired-model", "paired-core", "focused", "repeat-model"):
-        root = DATA / folder
-        assert read(root / "extensions.json") == {label: hashes(label) for label in LABELS}
+    folders = ["paired-model", "paired-core", "focused"]
+    if repeats:
+        folders.append("repeat-model")
+    for folder in folders:
+        root = data_root / folder
+        assert read(root / "extensions.json") == {label: hashes(label) for label in labels}
         source = "paired-model" if folder == "repeat-model" else folder
         trials = 24 if folder == "repeat-model" else 12
         if folder == "focused":
             cases = sorted(p.stem for p in (ROOT / "results/refresh/focused").glob("*-*.json"))
             assert len(cases) == 10
         elif folder == "repeat-model":
-            cases = ["helsinki", "n1000", "stress"]
+            cases = repeats
         else:
             cases = list(spec)
         assert {p.stem for p in root.glob("*.json")} == {*cases, "extensions"}
@@ -103,19 +106,23 @@ def paired():
                 assert data["dataset"] == spec[ds]
             rows = data["rows"]
             assert all(r["cpu_ns"] >= 0 and r["checksum"] == old["rows"][0]["checksum"] for r in rows)
-            py, prev, new = check_order(rows, ("python", *LABELS), trials)
+            py, prev, new = check_order(rows, ("python", *labels), trials)
             result[folder, ds] = [folder, ds, trials, py, prev, new, py/new, prev/new]
     return result
 
 
 def stages():
-    result = []
-    spec = read(BASE / "environment.json")["datasets"]["n10000"]
     probes = read(DATA / "before/paths.json")
     assert probes["label"] == "refresh" and probes["files"] == 1000
     check_order(probes["rows"], ("original", "direct", "sized"), 12)
-    for phase, label in zip(("before", "after"), LABELS, strict=True):
-        folder = DATA / phase / "small"
+    return stage_times(DATA, LABELS)
+
+
+def stage_times(directory, labels, before=None):
+    result = []
+    spec = read(BASE / "environment.json")["datasets"]["n10000"]
+    for phase, label in zip(("before", "after"), labels, strict=True):
+        folder = before if phase == "before" and before else directory / phase / "small"
         meta = read(folder / "metadata.json")
         assert meta["extension"] == hashes(label) and meta["dataset"] == spec and meta["wheel"] == label
         data = read(folder / "stages.json")

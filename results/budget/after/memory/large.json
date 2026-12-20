@@ -1,0 +1,349 @@
+{
+  "label": "budget",
+  "extension": {
+    "sha256": "6bafb3389cdb0efd67005ac39af2125705baf011aa45999e38b9e12a3d658963",
+    "adapter_sha256": "6e4a609b9379095c08ca2982992eb518c0dd28cc229edb7c21bfbc188117c1ac",
+    "project_sha256": "2e6b3f4140151c93f8ba40a3807b356a84e6edb93c3503993d10c1c3b81f734b"
+  },
+  "threads": 4,
+  "case": "large",
+  "dataset": {
+    "files": 1064,
+    "bytes": 11332897,
+    "lines": 136411,
+    "sha256": "d94642ecedb551a3bea7f6803df5719ce4284615ec62f86c50a8ea9b13b0b89b"
+  },
+  "edges": 0,
+  "rows": [
+    {
+      "trial": 1,
+      "start": {
+        "rss": 42496000,
+        "private": 31227904,
+        "peak": 43601920
+      },
+      "first": {
+        "rss": 52355072,
+        "private": 39948288,
+        "peak": 52355072,
+        "elapsed_ns": 932850900,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52666368,
+        "private": 39956480,
+        "peak": 52781056,
+        "elapsed_ns": 19483700,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 50077696,
+        "private": 38535168,
+        "peak": 52781056
+      }
+    },
+    {
+      "trial": 2,
+      "start": {
+        "rss": 42541056,
+        "private": 31240192,
+        "peak": 43388928
+      },
+      "first": {
+        "rss": 52375552,
+        "private": 39895040,
+        "peak": 52375552,
+        "elapsed_ns": 958544700,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52510720,
+        "private": 39903232,
+        "peak": 52609024,
+        "elapsed_ns": 18675200,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 48951296,
+        "private": 37175296,
+        "peak": 52609024
+      }
+    },
+    {
+      "trial": 3,
+      "start": {
+        "rss": 42463232,
+        "private": 31539200,
+        "peak": 43421696
+      },
+      "first": {
+        "rss": 52162560,
+        "private": 40017920,
+        "peak": 52166656,
+        "elapsed_ns": 855167900,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52436992,
+        "private": 40026112,
+        "peak": 52543488,
+        "elapsed_ns": 16563800,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 48910336,
+        "private": 36605952,
+        "peak": 52543488
+      }
+    },
+    {
+      "trial": 4,
+      "start": {
+        "rss": 42332160,
+        "private": 31723520,
+        "peak": 43024384
+      },
+      "first": {
+        "rss": 52183040,
+        "private": 39522304,
+        "peak": 52482048,
+        "elapsed_ns": 802866700,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52523008,
+        "private": 39804928,
+        "peak": 52621312,
+        "elapsed_ns": 15274100,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 50081792,
+        "private": 38170624,
+        "peak": 52621312
+      }
+    },
+    {
+      "trial": 5,
+      "start": {
+        "rss": 42438656,
+        "private": 31338496,
+        "peak": 43171840
+      },
+      "first": {
+        "rss": 52461568,
+        "private": 40628224,
+        "peak": 52617216,
+        "elapsed_ns": 915263100,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52731904,
+        "private": 40632320,
+        "peak": 52838400,
+        "elapsed_ns": 18372300,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 50130944,
+        "private": 38518784,
+        "peak": 52838400
+      }
+    },
+    {
+      "trial": 6,
+      "start": {
+        "rss": 43249664,
+        "private": 32444416,
+        "peak": 43945984
+      },
+      "first": {
+        "rss": 51736576,
+        "private": 39698432,
+        "peak": 51863552,
+        "elapsed_ns": 936080300,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52109312,
+        "private": 39772160,
+        "peak": 52203520,
+        "elapsed_ns": 20241400,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 49750016,
+        "private": 38248448,
+        "peak": 52203520
+      }
+    },
+    {
+      "trial": 7,
+      "start": {
+        "rss": 42459136,
+        "private": 31301632,
+        "peak": 43155456
+      },
+      "first": {
+        "rss": 51773440,
+        "private": 39714816,
+        "peak": 52486144,
+        "elapsed_ns": 840511700,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52375552,
+        "private": 39714816,
+        "peak": 52486144,
+        "elapsed_ns": 19265000,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 49983488,
+        "private": 38350848,
+        "peak": 52486144
+      }
+    },
+    {
+      "trial": 8,
+      "start": {
+        "rss": 42643456,
+        "private": 31543296,
+        "peak": 43753472
+      },
+      "first": {
+        "rss": 52191232,
+        "private": 40026112,
+        "peak": 52232192,
+        "elapsed_ns": 785868100,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52387840,
+        "private": 40046592,
+        "peak": 52486144,
+        "elapsed_ns": 16013500,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 48947200,
+        "private": 36245504,
+        "peak": 52486144
+      }
+    },
+    {
+      "trial": 9,
+      "start": {
+        "rss": 42360832,
+        "private": 31567872,
+        "peak": 43057152
+      },
+      "first": {
+        "rss": 52490240,
+        "private": 40169472,
+        "peak": 52490240,
+        "elapsed_ns": 819201600,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52719616,
+        "private": 40181760,
+        "peak": 52822016,
+        "elapsed_ns": 19265800,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 49885184,
+        "private": 38178816,
+        "peak": 52822016
+      }
+    },
+    {
+      "trial": 10,
+      "start": {
+        "rss": 42618880,
+        "private": 31420416,
+        "peak": 43352064
+      },
+      "first": {
+        "rss": 52305920,
+        "private": 40128512,
+        "peak": 52367360,
+        "elapsed_ns": 956588000,
+        "parsed": 1064,
+        "source_bytes": 11332897,
+        "sections": 2054,
+        "stored_bytes": 2305936
+      },
+      "clean": {
+        "rss": 52715520,
+        "private": 40148992,
+        "peak": 52805632,
+        "elapsed_ns": 18914100,
+        "parsed": 0,
+        "source_bytes": 11332897,
+        "sections": 0,
+        "stored_bytes": 2305936
+      },
+      "cleared": {
+        "rss": 50204672,
+        "private": 38940672,
+        "peak": 52805632
+      }
+    }
+  ]
+}

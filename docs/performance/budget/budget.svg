@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 585" role="img">
+<title>Committed payload, unchanged refresh cost and AST timings</title>
+<rect width="1160" height="585" fill="#f0f4f7"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#163044">
+<text x="32" y="49" font-size="28" font-weight="bold">Parser 0.7.0   /   Cache limits and AST costs</text>
+<text x="32" y="78" font-size="16">Windows x64    ·    CPython 3.12    ·    Release    ·    Medians of 12 trials    ·    Lower is better</text>
+<rect x="24" y="104" width="360" height="370" rx="10" fill="white"/>
+<text x="42" y="142" font-size="22" font-weight="bold">Index RSS growth</text>
+<text x="42" y="168" font-size="15">MiB above process start, 16 MiB of input</text>
+<text x="42" y="205" font-size="17">Unlimited</text>
+<rect x="42" y="215" width="248.000" height="14" rx="2" fill="#53697e"/>
+<text x="364" y="228" text-anchor="end" font-size="15">18.16</text>
+<text x="42" y="293" font-size="17">4 MiB limit</text>
+<rect x="42" y="303" width="57.885" height="14" rx="2" fill="#007866"/>
+<text x="364" y="316" text-anchor="end" font-size="15">4.24</text>
+<text x="42" y="381" font-size="17">Zero limit</text>
+<rect x="42" y="391" width="4.588" height="14" rx="2" fill="#007866"/>
+<text x="364" y="404" text-anchor="end" font-size="15">0.34</text>
+<rect x="400" y="104" width="360" height="370" rx="10" fill="white"/>
+<text x="418" y="142" font-size="22" font-weight="bold">Unchanged refresh</text>
+<text x="418" y="168" font-size="15">Milliseconds, same index workload</text>
+<text x="418" y="205" font-size="17">0 files reparsed</text>
+<rect x="418" y="215" width="19.788" height="14" rx="2" fill="#53697e"/>
+<text x="740" y="228" text-anchor="end" font-size="15">2.85</text>
+<text x="418" y="293" font-size="17">48 files reparsed</text>
+<rect x="418" y="303" width="196.749" height="14" rx="2" fill="#007866"/>
+<text x="740" y="316" text-anchor="end" font-size="15">28.38</text>
+<text x="418" y="381" font-size="17">64 files reparsed</text>
+<rect x="418" y="391" width="248.000" height="14" rx="2" fill="#007866"/>
+<text x="740" y="404" text-anchor="end" font-size="15">35.78</text>
+<rect x="776" y="104" width="360" height="370" rx="10" fill="white"/>
+<text x="794" y="142" font-size="22" font-weight="bold">AST work</text>
+<text x="794" y="168" font-size="15">Milliseconds on 1,000 suites, 0.6 vs 0.7</text>
+<text x="794" y="205" font-size="17">Statements</text>
+<rect x="794" y="215" width="110.229" height="14" rx="2" fill="#53697e"/>
+<text x="1116" y="228" text-anchor="end" font-size="15">5.77</text>
+<rect x="794" y="237" width="113.187" height="14" rx="2" fill="#007866"/>
+<text x="1116" y="250" text-anchor="end" font-size="15">5.93</text>
+<text x="794" y="293" font-size="17">Blocks</text>
+<rect x="794" y="303" width="135.911" height="14" rx="2" fill="#53697e"/>
+<text x="1116" y="316" text-anchor="end" font-size="15">7.12</text>
+<rect x="794" y="325" width="98.088" height="14" rx="2" fill="#007866"/>
+<text x="1116" y="338" text-anchor="end" font-size="15">5.14</text>
+<text x="794" y="381" font-size="17">Validation</text>
+<rect x="794" y="391" width="248.000" height="14" rx="2" fill="#53697e"/>
+<text x="1116" y="404" text-anchor="end" font-size="15">12.99</text>
+<rect x="794" y="413" width="205.728" height="14" rx="2" fill="#007866"/>
+<text x="1116" y="426" text-anchor="end" font-size="15">10.78</text>
+<text x="32" y="513" font-size="16">Each panel has its own scale. The budget limits committed source payloads. Transient reads still affect peak memory.</text>
+<text x="32" y="544" font-size="16">On 10,000 paths without indexing, 0.7 built full models 1.77× as fast as RF. AST bars compare 0.6 (gray) and 0.7 (green).</text>
+</g></svg>
